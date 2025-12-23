@@ -1,0 +1,28 @@
+import type { Lesson } from '@/lib/syllabus';
+import ArrayBuilder from './array-builder';
+
+type SimulationWrapperProps = {
+  lesson: Lesson;
+};
+
+export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
+  switch (lesson.simulationComponent) {
+    case 'ArrayBuilder':
+      return <ArrayBuilder />;
+    // Future simulations can be added here
+    // case 'FractionSlicer':
+    //   return <FractionSlicer />;
+    // case 'BeakerFiller':
+    //   return <BeakerFiller />;
+    default:
+      return (
+        <div className="flex items-center justify-center h-full min-h-[300px] text-center">
+          <p className="text-muted-foreground">
+            No interactive simulation available for this lesson.
+            <br />
+            Explore the concepts and mark as complete when you're ready!
+          </p>
+        </div>
+      );
+  }
+}
