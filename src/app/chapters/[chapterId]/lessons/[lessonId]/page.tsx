@@ -3,6 +3,7 @@
 import { useParams } from 'next/navigation';
 import { syllabus } from '@/lib/syllabus';
 import SimulationWrapper from '@/components/simulations/simulation-wrapper';
+import { CyberBot } from '@/components/ai/cyber-bot';
 
 export default function LessonPage() {
   const params = useParams();
