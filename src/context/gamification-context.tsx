@@ -72,7 +72,7 @@ export function GamificationProvider({ children }: { children: React.ReactNode }
       completeLesson,
       isLessonCompleted
     };
-  }, [completedLessons]);
+  }, [completedLessons, completeLesson, isLessonCompleted]);
 
   return <GamificationContext.Provider value={value}>{children}</GamificationContext.Provider>;
 }

@@ -2,18 +2,22 @@
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Progress } from '@/components/ui/progress';
 import { useGamification } from '@/context/gamification-context';
-import { Logo } from './logo';
 import { PanelLeft } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 
 export function AppHeader() {
   const { progress, xp } = useGamification();
+  const pathname = usePathname();
+  const isLessonPage = pathname.startsWith('/chapters/');
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
-       <SidebarTrigger className="sm:hidden">
-        <PanelLeft />
-        <span className="sr-only">Toggle Menu</span>
-      </SidebarTrigger>
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 sm:px-6">
+       {isLessonPage && (
+        <SidebarTrigger className="sm:hidden">
+          <PanelLeft />
+          <span className="sr-only">Toggle Menu</span>
+        </SidebarTrigger>
+       )}
       <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
         <div className="ml-auto flex-1 sm:flex-initial">
           <div className="flex items-center gap-4">
