@@ -2,7 +2,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite';
 };
 
 export type Chapter = {
@@ -31,7 +31,7 @@ export const syllabus: Chapter[] = [
         { id: '2', title: 'Bar Graph Battler', description: 'Adjust the heights of neon bars to represent the number of "Alien Sightings".', simulationComponent: 'BarGraphBattler' },
         { id: '3', title: 'Line Plot Laser', description: 'Click along a number line to mark "X" spots based on measurement data.', simulationComponent: 'LinePlotLaser' },
         { id: '4', title: 'Data Detective', description: 'Read a graph and answer "How many more?" questions to solve a mystery.', simulationComponent: 'DataDetective' },
-        { id: '5', title: 'Survey Satellite', description: 'Create your own poll and watch the graph generate in real-time.' },
+        { id: '5', title: 'Survey Satellite', description: 'Create your own poll and watch the graph generate in real-time.', simulationComponent: 'SurveySatellite' },
     ],
   },
   {

@@ -1,0 +1,198 @@
+'use client';
+
+import { useState, useMemo, useCallback, useEffect } from 'react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { cn } from '@/lib/utils';
+import { useGamification } from '@/context/gamification-context';
+import { Check, Loader2, RefreshCw, BarChart, Bug, Ghost, Rocket, View, Eye, Scan } from 'lucide-react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+
+
+const CREATURE_TYPES = [
+  { name: 'Cyber-Bugs', color: '#39FF14', Icon: Bug },
+  { name: 'Data-Phantoms', color: '#00FFFF', Icon: Ghost },
+  { name: 'Rocket-Shrimps', color: '#FF00FF', Icon: Rocket },
+];
+
+const MIN_CREATURES = 10;
+const MAX_CREATURES = 20;
+
+type Creature = {
+  id: number;
+  typeIndex: number;
+  counted: boolean;
+};
+
+const generateCreatures = (): Creature[] => {
+  const count = Math.floor(Math.random() * (MAX_CREATURES - MIN_CREATURES + 1)) + MIN_CREATURES;
+  return Array.from({ length: count }, (_, i) => ({
+    id: i,
+    typeIndex: Math.floor(Math.random() * CREATURE_TYPES.length),
+    counted: false,
+  }));
+};
+
+export default function SurveySatellite() {
+  const [creatures, setCreatures] = useState<Creature[]>([]);
+  const [stage, setStage] = useState<'counting' | 'graphing'>('counting');
+  const { addXp } = useGamification();
+  const [key, setKey] = useState(Date.now());
+
+  const startNewSurvey = useCallback(() => {
+    setCreatures(generateCreatures());
+    setStage('counting');
+    setKey(Date.now());
+  }, []);
+
+  useEffect(() => {
+    startNewSurvey();
+  }, [startNewSurvey]);
+
+  const handleCreatureClick = (creatureId: number) => {
+    if (stage !== 'counting') return;
+
+    setCreatures(prev => {
+      const newCreatures = prev.map(c => 
+        c.id === creatureId ? { ...c, counted: true } : c
+      );
+      
+      const allCounted = newCreatures.every(c => c.counted);
+      if(allCounted) {
+        addXp(15);
+        setTimeout(() => setStage('graphing'), 1000);
+      }
+      return newCreatures;
+    });
+  };
+
+  const creatureCounts = useMemo(() => {
+    const counts = Array(CREATURE_TYPES.length).fill(0);
+    creatures.forEach(c => {
+      if (c.counted) {
+        counts[c.typeIndex]++;
+      }
+    });
+    return counts;
+  }, [creatures]);
+
+  const allCreaturesCounted = useMemo(() => creatures.every(c => c.counted), [creatures]);
+
+  if (creatures.length === 0) {
+    return <div className="flex justify-center items-center h-full min-h-[300px]"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>;
+  }
+
+  return (
+    <div key={key} className="flex flex-col lg:flex-row gap-8 p-4 md:p-8 font-code">
+      {/* Left Panel: Control & Data */}
+      <Card className="lg:w-1/3 bg-transparent border-dashed animate-fade-in-up">
+        <CardHeader>
+          <CardTitle className="font-headline text-primary flex items-center gap-2"><Scan /> Satellite Control</CardTitle>
+          <CardDescription>Scan all specimens and visualize the data.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {stage === 'counting' && !allCreaturesCounted && (
+             <div className="text-center text-cyan-400 p-3 bg-cyan-950/30 rounded-lg">
+                <p>Status: Scanning Field</p>
+                <p className="text-sm text-cyan-400/70">Click on each creature to log it.</p>
+             </div>
+          )}
+          {allCreaturesCounted && (
+             <div className="text-center text-green-400 p-3 bg-green-950/30 rounded-lg animate-fade-in-up">
+                <p className="flex items-center justify-center gap-2"><Check /> Scan Complete!</p>
+                <p className="text-sm text-green-400/70">
+                    {stage === 'counting' ? "Proceeding to visualization..." : "Select a graph type to view data."}
+                </p>
+             </div>
+          )}
+          
+          <Table className="mt-4">
+            <TableHeader>
+              <TableRow>
+                <TableHead>Specimen</TableHead>
+                <TableHead className="text-right">Count</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {CREATURE_TYPES.map((type, index) => (
+                <TableRow key={type.name}>
+                  <TableCell className="font-medium flex items-center gap-2">
+                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: type.color, boxShadow: `0 0 8px ${type.color}` }} />
+                    <span style={{ color: type.color }}>{type.name}</span>
+                  </TableCell>
+                  <TableCell className="text-right font-mono text-white text-lg">{creatureCounts[index]}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+          <Button onClick={startNewSurvey} variant="outline" className="w-full mt-4">
+             <RefreshCw className="mr-2"/> New Survey
+          </Button>
+        </CardContent>
+      </Card>
+
+      {/* Right Panel: Visualization */}
+      <div className="flex-1 animate-fade-in-up" style={{animationDelay: '200ms'}}>
+        {stage === 'counting' ? (
+          <Card className="min-h-[400px] bg-secondary/20 border-primary/20 p-4 relative flex flex-wrap gap-4 items-center justify-center">
+             <CardTitle className="absolute top-4 left-4 text-primary/80 text-lg">Containment Field</CardTitle>
+             {creatures.map(c => {
+                const TypeIcon = CREATURE_TYPES[c.typeIndex].Icon;
+                return (
+                    <button key={c.id} onClick={() => handleCreatureClick(c.id)} className={cn("transition-all duration-300 relative", c.counted && "opacity-20")}>
+                        <TypeIcon 
+                            className="w-10 h-10 md:w-12 md:h-12 transition-transform hover:scale-125" 
+                            style={{ color: CREATURE_TYPES[c.typeIndex].color, filter: `drop-shadow(0 0 5px ${CREATURE_TYPES[c.typeIndex].color})`}} 
+                        />
+                        {c.counted && <Check className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 text-green-400"/>}
+                    </button>
+                )
+             })}
+          </Card>
+        ) : (
+           <Tabs defaultValue="bar" className="w-full">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="bar"><BarChart className="mr-2"/> Bar Graph</TabsTrigger>
+              <TabsTrigger value="picture"><View className="mr-2"/> Picture Graph</TabsTrigger>
+            </TabsList>
+            <TabsContent value="bar">
+                <Card className="min-h-[400px] bg-secondary/20 border-primary/20 p-4 flex items-end justify-around gap-4 select-none">
+                    {CREATURE_TYPES.map((type, index) => (
+                        <div key={index} className="flex flex-col items-center h-full w-1/4">
+                             <div className="relative flex-1 w-full flex items-end">
+                                <div 
+                                    className="w-full relative group transition-all duration-500"
+                                    style={{ height: `${(creatureCounts[index] / MAX_CREATURES) * 100}%`, backgroundColor: type.color, boxShadow: `0 0 15px ${type.color}`}}
+                                >
+                                     <div className="absolute -top-6 text-center w-full text-lg font-mono text-white opacity-90">{creatureCounts[index]}</div>
+                                </div>
+                             </div>
+                             <div className="text-sm font-bold mt-2 text-white/80 text-center">{type.name}</div>
+                        </div>
+                    ))}
+                </Card>
+            </TabsContent>
+            <TabsContent value="picture">
+                <Card className="min-h-[400px] bg-secondary/20 border-primary/20 p-4 space-y-4">
+                    {CREATURE_TYPES.map((type, index) => {
+                         const TypeIcon = type.Icon;
+                         return (
+                            <div key={index} className="flex items-center gap-4">
+                                <h3 className="w-40 text-sm font-bold shrink-0" style={{color: type.color}}>{type.name}</h3>
+                                <div className="flex flex-wrap gap-2">
+                                    {Array.from({length: creatureCounts[index]}).map((_, i) => (
+                                        <TypeIcon key={i} className="w-7 h-7" style={{color: type.color}}/>
+                                    ))}
+                                </div>
+                            </div>
+                         )
+                    })}
+                </Card>
+            </TabsContent>
+          </Tabs>
+        )}
+      </div>
+    </div>
+  );
+}

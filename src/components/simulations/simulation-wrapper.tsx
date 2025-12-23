@@ -9,6 +9,7 @@ import BarGraphBattler from './bar-graph-battler';
 import PixelPictureGraph from './pixel-picture-graph';
 import LinePlotLaser from './line-plot-laser';
 import DataDetective from './data-detective';
+import SurveySatellite from './survey-satellite';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -36,6 +37,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <LinePlotLaser />;
     case 'DataDetective':
       return <DataDetective />;
+    case 'SurveySatellite':
+      return <SurveySatellite />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;
