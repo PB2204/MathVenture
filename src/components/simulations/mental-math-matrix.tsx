@@ -77,7 +77,7 @@ const createGameBoard = (pairs: ProblemPair[]): CardData[] => {
     return cards.sort(() => Math.random() - 0.5);
 };
 
-const GRID_SIZE = 4; // 4x4 grid for 8 pairs
+const GRID_SIZE = 8; // For 4x4 grid, we need 8 pairs. Let's make it 8 pairs for a 4x4 grid.
 
 export default function MentalMathMatrix() {
   const [cards, setCards] = useState<CardData[]>([]);
@@ -101,7 +101,7 @@ export default function MentalMathMatrix() {
   }, []);
 
   const handleCardClick = (index: number) => {
-    if (isChecking || flippedIndices.includes(index) || solvedPairIds.includes(cards[index].pairId)) {
+    if (isChecking || flippedIndices.length >= 2 || flippedIndices.includes(index) || solvedPairIds.includes(cards[index].pairId)) {
       return;
     }
 
@@ -113,9 +113,12 @@ export default function MentalMathMatrix() {
       const [firstCard, secondCard] = [cards[newFlippedIndices[0]], cards[newFlippedIndices[1]]];
       
       if (firstCard.pairId === secondCard.pairId) {
-        setSolvedPairIds(prev => [...prev, firstCard.pairId]);
-        addXp(25);
-        setIsChecking(false);
+        setTimeout(() => {
+          setSolvedPairIds(prev => [...prev, firstCard.pairId]);
+          setFlippedIndices([]);
+          setIsChecking(false);
+          addXp(25);
+        }, 1000);
       } else {
         setTimeout(() => {
           setFlippedIndices([]);
@@ -132,35 +135,40 @@ export default function MentalMathMatrix() {
         <p className="text-muted-foreground">Match the problem to its mental math shortcut.</p>
       </div>
 
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-4 gap-3 md:gap-4">
         {cards.map((card, index) => {
           const isFlipped = flippedIndices.includes(index);
           const isSolved = solvedPairIds.includes(card.pairId);
+          const isMismatched = flippedIndices.length === 2 && isFlipped && !solvedPairIds.includes(card.pairId) && cards[flippedIndices[0]].pairId !== cards[flippedIndices[1]].pairId;
 
           return (
-            <Card
-              key={card.id}
-              onClick={() => handleCardClick(index)}
-              className={cn(
-                "relative w-24 h-32 md:w-32 md:h-40 cursor-pointer transition-transform duration-500",
-                "bg-secondary/50 border-2 border-primary/50",
-                isFlipped || isSolved ? "[transform:rotateY(180deg)]" : "",
-                isSolved && "border-green-500 shadow-glow-primary",
-              )}
-              style={{ transformStyle: 'preserve-3d' }}
-            >
-              <CardContent className="absolute w-full h-full flex items-center justify-center p-2 [backface-visibility:hidden]">
-                 <BrainCircuit className="w-1/2 h-1/2 text-primary/70 animate-pulse" />
-              </CardContent>
-              <CardContent 
+            <div key={card.id} className="w-24 h-32 md:w-32 md:h-40 [perspective:1000px]">
+              <Card
+                onClick={() => handleCardClick(index)}
                 className={cn(
-                  "absolute w-full h-full flex items-center justify-center p-2 [backface-visibility:hidden] [transform:rotateY(180deg)]",
-                  isSolved ? "bg-green-500/20" : "bg-accent/20"
+                  "relative w-full h-full cursor-pointer transition-transform duration-700",
+                  "bg-secondary/50 border-2 border-primary/50",
+                  (isFlipped || isSolved) ? "[transform:rotateY(180deg)]" : "",
+                  isSolved && "border-green-500 shadow-[0_0_15px_rgba(57,255,20,0.5)]",
+                  isMismatched && "border-destructive animate-shake",
                 )}
+                style={{ transformStyle: 'preserve-3d' }}
               >
-                <p className="text-lg md:text-2xl font-bold text-center text-white">{card.content}</p>
-              </CardContent>
-            </Card>
+                {/* Back of Card */}
+                <CardContent className="absolute w-full h-full flex items-center justify-center p-2 [backface-visibility:hidden]">
+                   <BrainCircuit className="w-1/2 h-1/2 text-primary/70 animate-pulse" />
+                </CardContent>
+                {/* Front of Card */}
+                <CardContent 
+                  className={cn(
+                    "absolute w-full h-full flex items-center justify-center p-2 [backface-visibility:hidden] [transform:rotateY(180deg)]",
+                    isSolved ? "bg-green-950/50" : "bg-secondary/80"
+                  )}
+                >
+                  <p className="text-lg md:text-2xl font-bold text-center text-white">{card.content}</p>
+                </CardContent>
+              </Card>
+            </div>
           );
         })}
       </div>
@@ -174,6 +182,16 @@ export default function MentalMathMatrix() {
             </Button>
          </div> 
       )}
+       <style jsx>{`
+        @keyframes shake {
+          0%, 100% { transform: translateX(0) rotateY(180deg); }
+          10%, 30%, 50%, 70%, 90% { transform: translateX(-5px) rotateY(180deg); }
+          20%, 40%, 60%, 80% { transform: translateX(5px) rotateY(180deg); }
+        }
+        .animate-shake {
+          animation: shake 0.5s ease-in-out;
+        }
+      `}</style>
     </div>
   );
 }
