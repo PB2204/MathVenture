@@ -3,3 +3,4 @@ config();
 
 import '@/ai/flows/generate-lesson-summary.ts';
 import '@/ai/flows/get-hint-from-cyber-bot.ts';
+import '@/ai/flows/generate-word-problem.ts';

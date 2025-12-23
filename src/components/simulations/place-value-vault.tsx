@@ -1,29 +1,22 @@
 'use client';
 
-import { useState, useMemo, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { useTypewriter } from '@/hooks/use-typewriter';
-import { ShieldCheck, ShieldAlert, Delete, KeyRound } from 'lucide-react';
+import { ShieldCheck, ShieldAlert, Delete, KeyRound, Loader } from 'lucide-react';
+import { generateWordProblem } from '@/ai/flows/generate-word-problem';
 
 type Problem = {
   text: string;
   answer: number;
 };
 
-const wordProblems: Problem[] = [
-  { text: 'The main reactor has 750 power units. The Array Builder simulation uses 125 units. How many units remain?', answer: 625 },
-  { text: 'Squad Alpha collects 245 data chips. Squad Beta collects 312. How many chips do they have in total?', answer: 557 },
-  { text: 'A cargo ship starts with 900 resource crates. It delivers 250 to Sector 5 and 150 to Sector 7. How many crates are left?', answer: 500 },
-  { text: 'Your XP is 480. You complete a mission and earn 75 XP. What is your new XP total?', answer: 555 },
-  { text: 'The ship\'s shields are at 820 health. An asteroid hits, causing 240 damage. What is the shield health now?', answer: 580 },
-  { text: 'A data packet is 640 kb. The next packet is 280 kb. What is the combined size of both packets?', answer: 920 },
-];
-
 export default function PlaceValueVault() {
   const [problem, setProblem] = useState<Problem | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
   const [key, setKey] = useState(0);
   const [currentInput, setCurrentInput] = useState('');
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
@@ -31,12 +24,24 @@ export default function PlaceValueVault() {
 
   const displayedText = useTypewriter(problem?.text || '', 30);
 
-  const startNewProblem = useCallback(() => {
-    const randomIndex = Math.floor(Math.random() * wordProblems.length);
-    setProblem(wordProblems[randomIndex]);
+  const startNewProblem = useCallback(async () => {
+    setIsLoading(true);
+    setProblem(null);
     setCurrentInput('');
     setFeedback(null);
     setKey(prev => prev + 1);
+
+    try {
+      const operation = Math.random() > 0.5 ? 'addition' : 'subtraction';
+      const result = await generateWordProblem({ operation });
+      setProblem({ text: result.problem, answer: result.answer });
+    } catch (error) {
+      console.error('Failed to generate word problem:', error);
+      // Fallback to a default problem in case of AI failure
+      setProblem({ text: 'A data packet is 640 kb. The next packet is 280 kb. What is the combined size?', answer: 920 });
+    } finally {
+      setIsLoading(false);
+    }
   }, []);
 
   useEffect(() => {
@@ -73,14 +78,15 @@ export default function PlaceValueVault() {
     }, isCorrect ? 2500 : 1000);
   };
   
-  if (!problem) return <div>Loading...</div>;
-
   const getVaultStatusIcon = () => {
     if (feedback === 'correct') {
         return <ShieldCheck className="w-12 h-12 text-green-400 animate-pulse" />;
     }
     if (feedback === 'incorrect') {
         return <ShieldAlert className="w-12 h-12 text-destructive animate-shake" />;
+    }
+    if (isLoading) {
+      return <Loader className="w-12 h-12 text-primary animate-spin" />;
     }
     return <KeyRound className="w-12 h-12 text-primary" />;
   };
@@ -89,8 +95,15 @@ export default function PlaceValueVault() {
     <div key={key} className="flex flex-col items-center justify-center gap-8 p-4 h-full animate-fade-in-up font-code">
       <h2 className="text-xl font-bold text-primary tracking-widest uppercase text-center">Place Value Vault</h2>
       
-      <Card className="w-full max-w-2xl bg-secondary/30 border border-primary/20 p-4 min-h-[80px]">
-        <p className="text-center text-lg text-cyan-300">{displayedText}</p>
+      <Card className="w-full max-w-2xl bg-secondary/30 border border-primary/20 p-4 min-h-[80px] flex items-center justify-center">
+        {isLoading ? (
+          <div className="flex items-center gap-2 text-cyan-400">
+            <Loader className="animate-spin" />
+            <span>Generating new security query...</span>
+          </div>
+        ) : (
+          <p className="text-center text-lg text-cyan-300">{displayedText}</p>
+        )}
       </Card>
 
       <div className="flex flex-col md:flex-row items-center gap-6">
@@ -107,7 +120,7 @@ export default function PlaceValueVault() {
               key={num}
               onClick={() => handleKeyPress(String(num))}
               className="w-20 h-20 text-3xl font-bold bg-secondary/50 hover:bg-secondary border-2 border-primary/30"
-              disabled={!!feedback}
+              disabled={!!feedback || isLoading}
             >
               {num}
             </Button>
@@ -115,14 +128,14 @@ export default function PlaceValueVault() {
           <Button
             onClick={() => handleKeyPress('del')}
             className="w-20 h-20 text-2xl bg-destructive/50 hover:bg-destructive/80 border-2 border-destructive/50"
-            disabled={!!feedback}
+            disabled={!!feedback || isLoading}
           >
             <Delete />
           </Button>
           <Button
             onClick={() => handleKeyPress('0')}
             className="w-20 h-20 text-3xl font-bold bg-secondary/50 hover:bg-secondary border-2 border-primary/30"
-            disabled={!!feedback}
+            disabled={!!feedback || isLoading}
           >
             0
           </Button>
@@ -133,7 +146,7 @@ export default function PlaceValueVault() {
                 feedback === 'correct' && 'animate-xp-pulse',
                 feedback === 'incorrect' && 'animate-shake'
             )}
-            disabled={!!feedback}
+            disabled={!!feedback || isLoading || !currentInput}
           >
             Go
           </Button>
