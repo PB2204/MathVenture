@@ -6,6 +6,7 @@ import SimulationWrapper from '@/components/simulations/simulation-wrapper';
 import { useGamification } from '@/context/gamification-context';
 import { Button } from '@/components/ui/button';
 import { CheckCircle2 } from 'lucide-react';
+import { CyberBot } from '@/components/ai/cyber-bot';
 
 export default function LessonPage() {
   const params = useParams();
@@ -48,6 +49,7 @@ export default function LessonPage() {
       <div className="rounded-lg border bg-secondary/20 p-4 md:p-8 min-h-[400px]">
         <SimulationWrapper lesson={lesson} />
       </div>
+      <CyberBot lessonName={lesson.title} />
     </div>
   );
 }

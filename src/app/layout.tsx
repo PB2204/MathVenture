@@ -2,9 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { GamificationProvider } from '@/context/gamification-context';
-import { SidebarProvider } from '@/components/ui/sidebar';
-import { AppHeader } from '@/components/layout/app-header';
-import { AppSidebar } from '@/components/layout/app-sidebar';
+import { Hud } from '@/components/layout/hud';
 
 export const metadata: Metadata = {
   title: 'Mathventure',
@@ -25,15 +23,12 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <GamificationProvider>
-          <SidebarProvider>
             <div className="flex min-h-screen w-full flex-col bg-background">
-              <AppHeader />
-              <AppSidebar />
-              <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
+              <Hud />
+              <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8 pt-20 md:pt-24">
                 {children}
               </main>
             </div>
-          </SidebarProvider>
           <Toaster />
         </GamificationProvider>
       </body>
