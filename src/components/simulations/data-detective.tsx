@@ -126,9 +126,9 @@ export default function DataDetective() {
             <div className="flex-1 min-h-[300px] bg-secondary/20 border border-primary/20 rounded-lg p-4 flex gap-4 animate-fade-in-up">
                 {/* Vertical Axis */}
                 <div className="flex flex-col justify-between items-end text-xs text-muted-foreground h-full relative">
-                    <span>{MAX_VALUE}</span>
-                    <span>{MAX_VALUE / 2}</span>
-                    <span>0</span>
+                    {Array.from({ length: 11 }, (_, i) => (10 - i) * 10).map(value => (
+                        <span key={value}>{value}</span>
+                    ))}
                     <div className="absolute right-[-8px] top-0 h-full w-px bg-primary/30"></div>
                 </div>
 
