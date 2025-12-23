@@ -1,58 +1,113 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, MouseEvent } from 'react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { XIcon } from 'lucide-react';
+import { XIcon, RefreshCw } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { useGamification } from '@/context/gamification-context';
+
+const GRID_SIZE = 10;
+
+const generateTarget = () => {
+    const rows = Math.floor(Math.random() * 8) + 2; // 2-9
+    const cols = Math.floor(Math.random() * 8) + 2; // 2-9
+    return { rows, cols };
+}
 
 export default function ArrayBuilder() {
-  const [rows, setRows] = useState(5);
-  const [cols, setCols] = useState(4);
-  const [grid, setGrid] = useState<number[][]>(
-    Array.from({ length: 5 }, () => Array.from({ length: 4 }, (_, i) => i + 1))
-  );
+  const [target, setTarget] = useState(generateTarget());
+  const [isDragging, setIsDragging] = useState(false);
+  const [startCell, setStartCell] = useState<{ row: number; col: number } | null>(null);
+  const [endCell, setEndCell] = useState<{ row: number; col: number } | null>(null);
+  const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const { addXp } = useGamification();
 
-  const handleGenerate = () => {
-    const newGrid = Array.from({ length: rows }, () => Array.from({ length: cols }, (_, i) => i + 1));
-    setGrid(newGrid);
+  const handleMouseDown = (row: number, col: number) => {
+    if (isCorrect) return;
+    setIsDragging(true);
+    setStartCell({ row, col });
+    setEndCell({ row, col });
+    setIsCorrect(null);
   };
+
+  const handleMouseUp = () => {
+    if (!isDragging || !startCell || !endCell) return;
+    setIsDragging(false);
+    
+    const selectedRows = Math.abs(endCell.row - startCell.row) + 1;
+    const selectedCols = Math.abs(endCell.col - startCell.col) + 1;
+
+    if (selectedRows === target.rows && selectedCols === target.cols) {
+        setIsCorrect(true);
+        addXp(20);
+    } else {
+        setIsCorrect(false);
+        // Reset selection after incorrect attempt
+        setTimeout(() => {
+            setStartCell(null);
+            setEndCell(null);
+            setIsCorrect(null);
+        }, 1000);
+    }
+  };
+
+  const handleMouseMove = (row: number, col: number) => {
+    if (isDragging) {
+      setEndCell({ row, col });
+    }
+  };
+
+  const handleNewProblem = () => {
+      setTarget(generateTarget());
+      setStartCell(null);
+      setEndCell(null);
+      setIsCorrect(null);
+      setIsDragging(false);
+  }
+
+  const getSelectedCells = () => {
+    if (!startCell || !endCell) {
+      return { minRow: -1, maxRow: -1, minCol: -1, maxCol: -1, rows: 0, cols: 0 };
+    }
+    const minRow = Math.min(startCell.row, endCell.row);
+    const maxRow = Math.max(startCell.row, endCell.row);
+    const minCol = Math.min(startCell.col, endCell.col);
+    const maxCol = Math.max(startCell.col, endCell.col);
+    return { minRow, maxRow, minCol, maxCol, rows: maxRow - minRow + 1, cols: maxCol - minCol + 1 };
+  };
+
+  const { minRow, maxRow, minCol, maxCol, rows, cols } = getSelectedCells();
 
   return (
     <div className="flex flex-col lg:flex-row gap-8">
       <Card className="lg:w-1/3 bg-transparent border-dashed">
         <CardHeader>
-          <CardTitle className="font-headline">Array Controls</CardTitle>
-          <CardDescription>Enter values to build the foundation.</CardDescription>
+          <CardTitle className="font-headline">Grid Igniter</CardTitle>
+          <CardDescription>Drag the grid to match the target array.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <label htmlFor="rows" className="font-medium text-red-400">Rows (Factors)</label>
-            <Input
-              id="rows"
-              type="number"
-              value={rows}
-              onChange={(e) => setRows(Math.min(12, Math.max(1, parseInt(e.target.value, 10) || 1)))}
-              className="font-code border-red-500/50"
-              max={12}
-              min={1}
-            />
-          </div>
-          <div className="space-y-2">
-            <label htmlFor="cols" className="font-medium text-red-400">Columns (Factors)</label>
-            <Input
-              id="cols"
-              type="number"
-              value={cols}
-              onChange={(e) => setCols(Math.min(12, Math.max(1, parseInt(e.target.value, 10) || 1)))}
-              className="font-code border-red-500/50"
-              max={12}
-              min={1}
-            />
-          </div>
-          <Button onClick={handleGenerate} className="w-full bg-red-600 hover:bg-red-500 hover:shadow-[0_0_15px_rgba(255,0,0,0.8)] transition-shadow">
-            Generate Grid
-          </Button>
+            <div className="text-center bg-secondary/30 p-4 rounded-lg">
+                <p className="text-muted-foreground">Target Array</p>
+                <p className="text-4xl font-bold font-code text-primary">
+                    {target.rows} <XIcon className="inline-block h-6 w-6"/> {target.cols}
+                </p>
+            </div>
+
+            {isCorrect !== null && (
+                <div className={cn(
+                    "p-3 rounded-lg text-center animate-fade-in-up",
+                    isCorrect ? "bg-green-950/50 text-green-400" : "bg-red-950/50 text-red-400 animate-shake"
+                )}>
+                    {isCorrect ? "Correct! Grid Ignited!" : "Incorrect Array. Try again."}
+                </div>
+            )}
+            
+            <Button onClick={handleNewProblem} className="w-full">
+                <RefreshCw className="mr-2"/>
+                New Target
+            </Button>
         </CardContent>
       </Card>
       <div className="flex-1 flex flex-col items-center justify-center rounded-lg p-4">
@@ -64,26 +119,66 @@ export default function ArrayBuilder() {
           <span className="text-yellow-400">{rows * cols}</span>
         </div>
         <div 
-          className="grid gap-2 p-4 bg-red-950/20 border border-red-500/30 rounded-lg"
-          style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+          ref={gridRef}
+          className="grid gap-1 p-2 bg-red-950/20 border border-red-500/30 rounded-lg cursor-crosshair"
+          style={{ gridTemplateColumns: `repeat(${GRID_SIZE}, minmax(0, 1fr))` }}
+          onMouseUp={handleMouseUp}
+          onMouseLeave={() => isDragging && handleMouseUp()}
         >
-          {grid.map((row, rowIndex) =>
-            row.map((_, colIndex) => (
-              <div
-                key={`${rowIndex}-${colIndex}`}
-                className="aspect-square w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 flex items-center justify-center rounded-lg bg-red-600/40 animate-pulse"
-                style={{ 
-                  animationDelay: `${(rowIndex * cols + colIndex) * 20}ms`,
-                  animationDuration: '2s'
-                }}
-              >
-                <div className="w-full h-full rounded-md bg-red-500/80 shadow-[0_0_8px_hsl(var(--primary))]"></div>
-              </div>
-            ))
+          {Array.from({ length: GRID_SIZE }).map((_, rowIndex) =>
+            Array.from({ length: GRID_SIZE }).map((_, colIndex) => {
+              const isSelected =
+                rowIndex >= minRow &&
+                rowIndex <= maxRow &&
+                colIndex >= minCol &&
+                colIndex <= maxCol;
+
+              return (
+                <div
+                  key={`${rowIndex}-${colIndex}`}
+                  className={cn(
+                    "aspect-square w-8 h-8 md:w-9 md:h-9 lg:w-10 lg:h-10 flex items-center justify-center rounded-md border border-red-900/30 transition-colors duration-150",
+                    isSelected && "bg-red-600/40 border-red-500",
+                    isCorrect && isSelected && "animate-pulse-bright"
+                  )}
+                  onMouseDown={() => handleMouseDown(rowIndex, colIndex)}
+                  onMouseEnter={() => handleMouseMove(rowIndex, colIndex)}
+                >
+                  <div className={cn(
+                    "w-full h-full rounded-sm transition-all",
+                    isSelected && "bg-red-500/50 shadow-[0_0_8px_hsl(var(--primary))]"
+                    )} />
+                </div>
+              );
+            })
           )}
         </div>
         <p className="mt-6 text-yellow-400 font-code">{rows * cols} Total Power Cells (Product)</p>
       </div>
+
+       <style jsx>{`
+        @keyframes pulse-bright {
+          0%, 100% { 
+            background-color: rgba(220, 38, 38, 0.7);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+          }
+          50% { 
+            background-color: rgba(255, 100, 100, 0.9);
+            box-shadow: 0 0 25px rgba(255, 100, 100, 1);
+          }
+        }
+        .animate-pulse-bright {
+          animation: pulse-bright 1.5s ease-in-out infinite;
+        }
+        @keyframes shake {
+          0%, 100% { transform: translateX(0); }
+          10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+          20%, 40%, 60%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+          animation: shake 0.5s ease-in-out;
+        }
+      `}</style>
     </div>
   );
 }
