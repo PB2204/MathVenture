@@ -6,6 +6,7 @@ import BreakApartBuilder from './break-apart-builder';
 import MentalMathMatrix from './mental-math-matrix';
 import PlaceValueVault from './place-value-vault';
 import BarGraphBattler from './bar-graph-battler';
+import PixelPictureGraph from './pixel-picture-graph';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -27,6 +28,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <PlaceValueVault />;
     case 'BarGraphBattler':
       return <BarGraphBattler />;
+    case 'PixelPictureGraph':
+      return <PixelPictureGraph />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;
