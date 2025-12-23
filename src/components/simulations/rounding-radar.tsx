@@ -8,7 +8,11 @@ import { Target, TrendingDown, TrendingUp } from 'lucide-react';
 import { useGamification } from '@/context/gamification-context';
 
 const generateNewProblem = () => {
-  const number = Math.floor(Math.random() * 800) + 100; // Random number between 100 and 899
+  let number;
+  do {
+    number = Math.floor(Math.random() * 800) + 100; // Random number between 100 and 899
+  } while (number % 5 === 0);
+
   const lowerBound = Math.floor(number / 10) * 10;
   const upperBound = lowerBound + 10;
   const correctAnswer =
