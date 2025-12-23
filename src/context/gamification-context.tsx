@@ -1,78 +1,74 @@
 'use client';
 
-import React, { createContext, useContext, useState, useMemo, useEffect } from 'react';
-import { syllabus } from '@/lib/syllabus';
+import React, { createContext, useContext, useState, useMemo, useEffect, useCallback } from 'react';
 import { useToast } from '@/hooks/use-toast';
-import { CheckCircle } from 'lucide-react';
 
-const XP_PER_LESSON = 100;
-
-const totalLessons = syllabus.reduce((acc, chapter) => acc + chapter.lessons.length, 0);
-const maxXP = totalLessons * XP_PER_LESSON;
+const XP_PER_LEVEL = 500;
 
 type GamificationContextType = {
   xp: number;
-  progress: number;
-  completedLessons: Set<string>;
-  completeLesson: (lessonId: string) => void;
-  isLessonCompleted: (lessonId: string) => boolean;
+  level: number;
+  addXp: (amount: number) => void;
+  xpInLevel: number;
+  levelProgress: number;
 };
 
 const GamificationContext = createContext<GamificationContextType | undefined>(undefined);
 
 export function GamificationProvider({ children }: { children: React.ReactNode }) {
-  const [completedLessons, setCompletedLessons] = useState<Set<string>>(new Set());
+  const [xp, setXp] = useState(0);
   const { toast } = useToast();
 
   useEffect(() => {
     try {
-      const savedData = localStorage.getItem('mathventure-progress');
-      if (savedData) {
-        setCompletedLessons(new Set(JSON.parse(savedData)));
+      const savedXp = localStorage.getItem('mathventure-xp');
+      if (savedXp) {
+        setXp(JSON.parse(savedXp));
       }
     } catch (error) {
-      console.error("Could not load progress from localStorage", error);
+      console.error("Could not load XP from localStorage", error);
     }
   }, []);
 
-  const saveProgress = (lessons: Set<string>) => {
+  const saveXp = (newXp: number) => {
     try {
-      localStorage.setItem('mathventure-progress', JSON.stringify(Array.from(lessons)));
+      localStorage.setItem('mathventure-xp', JSON.stringify(newXp));
     } catch (error) {
-      console.error("Could not save progress to localStorage", error);
+      console.error("Could not save XP to localStorage", error);
     }
   };
-
-  const completeLesson = (lessonId: string) => {
-    if (completedLessons.has(lessonId)) return;
-
-    const newCompletedLessons = new Set(completedLessons);
-    newCompletedLessons.add(lessonId);
-    setCompletedLessons(newCompletedLessons);
-    saveProgress(newCompletedLessons);
-    
-    toast({
-      title: "Lesson Complete!",
-      description: `You've earned ${XP_PER_LESSON} XP!`,
-      className: 'bg-[#0a3d13] border-[#39FF14] text-white',
-    });
-  };
   
-  const isLessonCompleted = (lessonId: string) => {
-    return completedLessons.has(lessonId);
-  }
+  const level = Math.floor(xp / XP_PER_LEVEL) + 1;
+  
+  const addXp = useCallback((amount: number) => {
+    const newXp = xp + amount;
+    const newLevel = Math.floor(newXp / XP_PER_LEVEL) + 1;
+
+    if (newLevel > level) {
+      toast({
+        title: "Level Up!",
+        description: `You've reached Level ${newLevel}!`,
+        className: 'bg-[#0a3d13] border-[#39FF14] text-white',
+      });
+    }
+    
+    setXp(newXp);
+    saveXp(newXp);
+  }, [xp, level, toast]);
+
 
   const value = useMemo(() => {
-    const xp = completedLessons.size * XP_PER_LESSON;
-    const progress = maxXP > 0 ? (xp / maxXP) * 100 : 0;
+    const xpInLevel = xp % XP_PER_LEVEL;
+    const levelProgress = (xpInLevel / XP_PER_LEVEL) * 100;
+    
     return {
       xp,
-      progress,
-      completedLessons,
-      completeLesson,
-      isLessonCompleted
+      level,
+      addXp,
+      xpInLevel,
+      levelProgress,
     };
-  }, [completedLessons, completeLesson, isLessonCompleted]);
+  }, [xp, level, addXp]);
 
   return <GamificationContext.Provider value={value}>{children}</GamificationContext.Provider>;
 }

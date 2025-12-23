@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { Target, TrendingDown, TrendingUp } from 'lucide-react';
+import { useGamification } from '@/context/gamification-context';
 
 const generateNewProblem = () => {
   const number = Math.floor(Math.random() * 800) + 100; // Random number between 100 and 899
@@ -23,12 +24,14 @@ export default function RoundingRadar() {
   const [problem, setProblem] = useState(generateNewProblem());
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [key, setKey] = useState(0);
+  const { addXp } = useGamification();
 
   const handleAnswer = useCallback((selectedOption: number) => {
     if (feedback) return; // Prevent multiple clicks
 
     if (selectedOption === problem.correctAnswer) {
       setFeedback('correct');
+      addXp(10);
     } else {
       setFeedback('incorrect');
     }
@@ -39,7 +42,7 @@ export default function RoundingRadar() {
       setProblem(generateNewProblem());
       setKey(prev => prev + 1);
     }, 1500);
-  }, [problem.correctAnswer, feedback]);
+  }, [problem.correctAnswer, feedback, addXp]);
 
   return (
     <div className="flex flex-col items-center justify-center p-4 md:p-8 space-y-12 h-full">

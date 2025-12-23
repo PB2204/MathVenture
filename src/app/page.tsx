@@ -5,7 +5,6 @@ import { CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle } from 'lucide-react';
-import { useGamification } from '@/context/gamification-context';
 import { Progress } from '@/components/ui/progress';
 
 const chapterColors = [
@@ -14,7 +13,10 @@ const chapterColors = [
 ];
 
 export default function Home() {
-  const { isLessonCompleted } = useGamification();
+
+  // This component no longer needs gamification context directly
+  // The completion status will be derived or handled differently in the future.
+  // For now, we will render all lessons as available.
 
   return (
     <div className="flex flex-col gap-8">
@@ -26,10 +28,8 @@ export default function Home() {
       <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
         {syllabus.map((chapter, index) => {
           const chapterColor = chapterColors[index % chapterColors.length];
-          const completedInChapter = chapter.lessons.filter(l => isLessonCompleted(`${chapter.id}-${l.id}`)).length;
-          const totalInChapter = chapter.lessons.length;
-          const progressPercentage = totalInChapter > 0 ? (completedInChapter / totalInChapter) * 100 : 0;
-          const isChapterComplete = progressPercentage === 100;
+          const progressPercentage = 0; // Placeholder until lesson completion is tracked again
+          const isChapterComplete = false;
 
           return (
             <div
@@ -56,27 +56,17 @@ export default function Home() {
               <CardContent className="p-2 flex flex-col gap-2">
                 <div className="space-y-3">
                   {chapter.lessons.map((lesson) => {
-                      const lessonUniqueId = `${chapter.id}-${lesson.id}`;
-                      const isCompleted = isLessonCompleted(lessonUniqueId);
                       return (
                         <Link
                             key={lesson.id}
                             href={`/chapters/${chapter.id}/lessons/${lesson.id}`}
-                            className={`block p-3 rounded-md transition-colors ${
-                            isCompleted
-                                ? 'bg-green-500/10 hover:bg-green-500/20'
-                                : 'bg-secondary/50 hover:bg-secondary'
-                            }`}
+                            className={'block p-3 rounded-md transition-colors bg-secondary/50 hover:bg-secondary'}
                         >
                             <div className="flex items-center justify-between">
-                            <span className={`font-medium ${isCompleted ? 'text-[#39FF14]' : 'text-foreground'}`}>
+                            <span className={'text-foreground font-medium'}>
                                 {lesson.title}
                             </span>
-                            {isCompleted ? (
-                                <CheckCircle className="h-5 w-5 text-[#39FF14]" />
-                            ) : (
-                                <ArrowRight className="h-5 w-5 text-muted-foreground" />
-                            )}
+                              <ArrowRight className="h-5 w-5 text-muted-foreground" />
                             </div>
                         </Link>
                       );
