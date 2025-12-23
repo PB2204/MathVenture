@@ -14,6 +14,31 @@ type Problem = {
   answer: number;
 };
 
+const generateFallbackProblem = (): Problem => {
+    const operation = Math.random() > 0.5 ? 'addition' : 'subtraction';
+    let num1 = Math.floor(Math.random() * 899) + 100;
+    let num2 = Math.floor(Math.random() * 899) + 100;
+
+    if (operation === 'subtraction') {
+        if (num1 < num2) [num1, num2] = [num2, num1];
+        const answer = num1 - num2;
+        return {
+            text: `A starship's shield has ${num1} power. A direct hit drains ${num2} power. How much power remains?`,
+            answer,
+        };
+    } else {
+        if (num1 + num2 > 1000) {
+            num1 = Math.floor(num1 / 2);
+            num2 = Math.floor(num2 / 2);
+        }
+        const answer = num1 + num2;
+        return {
+            text: `Data cluster Alpha has ${num1} files. Cluster Beta has ${num2} files. What is the total number of files?`,
+            answer,
+        };
+    }
+};
+
 export default function PlaceValueVault() {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -36,9 +61,8 @@ export default function PlaceValueVault() {
       const result = await generateWordProblem({ operation });
       setProblem({ text: result.problem, answer: result.answer });
     } catch (error) {
-      console.error('Failed to generate word problem:', error);
-      // Fallback to a default problem in case of AI failure
-      setProblem({ text: 'A data packet is 640 kb. The next packet is 280 kb. What is the combined size?', answer: 920 });
+      console.error('Failed to generate word problem, using fallback:', error);
+      setProblem(generateFallbackProblem());
     } finally {
       setIsLoading(false);
     }
