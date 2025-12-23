@@ -1,0 +1,104 @@
+'use client';
+
+import { useState, useEffect, useCallback } from 'react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
+import { Target, TrendingDown, TrendingUp } from 'lucide-react';
+
+const generateNewProblem = () => {
+  const number = Math.floor(Math.random() * 800) + 100; // Random number between 100 and 899
+  const lowerBound = Math.floor(number / 10) * 10;
+  const upperBound = lowerBound + 10;
+  const correctAnswer =
+    number - lowerBound < upperBound - number ? lowerBound : upperBound;
+  return {
+    number,
+    options: [lowerBound, upperBound],
+    correctAnswer,
+  };
+};
+
+export default function RoundingRadar() {
+  const [problem, setProblem] = useState(generateNewProblem());
+  const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
+  const [key, setKey] = useState(0);
+
+  const handleAnswer = useCallback((selectedOption: number) => {
+    if (feedback) return; // Prevent multiple clicks
+
+    if (selectedOption === problem.correctAnswer) {
+      setFeedback('correct');
+    } else {
+      setFeedback('incorrect');
+    }
+
+    // After a short delay, generate a new problem
+    setTimeout(() => {
+      setFeedback(null);
+      setProblem(generateNewProblem());
+      setKey(prev => prev + 1);
+    }, 1500);
+  }, [problem.correctAnswer, feedback]);
+
+  return (
+    <div className="flex flex-col items-center justify-center p-4 md:p-8 space-y-12 h-full">
+      <div className="text-center space-y-2">
+        <h2 className="text-xl font-bold text-primary tracking-widest uppercase">Incoming Object</h2>
+        <p className="text-muted-foreground">Neutralize the meteor by rounding to the nearest 10.</p>
+      </div>
+      
+      {/* Meteor */}
+      <div 
+        key={key}
+        className="animate-fade-in-down"
+      >
+        <Card className={cn(
+          "bg-secondary/30 border-2 rounded-full w-48 h-48 flex items-center justify-center transition-all duration-500",
+          feedback === 'correct' && "border-green-500 shadow-[0_0_30px_#39FF14] scale-110",
+          feedback === 'incorrect' && "border-destructive shadow-[0_0_30px_#FF0000] animate-shake"
+        )}>
+          <CardContent className="p-0 flex flex-col items-center justify-center text-center">
+             <Target className="w-8 h-8 text-primary mb-2" />
+            <span className="text-6xl font-mono font-bold text-white">{problem.number}</span>
+          </CardContent>
+        </Card>
+      </div>
+
+
+      {/* Gravity Wells / Targets */}
+      <div className="flex items-center justify-center gap-8 md:gap-16 w-full max-w-lg">
+        {problem.options.map((option) => (
+          <Button
+            key={option}
+            onClick={() => handleAnswer(option)}
+            disabled={!!feedback}
+            className={cn(
+              "w-40 h-24 text-3xl font-mono transition-all duration-300 transform hover:scale-110",
+              "bg-secondary/50 border-primary/50 border-2 text-primary",
+              "hover:bg-primary/20 hover:shadow-glow-primary",
+              feedback && option === problem.correctAnswer && "bg-green-500/30 border-green-500 text-white animate-pulse",
+              feedback === 'incorrect' && option !== problem.correctAnswer && "bg-destructive/30 border-destructive"
+            )}
+          >
+            <div className='flex flex-col items-center justify-center gap-2'>
+              {option < problem.number ? <TrendingDown /> : <TrendingUp />}
+              {option}
+            </div>
+          </Button>
+        ))}
+      </div>
+      
+      <style jsx>{`
+        @keyframes shake {
+          0%, 100% { transform: translateX(0); }
+          10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+          20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+        .animate-shake {
+          animation: shake 0.5s ease-in-out;
+        }
+      `}</style>
+    </div>
+  );
+}

@@ -2,7 +2,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar';
 };
 
 export type Chapter = {
@@ -16,7 +16,7 @@ export const syllabus: Chapter[] = [
     id: '1',
     title: 'Addition & Subtraction within 1,000',
     lessons: [
-      { id: '1', title: 'Rounding Radar', description: 'Incoming meteors have 3-digit numbers; "blast" them by rounding to the nearest 10 or 100.' },
+      { id: '1', title: 'Rounding Radar', description: 'Incoming meteors have 3-digit numbers; "blast" them by rounding to the nearest 10 or 100.', simulationComponent: 'RoundingRadar' },
       { id: '2', title: 'The Great Estimate', description: 'Quickly choose the best estimate for a sum before the timer runs out.' },
       { id: '3', title: 'Break-Apart Builder', description: 'Physically drag digits into hundreds, tens, and ones to build a "Power Bridge".' },
       { id: '4', title: 'Mental Math Matrix', description: 'Solve addition/subtraction problems using only mental math strategies to unlock doors.' },
@@ -140,7 +140,7 @@ export const syllabus: Chapter[] = [
       { id: '1', title: 'Polygon Polisher', description: 'Sort shapes into "Polygons" and "Not Polygons".' },
       { id: '2', title: 'Angle Aim', description: 'Identify if an angle in a shape is "Right," "Less than," or "Greater than" a right angle.' },
       { id: '3', title: 'Quadrilateral Quest', description: 'Identify a shape as a Square, Rhombus, or Trapezoid based on its "Traits".' },
-      { id: '4l', title: 'Triangle Tracker', description: 'Categorize triangles by their sides and angles.' },
+      { id: '4', title: 'Triangle Tracker', description: 'Categorize triangles by their sides and angles.' },
       { id: '5', title: 'Shape Shader', description: 'Divide a shape into equal parts and color them to represent a fraction.' },
     ],
   },
