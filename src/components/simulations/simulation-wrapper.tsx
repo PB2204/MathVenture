@@ -14,6 +14,7 @@ import EqualGroupExplorer from './equal-group-explorer';
 import NumberLineJumper from './number-line-jumper';
 import TheRepeater from './the-repeater';
 import CommutativeFlip from './commutative-flip';
+import DistributiveLaser from './distributive-laser';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -51,6 +52,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <TheRepeater />;
     case 'CommutativeFlip':
       return <CommutativeFlip />;
+    case 'DistributiveLaser':
+      return <DistributiveLaser />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;

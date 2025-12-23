@@ -2,7 +2,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser';
 };
 
 export type Chapter = {
@@ -42,14 +42,14 @@ export const syllabus: Chapter[] = [
       { id: '2', title: 'Number Line Jumper', description: 'Command a robot to "skip-count" across a digital number line to see the product.', simulationComponent: 'NumberLineJumper' },
       { id: '3', title: 'Array Architect', description: 'Click-and-drag to light up a grid (e.g., 3 rows of 5) to see the product.', simulationComponent: 'ArrayBuilder' },
       { id: '4', title: 'The Repeater', description: 'Convert a long addition string (e.g., 2+2+2+2) into a multiplication equation.', simulationComponent: 'TheRepeater' },
-      { id: '5', title: 'Commutative Flip', description: 'Watch a 2x5 array rotate 90 degrees to prove it’s the same as 5x2.', simulationComponent: 'CommutativeFlip' },
+      { id: '5', title: 'Commutative Flip-Core', description: 'Watch a 2x5 array rotate 90 degrees to prove it’s the same as 5x2.', simulationComponent: 'CommutativeFlip' },
     ],
   },
   {
     id: '4',
     title: 'Multiplication Facts & Strategies',
     lessons: [
-      { id: '1', title: 'The Distributor', description: 'Use a laser to "cut" a large array into two smaller, easier ones.' },
+      { id: '1', title: 'The Distributive Laser', description: 'Use a laser to "cut" a large array into two smaller, easier ones.', simulationComponent: 'DistributiveLaser' },
       { id: '2', title: 'Pattern Pulse', description: 'Find the hidden color patterns on a 0–10 multiplication table.' },
       { id: '3', title: 'Fact Fire', description: 'Rapid-fire game where you hit targets representing facts for 2s, 5s, and 10s.' },
       { id: '4', title: 'The Associative Link', description: 'Group three numbers in different ways to see which "Link" is easiest to solve.' },
