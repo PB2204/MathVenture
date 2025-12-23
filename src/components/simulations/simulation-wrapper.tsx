@@ -18,6 +18,7 @@ import DistributiveLaser from './distributive-laser';
 import PatternPulse from './pattern-pulse';
 import FactFire from './fact-fire';
 import AssociativeLink from './associative-link';
+import MultiplyOrBust from './multiply-or-bust';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -63,6 +64,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <FactFire />;
     case 'AssociativeLink':
       return <AssociativeLink />;
+    case 'MultiplyOrBust':
+      return <MultiplyOrBust />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;
