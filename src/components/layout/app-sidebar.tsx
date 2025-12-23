@@ -21,7 +21,7 @@ export function AppSidebar() {
 
   return (
     <Sidebar side="right">
-      <SidebarHeader className="flex items-center justify-between">
+      <SidebarHeader className="flex items-center justify-between border-b">
         <Logo />
         <SidebarTrigger>
           <span className="sr-only">Toggle Menu</span>
@@ -42,11 +42,11 @@ export function AppSidebar() {
           <Accordion type="single" collapsible className="w-full" defaultValue={`item-${pathname.split('/')[2]}`}>
             {syllabus.map(chapter => (
               <AccordionItem key={chapter.id} value={`item-${chapter.id}`}>
-                <AccordionTrigger className="text-sm font-medium hover:no-underline px-3 py-2 hover:bg-sidebar-accent rounded-md">
-                  {chapter.title}
+                <AccordionTrigger className="text-sm font-medium hover:no-underline px-3 py-2 rounded-md transition-colors hover:bg-sidebar-accent focus:bg-sidebar-accent">
+                  {`Chapter ${chapter.id}: ${chapter.title}`}
                 </AccordionTrigger>
                 <AccordionContent>
-                  <SidebarMenu className="py-2">
+                  <SidebarMenu className="py-2 pl-4">
                     {chapter.lessons.map(lesson => {
                       const lessonPath = `/chapters/${chapter.id}/lessons/${lesson.id}`;
                       const lessonUniqueId = `${chapter.id}-${lesson.id}`;
@@ -56,7 +56,7 @@ export function AppSidebar() {
                             <SidebarMenuButton
                               variant="ghost"
                               isActive={pathname === lessonPath}
-                              className="justify-start"
+                              className="justify-start h-auto py-1.5"
                             >
                               {lesson.title}
                             </SidebarMenuButton>
