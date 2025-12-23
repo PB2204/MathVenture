@@ -85,8 +85,45 @@
 }
 
 @layer utilities {
+  .bg-grid-pattern {
+    background-image: linear-gradient(hsl(var(--primary) / 0.05) 1px, transparent 1px),
+      linear-gradient(to right, hsl(var(--primary) / 0.05) 1px, transparent 1px);
+    background-size: 2rem 2rem;
+  }
+
+  @keyframes fade-in-down {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fade-in-down {
+    animation: fade-in-down 0.5s ease-out forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.5s ease-out forwards;
+  }
+
   @keyframes pulsate {
-    0%, 100% {
+    0%,
+    100% {
       transform: scale(1);
       filter: drop-shadow(0 0 4px hsl(var(--primary)));
     }
@@ -95,7 +132,7 @@
       filter: drop-shadow(0 0 12px hsl(var(--primary)));
     }
   }
-  
+
   .animate-pulsate {
     animation: pulsate 3s ease-in-out infinite;
   }
