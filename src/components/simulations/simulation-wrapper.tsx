@@ -1,6 +1,7 @@
 import type { Lesson } from '@/lib/syllabus';
 import ArrayBuilder from './array-builder';
 import RoundingRadar from './rounding-radar';
+import GreatEstimate from './great-estimate';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -12,6 +13,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <ArrayBuilder />;
     case 'RoundingRadar':
       return <RoundingRadar />;
+    case 'GreatEstimate':
+      return <GreatEstimate />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;
