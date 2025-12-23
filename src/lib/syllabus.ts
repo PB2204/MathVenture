@@ -14,23 +14,25 @@ export type Chapter = {
 export const syllabus: Chapter[] = [
   {
     id: '1',
-    title: 'Chapter 1: Number Concepts',
+    title: 'Addition and Subtraction Within 1,000',
     lessons: [
       { id: '1', title: 'Understanding Place Value', description: 'Grasp the concept of ones, tens, and hundreds.' },
       { id: '2', title: 'Comparing Numbers', description: 'Learn to compare numbers using <, >, and =.' },
+      { id: '3', title: 'Basic Addition', description: 'Master the fundamentals of adding numbers.' },
+      { id: '4', title: 'Basic Subtraction', description: 'Master the fundamentals of subtracting numbers.' },
     ],
   },
   {
     id: '2',
-    title: 'Chapter 2: Addition & Subtraction',
+    title: 'Represent and Interpret Data',
     lessons: [
-      { id: '1', title: 'Basic Addition', description: 'Master the fundamentals of adding numbers.' },
-      { id: '2', title: 'Basic Subtraction', description: 'Master the fundamentals of subtracting numbers.' },
+        { id: '1', title: 'Bar Graphs', description: 'Learn to read and create bar graphs.' },
+        { id: '2', title: 'Picture Graphs', description: 'Represent data using pictures.' },
     ],
   },
   {
     id: '3',
-    title: 'Chapter 3: Multiplication',
+    title: 'Understand Multiplication',
     lessons: [
       { id: '1', title: 'Count Equal Groups', description: 'Understand multiplication as repeated addition.' },
       { id: '2', title: 'Array Builder', description: 'Use the Array Builder to visualize multiplication.', simulationComponent: 'ArrayBuilder' },
@@ -38,27 +40,39 @@ export const syllabus: Chapter[] = [
   },
   {
     id: '4',
-    title: 'Chapter 4: Division',
-    lessons: [{ id: '1', title: 'Understanding Division', description: 'Learn the basics of dividing numbers.' }],
+    title: 'Multiplication Facts and Strategies',
+    lessons: [
+      { id: '1', title: 'Multiply by 2 and 5', description: 'Learn strategies for multiplying by 2 and 5.' },
+      { id: '2', title: 'Multiply by 10', description: 'Learn strategies for multiplying by 10.' },
+    ],
   },
   {
     id: '5',
-    title: 'Chapter 5: Time & Money',
-    lessons: [{ id: '1', title: 'Telling Time', description: 'Learn to read analog and digital clocks.' }],
+    title: 'Use Multiplication Facts',
+    lessons: [
+        { id: '1', title: 'Patterns on the Multiplication Table', description: 'Discover patterns in multiplication.' },
+        { id: '2', title: 'Order of Operations', description: 'Learn about PEMDAS.' }
+    ],
   },
   {
     id: '6',
-    title: 'Chapter 6: Measurement',
-    lessons: [{ id: '1', title: 'Units of Length', description: 'Understand inches, feet, and yards.' }],
+    title: 'Understand Division',
+    lessons: [
+      { id: '1', title: 'Relate Multiplication and Division', description: 'Understand how multiplication and division are related.' },
+      { id: '2', title: 'Division as Sharing', description: 'Learn the basics of dividing numbers by sharing.' }
+    ],
   },
   {
     id: '7',
-    title: 'Chapter 7: Data & Graphs',
-    lessons: [{ id: '1', title: 'Bar Graphs', description: 'Learn to read and create bar graphs.' }],
+    title: 'Division Facts and Strategies',
+    lessons: [
+      { id: '1', title: 'Divide by 2 and 5', description: 'Practice dividing by 2 and 5.' },
+      { id: '2', title: 'Divide by 10', description: 'Practice dividing by 10.' }
+    ],
   },
   {
     id: '8',
-    title: 'Chapter 8: Fractions',
+    title: 'Understand Fractions',
     lessons: [
       { id: '1', title: 'Intro to Fractions', description: 'What is a fraction?' },
       { id: '2', title: 'Fractions on a Number Line', description: 'Visualize fractions on a number line.' },
@@ -66,22 +80,34 @@ export const syllabus: Chapter[] = [
   },
   {
     id: '9',
-    title: 'Chapter 9: Geometry',
-    lessons: [{ id: '1', title: '2D Shapes', description: 'Identify common two-dimensional shapes.' }],
+    title: 'Compare Fractions',
+    lessons: [
+      { id: '1', title: 'Compare Fractions with the Same Denominator', description: 'Learn to compare fractions that have the same bottom number.' },
+      { id: '2', title: 'Compare Fractions with the Same Numerator', description: 'Learn to compare fractions that have the same top number.' },
+    ],
   },
   {
     id: '10',
-    title: 'Chapter 10: Advanced Operations',
-    lessons: [{ id: '1', title: 'Order of Operations', description: 'Learn about PEMDAS.' }],
+    title: 'Time, Length, Liquid Volume, and Mass',
+    lessons: [
+      { id: '1', title: 'Telling Time', description: 'Learn to read analog and digital clocks.' },
+      { id: '2', title: 'Units of Length', description: 'Understand inches, feet, and yards.' },
+    ],
   },
   {
     id: '11',
-    title: 'Chapter 11: Decimals',
-    lessons: [{ id: '1', title: 'Intro to Decimals', description: 'Understand the relationship between fractions and decimals.' }],
+    title: 'Perimeter and Area',
+    lessons: [
+      { id: '1', title: 'Measuring Perimeter', description: 'Find the perimeter of shapes.' },
+      { id: '2', title: 'Measuring Area', description: 'Find the area of shapes by counting unit squares.' },
+    ],
   },
   {
     id: '12',
-    title: 'Chapter 12: Problem Solving',
-    lessons: [{ id: '1', title: 'Word Problems', description: 'Apply your math skills to solve real-world problems.' }],
+    title: 'Two-Dimensional Shapes',
+    lessons: [
+      { id: '1', title: 'Identify 2D Shapes', description: 'Identify common two-dimensional shapes.' },
+      { id: '2', title: 'Angles in Shapes', description: 'Learn about angles in different shapes.' },
+    ],
   },
 ];

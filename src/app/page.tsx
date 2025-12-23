@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle } from 'lucide-react';
 import { useGamification } from '@/context/gamification-context';
+import { Progress } from '@/components/ui/progress';
 
 const chapterColors = [
   '#4A90E2', '#50E3C2', '#F5A623', '#F8E71C', '#D0021B', '#9013FE',
@@ -27,14 +28,16 @@ export default function Home() {
           const chapterColor = chapterColors[index % chapterColors.length];
           const completedInChapter = chapter.lessons.filter(l => isLessonCompleted(`${chapter.id}-${l.id}`)).length;
           const totalInChapter = chapter.lessons.length;
+          const progressPercentage = totalInChapter > 0 ? (completedInChapter / totalInChapter) * 100 : 0;
 
           return (
             <div
               key={chapter.id}
-              className="bg-secondary/20 backdrop-blur-sm border rounded-lg p-4 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1"
+              className="bg-secondary/20 backdrop-blur-sm border rounded-lg p-4 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_15px_rgba(255,0,0,0.5)]"
               style={{
                 '--chapter-color': chapterColor,
-                borderColor: 'hsl(var(--border) / 0.5)',
+                borderColor: 'hsl(var(--primary) / 0.3)',
+                boxShadow: '0 0 10px rgba(255,0,0,0.3)',
                 animation: `fade-in-up 0.5s ease-out ${0.2 + index * 0.1}s forwards`,
                 opacity: 0,
               } as React.CSSProperties}
@@ -50,9 +53,6 @@ export default function Home() {
                     </Badge>
                     <CardTitle className="font-headline text-xl mt-2">{chapter.title}</CardTitle>
                   </div>
-                  <div className="font-code text-sm text-muted-foreground whitespace-nowrap">
-                    {completedInChapter}/{totalInChapter}
-                  </div>
                 </div>
               </CardHeader>
               <CardContent className="p-2 flex flex-col gap-2">
@@ -66,16 +66,16 @@ export default function Home() {
                             href={`/chapters/${chapter.id}/lessons/${lesson.id}`}
                             className={`block p-3 rounded-md transition-colors ${
                             isCompleted
-                                ? 'bg-primary/20 hover:bg-primary/30'
+                                ? 'bg-green-500/10 hover:bg-green-500/20'
                                 : 'bg-secondary/50 hover:bg-secondary'
                             }`}
                         >
                             <div className="flex items-center justify-between">
-                            <span className={`font-medium ${isCompleted ? 'text-primary' : 'text-foreground'}`}>
+                            <span className={`font-medium ${isCompleted ? 'text-[#39FF14]' : 'text-foreground'}`}>
                                 {lesson.title}
                             </span>
                             {isCompleted ? (
-                                <CheckCircle className="h-5 w-5 text-green-400" />
+                                <CheckCircle className="h-5 w-5 text-[#39FF14]" />
                             ) : (
                                 <ArrowRight className="h-5 w-5 text-muted-foreground" />
                             )}
@@ -85,6 +85,9 @@ export default function Home() {
                   })}
                 </div>
               </CardContent>
+              <div className="p-2 mt-2">
+                <Progress value={progressPercentage} className="h-2 [&>div]:bg-primary" />
+              </div>
             </div>
           );
         })}
