@@ -136,10 +136,17 @@ export default function DataDetective() {
                 </div>
 
                 {/* Bars Area */}
-                <div className="flex-1 flex flex-col justify-end gap-4">
+                <div className="flex-1 flex flex-col justify-end gap-4 relative">
+                     {/* Horizontal Grid Lines */}
+                    <div className="absolute inset-0 flex flex-col justify-between">
+                        {Array.from({ length: 11 }).map((_, i) => (
+                            <div key={i} className="w-full h-px bg-primary/20"></div>
+                        ))}
+                    </div>
+
                     <div className="flex-1 flex items-end justify-around gap-4 select-none">
                         {problem.data.map((item) => (
-                            <div key={item.category} className="flex flex-col items-center h-full w-1/5">
+                            <div key={item.category} className="flex flex-col items-center h-full w-1/5 z-10">
                                 <div className="relative flex-1 w-full flex items-end">
                                     <div className="w-full relative group" style={{ height: `${item.value}%` }}>
                                         <div 
