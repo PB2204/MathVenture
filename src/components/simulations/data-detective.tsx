@@ -11,7 +11,7 @@ import { useTypewriter } from '@/hooks/use-typewriter';
 
 
 const CATEGORIES = ['Red', 'Blue', 'Green', 'Yellow'];
-const MAX_VALUE = 100;
+const MAX_VALUE = 25;
 
 type DataSet = {
   category: string;
@@ -28,10 +28,9 @@ type Problem = {
 const generateProblem = (): Problem => {
   const colors = ['#FF0000', '#00FFFF', '#39FF14', '#F5A623'];
   const data = CATEGORIES.map((cat, index) => {
-      const randomFactor = Math.floor(Math.random() * 19) + 2; // generates 2..20
       return {
           category: cat,
-          value: randomFactor * 5, // Ensures value is a multiple of 5 between 10 and 100
+          value: Math.floor(Math.random() * MAX_VALUE) + 1,
           color: colors[index],
       }
   });
@@ -77,6 +76,32 @@ const DECRYPTED_MESSAGES = [
     "Source code for 'Array Architect' has been updated.",
     "Cyber-Bot has new hints available."
 ];
+
+const TallyMarks = ({ count, color }: { count: number, color: string }) => {
+    const groupsOfFive = Math.floor(count / 5);
+    const remainder = count % 5;
+  
+    return (
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        {Array.from({ length: groupsOfFive }).map((_, i) => (
+          <svg key={i} width="30" height="24" viewBox="0 0 30 24" className="stroke-current" style={{ color: color }}>
+            <path d="M2 2 L 2 22" strokeWidth="3" />
+            <path d="M8 2 L 8 22" strokeWidth="3" />
+            <path d="M14 2 L 14 22" strokeWidth="3" />
+            <path d="M20 2 L 20 22" strokeWidth="3" />
+            <path d="M26 2 L 4 22" strokeWidth="3" />
+          </svg>
+        ))}
+        <div className="flex gap-x-1.5">
+          {Array.from({ length: remainder }).map((_, i) => (
+            <svg key={i} width="4" height="24" viewBox="0 0 4 24" className="stroke-current" style={{ color: color }}>
+                <path d="M2 2 L 2 22" strokeWidth="3" />
+            </svg>
+          ))}
+        </div>
+      </div>
+    );
+  };
 
 export default function DataDetective() {
   const [problem, setProblem] = useState<Problem | null>(null);
@@ -125,44 +150,22 @@ export default function DataDetective() {
         </div>
 
         <div className="w-full max-w-4xl flex flex-col lg:flex-row gap-8">
-            {/* Graph */}
-            <div className="flex-1 min-h-[300px] bg-secondary/20 border border-primary/20 rounded-lg p-4 flex gap-4 animate-fade-in-up">
-                {/* Vertical Axis */}
-                <div className="flex flex-col justify-between items-end text-xs text-muted-foreground h-full relative">
-                    {Array.from({ length: 11 }, (_, i) => (10 - i) * 10).map(value => (
-                        <span key={value}>{value}</span>
-                    ))}
-                    <div className="absolute right-[-8px] top-0 h-full w-px bg-primary/30"></div>
-                </div>
-
-                {/* Bars Area */}
-                <div className="flex-1 flex flex-col justify-end gap-4 relative">
-                     {/* Horizontal Grid Lines */}
-                    <div className="absolute inset-0 flex flex-col justify-between">
-                        {Array.from({ length: 11 }).map((_, i) => (
-                            <div key={i} className="w-full h-px bg-primary/20"></div>
-                        ))}
-                    </div>
-
-                    <div className="flex-1 flex items-end justify-around gap-4 select-none">
-                        {problem.data.map((item) => (
-                            <div key={item.category} className="flex flex-col items-center justify-end h-full w-1/5 z-10">
-                                <div className="w-full relative group" style={{ height: `${item.value}%` }}>
-                                    <div 
-                                        className="absolute inset-0"
-                                        style={{ 
-                                            backgroundColor: item.color,
-                                            boxShadow: `0 0 15px ${item.color}` 
-                                        }}
-                                    />
-                                </div>
-                                <div className="text-sm font-bold mt-2 text-white/80">{item.category}</div>
+            {/* Tally Mark Display */}
+            <Card className="flex-1 bg-secondary/20 border border-primary/20 rounded-lg p-6 space-y-4 animate-fade-in-up">
+                <CardHeader className="p-0">
+                    <CardTitle className="font-headline text-primary">Signal Counts</CardTitle>
+                </CardHeader>
+                <CardContent className="p-0 space-y-4">
+                    {problem.data.map(item => (
+                        <div key={item.category} className="flex flex-col sm:flex-row sm:items-center sm:gap-4">
+                            <div className="w-24 shrink-0 text-white font-bold" style={{color: item.color}}>{item.category}</div>
+                            <div className="flex-1">
+                                <TallyMarks count={item.value} color={item.color} />
                             </div>
-                        ))}
-                    </div>
-                    <div className="w-full h-px bg-primary/30" />
-                </div>
-            </div>
+                        </div>
+                    ))}
+                </CardContent>
+            </Card>
 
             {/* Terminal */}
             <Card className="lg:w-1/2 bg-black/50 border-cyan-500/30 backdrop-blur-sm animate-fade-in-up" style={{animationDelay: '200ms'}}>
