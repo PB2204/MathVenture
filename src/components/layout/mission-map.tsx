@@ -117,7 +117,7 @@ export const MissionMap: React.FC<MissionMapProps> = ({ isOpen, onClose }) => {
           </div>
         </div>
 
-        <div className="mt-auto pt-6 text-center text-[10px] text-red-900 uppercase tracking-widest font-mono flex justify-between">
+        <div className="mt-auto pt-6 text-center text-[10px] text-red-500 uppercase tracking-widest font-mono flex justify-between">
           <span>System Status: Online | Version 1.0.2-Cyber</span>
           <span>System Time: {currentTime}</span>
         </div>
