@@ -2,7 +2,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer';
 };
 
 export type Chapter = {
@@ -38,7 +38,7 @@ export const syllabus: Chapter[] = [
     id: '3',
     title: 'Understand Multiplication',
     lessons: [
-      { id: '1', title: 'Equal Group Explorer', description: 'Drop "Energy Cells" into containers to create equal groups.' },
+      { id: '1', title: 'Equal Group Explorer', description: 'Drop "Energy Cells" into containers to create equal groups.', simulationComponent: 'EqualGroupExplorer' },
       { id: '2', title: 'Number Line Jumper', description: 'Command a robot to "skip-count" across a digital number line.' },
       { id: '3', title: 'Array Architect', description: 'Click-and-drag to light up a grid (e.g., 3 rows of 5) to see the product.', simulationComponent: 'ArrayBuilder' },
       { id: '4', title: 'The Repeater', description: 'Convert a long addition string (e.g., 2+2+2+2) into a multiplication equation.' },

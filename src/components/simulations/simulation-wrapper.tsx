@@ -10,6 +10,7 @@ import PixelPictureGraph from './pixel-picture-graph';
 import LinePlotLaser from './line-plot-laser';
 import DataDetective from './data-detective';
 import SurveySatellite from './survey-satellite';
+import EqualGroupExplorer from './equal-group-explorer';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -39,6 +40,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <DataDetective />;
     case 'SurveySatellite':
       return <SurveySatellite />;
+    case 'EqualGroupExplorer':
+      return <EqualGroupExplorer />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;
