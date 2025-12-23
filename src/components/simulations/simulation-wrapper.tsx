@@ -13,6 +13,7 @@ import SurveySatellite from './survey-satellite';
 import EqualGroupExplorer from './equal-group-explorer';
 import NumberLineJumper from './number-line-jumper';
 import TheRepeater from './the-repeater';
+import CommutativeFlip from './commutative-flip';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -48,6 +49,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <NumberLineJumper />;
     case 'TheRepeater':
       return <TheRepeater />;
+    case 'CommutativeFlip':
+      return <CommutativeFlip />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;

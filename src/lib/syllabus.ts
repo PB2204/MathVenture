@@ -2,7 +2,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip';
 };
 
 export type Chapter = {
@@ -42,7 +42,7 @@ export const syllabus: Chapter[] = [
       { id: '2', title: 'Number Line Jumper', description: 'Command a robot to "skip-count" across a digital number line to see the product.', simulationComponent: 'NumberLineJumper' },
       { id: '3', title: 'Array Architect', description: 'Click-and-drag to light up a grid (e.g., 3 rows of 5) to see the product.', simulationComponent: 'ArrayBuilder' },
       { id: '4', title: 'The Repeater', description: 'Convert a long addition string (e.g., 2+2+2+2) into a multiplication equation.', simulationComponent: 'TheRepeater' },
-      { id: '5', title: 'Commutative Flip', description: 'Watch a 2x5 array rotate 90 degrees to prove it’s the same as 5x2.' },
+      { id: '5', title: 'Commutative Flip', description: 'Watch a 2x5 array rotate 90 degrees to prove it’s the same as 5x2.', simulationComponent: 'CommutativeFlip' },
     ],
   },
   {
