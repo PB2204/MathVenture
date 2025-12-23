@@ -26,7 +26,7 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarMenu>
           <SidebarMenuItem>
-            <Link href="/">
+            <Link href="/" passHref>
               <SidebarMenuButton isActive={pathname === '/'} tooltip="Dashboard">
                 <LayoutGrid />
                 <span>Dashboard</span>
@@ -48,7 +48,7 @@ export function AppSidebar() {
                       const lessonUniqueId = `${chapter.id}-${lesson.id}`;
                       return (
                         <SidebarMenuItem key={lessonUniqueId}>
-                          <Link href={lessonPath}>
+                          <Link href={lessonPath} passHref>
                             <SidebarMenuButton
                               variant="ghost"
                               isActive={pathname === lessonPath}
