@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
-import { Check, Loader2, RefreshCw, BarChart, Bug, Ghost, Rocket, View, Eye, Scan } from 'lucide-react';
+import { Check, Loader2, RefreshCw, BarChart, Bug, Ghost, Rocket, View, Eye, Scan, PencilRuler } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 
@@ -33,6 +33,32 @@ const generateCreatures = (): Creature[] => {
     counted: false,
   }));
 };
+
+const TallyMarks = ({ count, color }: { count: number, color: string }) => {
+    const groupsOfFive = Math.floor(count / 5);
+    const remainder = count % 5;
+  
+    return (
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        {Array.from({ length: groupsOfFive }).map((_, i) => (
+          <svg key={i} width="30" height="24" viewBox="0 0 30 24" className="stroke-current" style={{ color: color }}>
+            <path d="M2 2 L 2 22" strokeWidth="3" />
+            <path d="M8 2 L 8 22" strokeWidth="3" />
+            <path d="M14 2 L 14 22" strokeWidth="3" />
+            <path d="M20 2 L 20 22" strokeWidth="3" />
+            <path d="M26 2 L 4 22" strokeWidth="3" />
+          </svg>
+        ))}
+        <div className="flex gap-x-1.5">
+          {Array.from({ length: remainder }).map((_, i) => (
+            <svg key={i} width="4" height="24" viewBox="0 0 4 24" className="stroke-current" style={{ color: color }}>
+                <path d="M2 2 L 2 22" strokeWidth="3" />
+            </svg>
+          ))}
+        </div>
+      </div>
+    );
+  };
 
 export default function SurveySatellite() {
   const [creatures, setCreatures] = useState<Creature[]>([]);
@@ -156,26 +182,21 @@ export default function SurveySatellite() {
              })}
           </Card>
         ) : (
-           <Tabs defaultValue="bar" className="w-full">
+           <Tabs defaultValue="tally" className="w-full">
             <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="bar"><BarChart className="mr-2"/> Bar Graph</TabsTrigger>
+              <TabsTrigger value="tally"><PencilRuler className="mr-2"/> Tally Chart</TabsTrigger>
               <TabsTrigger value="picture"><View className="mr-2"/> Picture Graph</TabsTrigger>
             </TabsList>
-            <TabsContent value="bar">
-                <Card className="min-h-[400px] bg-secondary/20 border-primary/20 p-4 flex items-end justify-around gap-4 select-none">
-                    {CREATURE_TYPES.map((type, index) => (
-                        <div key={index} className="flex flex-col items-center h-full w-1/4">
-                             <div className="relative flex-1 w-full flex items-end">
-                                <div 
-                                    className="w-full relative group transition-all duration-500"
-                                    style={{ height: `${(creatureCounts[index] / maxCountInGraph) * 100}%`, backgroundColor: type.color, boxShadow: `0 0 15px ${type.color}`}}
-                                >
-                                     <div className="absolute -top-6 text-center w-full text-lg font-mono text-white opacity-90">{creatureCounts[index]}</div>
-                                </div>
-                             </div>
-                             <div className="text-sm font-bold mt-2 text-white/80 text-center">{type.name}</div>
-                        </div>
-                    ))}
+            <TabsContent value="tally">
+                <Card className="min-h-[400px] bg-secondary/20 border-primary/20 p-4 space-y-4">
+                  {CREATURE_TYPES.map((type, index) => (
+                      <div key={index} className="flex items-center gap-4">
+                          <h3 className="w-40 text-sm font-bold shrink-0" style={{color: type.color}}>{type.name}</h3>
+                          <div className="flex-1">
+                              <TallyMarks count={creatureCounts[index]} color={type.color} />
+                          </div>
+                      </div>
+                  ))}
                 </Card>
             </TabsContent>
             <TabsContent value="picture">
