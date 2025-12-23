@@ -23,6 +23,10 @@ export function Hud({ onMissionMapClick }: HudProps) {
     <header className="fixed top-0 left-0 w-full bg-black/90 backdrop-blur-md border-b border-red-900/50 z-50 p-4">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         
+        {/* Left Side: XP on Desktop, Logo on Mobile */}
+        <div className="md:hidden">
+          <Logo />
+        </div>
         <div className="hidden md:flex items-center gap-3">
           <div className="relative w-16 h-16">
             <svg className="transform -rotate-90 w-full h-full">
@@ -55,11 +59,13 @@ export function Hud({ onMissionMapClick }: HudProps) {
           </div>
         </div>
 
-        <div className="absolute left-1/2 -translate-x-1/2">
+        {/* Center: Logo on Desktop */}
+        <div className="hidden md:block absolute left-1/2 -translate-x-1/2">
           <Logo />
         </div>
 
-        <div className="hidden md:block">
+        {/* Right Side: Mission Map Button */}
+        <div>
           <button onClick={onMissionMapClick} className="px-4 py-1.5 border border-red-600 rounded-full text-[10px] text-red-500 uppercase hover:bg-red-600 hover:text-white transition-all">
             Mission Map
           </button>
