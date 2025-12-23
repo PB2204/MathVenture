@@ -7,6 +7,7 @@ import { GamificationProvider } from '@/context/gamification-context';
 import { Hud } from '@/components/layout/hud';
 import { useState } from 'react';
 import { MissionMap } from '@/components/layout/mission-map';
+import { LevelUpAnimation } from '@/components/effects/level-up-animation';
 
 // export const metadata: Metadata = {
 //   title: 'Mathventure',
@@ -33,6 +34,7 @@ export default function RootLayout({
         <div className="fixed inset-0 -z-10 h-full w-full bg-grid-pattern"></div>
         <div className="fixed inset-0 -z-10 h-full w-full bg-radial-gradient"></div>
         <GamificationProvider>
+            <LevelUpAnimation />
             <div className="flex min-h-screen w-full flex-col bg-transparent">
               <Hud onMissionMapClick={() => setIsMissionMapOpen(true)} />
               <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8 pt-48 md:pt-28">

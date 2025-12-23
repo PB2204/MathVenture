@@ -11,12 +11,15 @@ type GamificationContextType = {
   addXp: (amount: number) => void;
   xpInLevel: number;
   levelProgress: number;
+  isLevelingUp: boolean;
+  setIsLevelingUp: (isLevelingUp: boolean) => void;
 };
 
 const GamificationContext = createContext<GamificationContextType | undefined>(undefined);
 
 export function GamificationProvider({ children }: { children: React.ReactNode }) {
   const [xp, setXp] = useState(0);
+  const [isLevelingUp, setIsLevelingUp] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -38,23 +41,20 @@ export function GamificationProvider({ children }: { children: React.ReactNode }
     }
   };
   
-  const level = Math.floor(xp / XP_PER_LEVEL) + 1;
+  const level = useMemo(() => Math.floor(xp / XP_PER_LEVEL) + 1, [xp]);
   
   const addXp = useCallback((amount: number) => {
+    const currentLevel = Math.floor(xp / XP_PER_LEVEL) + 1;
     const newXp = xp + amount;
     const newLevel = Math.floor(newXp / XP_PER_LEVEL) + 1;
 
-    if (newLevel > level) {
-      toast({
-        title: "Level Up!",
-        description: `You've reached Level ${newLevel}!`,
-        className: 'bg-[#0a3d13] border-[#39FF14] text-white',
-      });
+    if (newLevel > currentLevel) {
+      setIsLevelingUp(true);
     }
     
     setXp(newXp);
     saveXp(newXp);
-  }, [xp, level, toast]);
+  }, [xp]);
 
 
   const value = useMemo(() => {
@@ -67,8 +67,10 @@ export function GamificationProvider({ children }: { children: React.ReactNode }
       addXp,
       xpInLevel,
       levelProgress,
+      isLevelingUp,
+      setIsLevelingUp,
     };
-  }, [xp, level, addXp]);
+  }, [xp, level, addXp, isLevelingUp]);
 
   return <GamificationContext.Provider value={value}>{children}</GamificationContext.Provider>;
 }
