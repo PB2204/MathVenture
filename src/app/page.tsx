@@ -33,11 +33,10 @@ export default function Home() {
           return (
             <div
               key={chapter.id}
-              className="bg-secondary/20 backdrop-blur-sm border rounded-lg p-4 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_15px_rgba(255,0,0,0.5)]"
+              className="bg-secondary/20 backdrop-blur-sm border rounded-lg p-4 transition-all duration-300 hover:scale-105 hover:shadow-glow-primary"
               style={{
                 '--chapter-color': chapterColor,
                 borderColor: 'hsl(var(--primary) / 0.3)',
-                boxShadow: '0 0 10px rgba(255,0,0,0.3)',
                 animation: `fade-in-up 0.5s ease-out ${0.2 + index * 0.1}s forwards`,
                 opacity: 0,
               } as React.CSSProperties}

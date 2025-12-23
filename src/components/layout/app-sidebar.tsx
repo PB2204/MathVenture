@@ -22,12 +22,10 @@ import { syllabus } from '@/lib/syllabus';
 import { Logo } from './logo';
 import {
   Map,
-  Zap,
   Shield,
   BarChart,
   Settings,
   User,
-  GitCommitHorizontal,
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useGamification } from '@/context/gamification-context';
@@ -56,7 +54,7 @@ export function AppSidebar() {
         <div className="p-4 space-y-4">
           <div className="flex items-center gap-4">
             <Avatar className="h-16 w-16 border-2 border-primary shadow-glow-primary">
-              <AvatarImage src="https://picsum.photos/seed/cyber-pilot/100" />
+              <AvatarImage src="https://picsum.photos/seed/cyber-pilot/100" data-ai-hint="futuristic robot" />
               <AvatarFallback>
                 <User />
               </AvatarFallback>
