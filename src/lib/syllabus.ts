@@ -2,7 +2,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse';
 };
 
 export type Chapter = {
@@ -50,7 +50,7 @@ export const syllabus: Chapter[] = [
     title: 'Multiplication Facts & Strategies',
     lessons: [
       { id: '1', title: 'The Distributive Laser', description: 'Use a laser to "cut" a large array into two smaller, easier ones.', simulationComponent: 'DistributiveLaser' },
-      { id: '2', title: 'Pattern Pulse', description: 'Find the hidden color patterns on a 0–10 multiplication table.' },
+      { id: '2', title: 'Pattern Pulse', description: 'Find the hidden color patterns on a 0–10 multiplication table.', simulationComponent: 'PatternPulse' },
       { id: '3', title: 'Fact Fire', description: 'Rapid-fire game where you hit targets representing facts for 2s, 5s, and 10s.' },
       { id: '4', title: 'The Associative Link', description: 'Group three numbers in different ways to see which "Link" is easiest to solve.' },
       { id: '5', title: 'Multiply or Bust', description: 'A high-stakes card game comparing two multiplication expressions.' },

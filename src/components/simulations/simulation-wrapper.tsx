@@ -15,6 +15,7 @@ import NumberLineJumper from './number-line-jumper';
 import TheRepeater from './the-repeater';
 import CommutativeFlip from './commutative-flip';
 import DistributiveLaser from './distributive-laser';
+import PatternPulse from './pattern-pulse';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -54,6 +55,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <CommutativeFlip />;
     case 'DistributiveLaser':
       return <DistributiveLaser />;
+    case 'PatternPulse':
+      return <PatternPulse />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;
