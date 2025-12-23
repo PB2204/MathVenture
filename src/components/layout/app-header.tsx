@@ -3,13 +3,17 @@ import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Progress } from '@/components/ui/progress';
 import { useGamification } from '@/context/gamification-context';
 import { Logo } from './logo';
+import { PanelLeft } from 'lucide-react';
 
 export function AppHeader() {
   const { progress, xp } = useGamification();
 
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
-      <SidebarTrigger />
+      <SidebarTrigger className="md:hidden">
+        <PanelLeft />
+        <span className="sr-only">Toggle Menu</span>
+      </SidebarTrigger>
       <div className="hidden md:block">
         <Logo />
       </div>

@@ -7,21 +7,26 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  SidebarTrigger,
 } from '@/components/ui/sidebar';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { syllabus } from '@/lib/syllabus';
 import { Logo } from './logo';
-import { LayoutGrid } from 'lucide-react';
+import { LayoutGrid, PanelLeft } from 'lucide-react';
 
 export function AppSidebar() {
   const pathname = usePathname();
 
   return (
     <Sidebar>
-      <SidebarHeader>
+      <SidebarHeader className="flex items-center justify-between">
         <Logo />
+        <SidebarTrigger className="hidden md:flex">
+            <PanelLeft />
+            <span className="sr-only">Toggle Menu</span>
+        </SidebarTrigger>
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
