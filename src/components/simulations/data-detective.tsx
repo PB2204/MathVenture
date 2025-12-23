@@ -123,30 +123,37 @@ export default function DataDetective() {
 
         <div className="w-full max-w-4xl flex flex-col lg:flex-row gap-8">
             {/* Graph */}
-            <div className="flex-1 min-h-[300px] bg-secondary/20 border border-primary/20 rounded-lg p-4 flex flex-col justify-end gap-4 animate-fade-in-up">
-                <div className="flex-1 flex items-end justify-around gap-4 select-none">
-                    {problem.data.map((item) => (
-                        <div key={item.category} className="flex flex-col items-center h-full w-1/5">
-                            <div className="relative flex-1 w-full flex items-end">
-                                <div className="w-full relative group" style={{ height: `${item.value}%` }}>
-                                    <div 
-                                        className="absolute inset-0"
-                                        style={{ 
-                                            backgroundColor: item.color,
-                                            boxShadow: `0 0 15px ${item.color}` 
-                                        }}
-                                    />
-                                </div>
-                            </div>
-                            <div className="text-sm font-bold mt-2 text-white/80">{item.category}</div>
-                        </div>
-                    ))}
-                </div>
-                 <div className="w-full h-px bg-primary/30 mt-2" />
-                 <div className="flex justify-between text-xs text-muted-foreground">
-                    <span>0</span>
+            <div className="flex-1 min-h-[300px] bg-secondary/20 border border-primary/20 rounded-lg p-4 flex gap-4 animate-fade-in-up">
+                {/* Vertical Axis */}
+                <div className="flex flex-col justify-between items-end text-xs text-muted-foreground h-full relative">
                     <span>{MAX_VALUE}</span>
-                 </div>
+                    <span>{MAX_VALUE / 2}</span>
+                    <span>0</span>
+                    <div className="absolute right-[-8px] top-0 h-full w-px bg-primary/30"></div>
+                </div>
+
+                {/* Bars Area */}
+                <div className="flex-1 flex flex-col justify-end gap-4">
+                    <div className="flex-1 flex items-end justify-around gap-4 select-none">
+                        {problem.data.map((item) => (
+                            <div key={item.category} className="flex flex-col items-center h-full w-1/5">
+                                <div className="relative flex-1 w-full flex items-end">
+                                    <div className="w-full relative group" style={{ height: `${item.value}%` }}>
+                                        <div 
+                                            className="absolute inset-0"
+                                            style={{ 
+                                                backgroundColor: item.color,
+                                                boxShadow: `0 0 15px ${item.color}` 
+                                            }}
+                                        />
+                                    </div>
+                                </div>
+                                <div className="text-sm font-bold mt-2 text-white/80">{item.category}</div>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="w-full h-px bg-primary/30" />
+                </div>
             </div>
 
             {/* Terminal */}
