@@ -3,6 +3,7 @@ import ArrayBuilder from './array-builder';
 import RoundingRadar from './rounding-radar';
 import GreatEstimate from './great-estimate';
 import BreakApartBuilder from './break-apart-builder';
+import MentalMathMatrix from './mental-math-matrix';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -18,6 +19,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <GreatEstimate />;
     case 'BreakApartBuilder':
       return <BreakApartBuilder />;
+    case 'MentalMathMatrix':
+      return <MentalMathMatrix />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;
