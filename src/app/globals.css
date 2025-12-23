@@ -69,10 +69,25 @@
 }
 
 @layer utilities {
+  @keyframes move-grid {
+    0% {
+      background-position: 0 0;
+    }
+    100% {
+      background-position: 4rem 4rem;
+    }
+  }
+
   .bg-grid-pattern {
-    background-image: linear-gradient(hsl(var(--primary) / 0.05) 1px, transparent 1px),
+    background-image:
+      linear-gradient(hsl(var(--primary) / 0.05) 1px, transparent 1px),
       linear-gradient(to right, hsl(var(--primary) / 0.05) 1px, transparent 1px);
     background-size: 2rem 2rem;
+    animation: move-grid 30s linear infinite;
+  }
+  
+  .bg-radial-gradient {
+    background-image: radial-gradient(circle at center, transparent, hsl(var(--background)) 70%);
   }
 
   @keyframes fade-in-down {

@@ -30,8 +30,10 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=JetBrains+Mono:wght@400;700;900&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
+        <div className="fixed inset-0 -z-10 h-full w-full bg-grid-pattern"></div>
+        <div className="fixed inset-0 -z-10 h-full w-full bg-radial-gradient"></div>
         <GamificationProvider>
-            <div className="flex min-h-screen w-full flex-col bg-background">
+            <div className="flex min-h-screen w-full flex-col bg-transparent">
               <Hud onMissionMapClick={() => setIsMissionMapOpen(true)} />
               <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8 pt-48 md:pt-28">
                 {children}
