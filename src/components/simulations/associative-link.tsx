@@ -28,14 +28,14 @@ const EquationStep = ({
   onChange,
   isCorrect,
   isDisabled,
-  onEnter,
+  showFeedback,
 }: {
   part: string;
   value: string;
   onChange: (v: string) => void;
   isCorrect: boolean;
   isDisabled: boolean;
-  onEnter: () => void;
+  showFeedback: boolean;
 }) => (
   <div className="flex items-center justify-center gap-2">
     <span className="w-40 text-right text-lg text-muted-foreground">{part} =</span>
@@ -43,15 +43,14 @@ const EquationStep = ({
       type="number"
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      onKeyDown={(e) => e.key === 'Enter' && onEnter()}
       className={cn(
         'w-24 h-12 text-2xl text-center bg-secondary/50',
-        value && isCorrect && 'border-green-500',
-        value && !isCorrect && 'border-destructive animate-shake'
+        showFeedback && isCorrect && 'border-green-500',
+        showFeedback && !isCorrect && 'border-destructive animate-shake'
       )}
       disabled={isDisabled}
     />
-    {isCorrect && <Check className="w-6 h-6 text-green-400" />}
+    {showFeedback && isCorrect && <Check className="w-6 h-6 text-green-400" />}
   </div>
 );
 
@@ -60,20 +59,13 @@ export default function AssociativeLink() {
   const [key, setKey] = useState(Date.now());
   const { addXp } = useGamification();
 
-  // State for first equation: (f1 x f2) x f3
   const [part1Input, setPart1Input] = useState('');
   const [total1Input, setTotal1Input] = useState('');
-
-  // State for second equation: f1 x (f2 x f3)
   const [part2Input, setPart2Input] = useState('');
   const [total2Input, setTotal2Input] = useState('');
-
-  const [solvedState, setSolvedState] = useState({
-    part1: false,
-    total1: false,
-    part2: false,
-    total2: false,
-  });
+  
+  const [showFeedback, setShowFeedback] = useState(false);
+  const [isComplete, setIsComplete] = useState(false);
 
   const startNewProblem = useCallback(() => {
     setProblem(generateProblem());
@@ -81,7 +73,8 @@ export default function AssociativeLink() {
     setTotal1Input('');
     setPart2Input('');
     setTotal2Input('');
-    setSolvedState({ part1: false, total1: false, part2: false, total2: false });
+    setShowFeedback(false);
+    setIsComplete(false);
     setKey(Date.now());
   }, []);
 
@@ -109,27 +102,26 @@ export default function AssociativeLink() {
     };
   }, [part1Input, total1Input, part2Input, total2Input, correctAnswers]);
 
-  const checkSolution = (part: keyof typeof solvedState) => {
-    if (solvedState[part] || !checks[part]) return;
+  const allFieldsFilled = useMemo(() => {
+    return part1Input && total1Input && part2Input && total2Input;
+  }, [part1Input, total1Input, part2Input, total2Input]);
 
-    setSolvedState((prev) => ({ ...prev, [part]: true }));
-    if (part === 'part1' || part === 'part2') {
-      addXp(5);
-    } else {
-      addXp(10);
-    }
-  };
+  const handleVerify = () => {
+    setShowFeedback(true);
+    const allCorrect = Object.values(checks).every(Boolean);
 
-  const isComplete = useMemo(() => Object.values(solvedState).every(Boolean), [solvedState]);
-  
-  useEffect(() => {
-    if (isComplete) {
+    if (allCorrect) {
+      addXp(30);
+      setIsComplete(true);
       setTimeout(() => {
         startNewProblem();
       }, 2500);
+    } else {
+      setTimeout(() => {
+        setShowFeedback(false);
+      }, 2000);
     }
-  }, [isComplete, startNewProblem]);
-
+  };
 
   if (!problem || !correctAnswers) {
     return <div className="flex justify-center items-center h-full min-h-[300px]"><Loader className="w-8 h-8 animate-spin text-primary" /></div>;
@@ -158,16 +150,16 @@ export default function AssociativeLink() {
             value={part1Input}
             onChange={setPart1Input}
             isCorrect={checks.part1}
-            isDisabled={solvedState.part1}
-            onEnter={() => checkSolution('part1')}
+            isDisabled={isComplete}
+            showFeedback={showFeedback}
           />
           <EquationStep
             part={`(${correctAnswers.part1}) x ${f3}`}
             value={total1Input}
             onChange={setTotal1Input}
             isCorrect={checks.total1}
-            isDisabled={solvedState.total1}
-            onEnter={() => checkSolution('total1')}
+            isDisabled={isComplete}
+            showFeedback={showFeedback}
           />
         </Card>
 
@@ -178,28 +170,38 @@ export default function AssociativeLink() {
             value={part2Input}
             onChange={setPart2Input}
             isCorrect={checks.part2}
-            isDisabled={solvedState.part2}
-            onEnter={() => checkSolution('part2')}
+            isDisabled={isComplete}
+            showFeedback={showFeedback}
           />
           <EquationStep
             part={`${f1} x (${correctAnswers.part2})`}
             value={total2Input}
             onChange={setTotal2Input}
             isCorrect={checks.total2}
-            isDisabled={solvedState.total2}
-            onEnter={() => checkSolution('total2')}
+            isDisabled={isComplete}
+            showFeedback={showFeedback}
           />
         </Card>
       </div>
 
-      {isComplete && (
-        <div className="flex flex-col items-center gap-4 mt-4 text-center animate-fade-in-up">
-          <Link className="w-16 h-16 text-green-400 animate-ping absolute opacity-75" />
-          <Link className="w-16 h-16 text-green-400" />
-          <p className="text-2xl text-green-400 font-bold">System Linked! Output is stable at {problem.product}.</p>
-          <p className="text-muted-foreground">Generating new chain...</p>
-        </div>
-      )}
+      <div className="h-24 flex items-center justify-center">
+        {!isComplete && allFieldsFilled && (
+            <Button onClick={handleVerify} className="animate-xp-pulse">Verify Link</Button>
+        )}
+        
+        {isComplete && (
+          <div className="flex flex-col items-center gap-4 text-center animate-fade-in-up">
+            <Link className="w-16 h-16 text-green-400 animate-ping absolute opacity-75" />
+            <Link className="w-16 h-16 text-green-400" />
+            <p className="text-2xl text-green-400 font-bold">System Linked! Output is stable at {problem.product}.</p>
+            <p className="text-muted-foreground">Generating new chain...</p>
+          </div>
+        )}
+
+        {showFeedback && !isComplete && (
+            <p className="text-destructive animate-shake">Recalibrating... One or more links are unstable.</p>
+        )}
+      </div>
 
       <style jsx>{`
         @keyframes shake {
