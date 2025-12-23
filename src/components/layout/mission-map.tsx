@@ -60,16 +60,11 @@ export const MissionMap: React.FC<MissionMapProps> = ({ isOpen, onClose }) => {
           <div className="border border-cyan-500/50 p-4 bg-cyan-950/20 rounded-xl shadow-[0_0_15px_rgba(0,255,255,0.2)] animate-fade-in-up" style={{ animationDelay: '100ms' }}>
             <h3 className="text-cyan-400 font-bold mb-2 uppercase tracking-widest flex items-center gap-2">
               <span className="animate-pulse">🚀</span>
-              <span>Pilot's Handbook</span>
+              <span>The Pilot’s Handbook</span>
             </h3>
+            <p className="text-sm text-gray-400 mb-2 italic">Mission Objective: Mastering the Navigation of Mathventure.</p>
             <p className="text-gray-300 text-sm leading-relaxed">
-              Choose a Sector: Pick a Chapter on your dashboard to start a mission.
-              <br />
-              Earn Power Cells: Complete lessons to gain XP and Level Up!
-              <br />
-              Use Your Tools: If you get stuck, look for the 'Array Builder' or 'Fraction Slicer' in your toolbox.
-              <br />
-              Save the Progress: Your 'Power Core' (XP bar) saves your journey automatically.
+              Welcome to the cockpit, Pilot! This handbook is your primary tactical guide to navigating the twelve Cyber-Kingdoms of third-grade mathematics. Each kingdom represents a core mathematical domain required by the California Common Core Standards, ranging from Addition and Subtraction Within 1,000 to the complex structures of Two-Dimensional Shapes. To begin your journey, select a "Sector" from your Command Dashboard. Each sector contains a sequence of missions (lessons) designed to build your "Power Level". As you progress, you will earn Experience Points (XP). Your XP is displayed in the Power Core HUD at the top-left of your screen. If a mission feels too difficult, do not panic! Use your built-in tools like the Fraction Slicer for Chapter 8 or the Interactive Ruler for Chapter 10.
             </p>
           </div>
 
@@ -77,16 +72,11 @@ export const MissionMap: React.FC<MissionMapProps> = ({ isOpen, onClose }) => {
           <div className="border border-red-900/50 p-4 bg-red-950/10 rounded-xl animate-fade-in-up" style={{ animationDelay: '200ms' }}>
             <h3 className="text-red-500 font-bold mb-2 uppercase tracking-widest flex items-center gap-2">
               <span className="animate-pulse">🛡️</span>
-              <span>Security Protocol</span>
+              <span>The Security Protocol</span>
             </h3>
+            <p className="text-sm text-gray-400 mb-2 italic">Mission Objective: Total Protection of the Pilot’s Secret Identity.</p>
             <p className="text-gray-300 text-sm leading-relaxed">
-              We protect your secret identity!
-              <br />
-              No Spies: We don't sell your data to aliens or strangers.
-              <br />
-              Top Secret: We only keep your score and your level so you can pick up where you left off.
-              <br />
-              Guardians: Your parents are the commanders. They can ask us to delete your data anytime.
+              In the world of Mathventure, your privacy is our highest priority. We operate under a strict "No-Spy" policy. We only store the "Telemetry Data" necessary for your mission success: your username, your current XP, and your progress through the chapters. We do not collect real-world addresses, phone numbers, or private photos. We recognize that parents are the "Supreme Commanders" of this mission. Parents have the right to review, edit, or request the total "System Wipe" (deletion) of a student's account at any time.
             </p>
           </div>
 
@@ -94,14 +84,11 @@ export const MissionMap: React.FC<MissionMapProps> = ({ isOpen, onClose }) => {
           <div className="border border-red-900/50 p-4 bg-red-950/10 rounded-xl animate-fade-in-up" style={{ animationDelay: '300ms' }}>
             <h3 className="text-red-500 font-bold mb-2 uppercase tracking-widest flex items-center gap-2">
               <span className="animate-pulse">⚖️</span>
-              <span>Galaxy Laws</span>
+              <span>The Galaxy Laws</span>
             </h3>
+            <p className="text-sm text-gray-400 mb-2 italic">Mission Objective: Respecting Intellectual Property Across the Universe.</p>
             <p className="text-gray-300 text-sm leading-relaxed">
-              Everything you see here—the art, the music, and the math—is protected by Galaxy Law.
-              <br />
-              No Copying: Please don't copy our code or art to make your own game without asking.
-              <br />
-              Reporting: If you think we used something of yours by mistake, tell your parent to send us a 'Signal' (email), and we will fix it immediately!
+              Every pixel, line of code, and mathematical simulation in Mathventure is protected by the Laws of the Galaxy (Digital Millennium Copyright Act). All artwork, including our custom "Cyber-Kingdom" icons and the "Neon Red" user interface, belongs to the creators. We ask that all Pilots and Commanders respect this work by not copying, redistributing, or "hacking" our assets. Using this platform means you agree to play fairly. This means no "cheat codes" to fake your XP and no sharing of account credentials.
             </p>
           </div>
 
@@ -109,10 +96,11 @@ export const MissionMap: React.FC<MissionMapProps> = ({ isOpen, onClose }) => {
           <div className="border border-red-900/50 p-4 bg-red-950/10 rounded-xl animate-fade-in-up" style={{ animationDelay: '400ms' }}>
             <h3 className="text-red-500 font-bold mb-2 uppercase tracking-widest flex items-center gap-2">
               <span className="animate-pulse">🛠️</span>
-              <span>Creator Logs</span>
+              <span>The Creator Logs</span>
             </h3>
+             <p className="text-sm text-gray-400 mb-2 italic">Mission Objective: The History of the Mathventure Project.</p>
             <p className="text-gray-300 text-sm leading-relaxed">
-              Mathventure was built by a team of Earthlings who believe math is a superpower.
+              Mathventure was hand-crafted by a team of dedicated Earthlings who believe that mathematics is the ultimate superpower. Our mission was to bridge the gap between "hard work" and "epic play," ensuring that the California Common Core Standards are not just hurdles to jump over, but worlds to be conquered. The Architect of this universe was Pabitra Banerjee (sdepabitra.me). The core engine was developed by MB WEBBER'S (mbwebbers.dev). Together, they spent countless hours mapping out every chapter, from the logic of Chapter 6 to the precision of Chapter 12.
             </p>
           </div>
         </div>
