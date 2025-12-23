@@ -18,9 +18,9 @@ export function Hud() {
 
   return (
     <header className="fixed top-0 left-0 w-full bg-black/90 backdrop-blur-md border-b border-red-900/50 z-50 p-4">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto flex items-center justify-center md:justify-between gap-4">
         
-        <div className="flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-3">
           <div className="relative w-16 h-16">
             <svg className="transform -rotate-90 w-full h-full">
               <circle cx="50%" cy="50%" r="28" stroke="currentColor" strokeWidth="4" fill="transparent" className="text-gray-800" />
@@ -56,7 +56,7 @@ export function Hud() {
           <Logo />
         </div>
 
-        <div>
+        <div className="hidden md:block">
           <Link href="/" className="px-4 py-1.5 border border-red-600 rounded-full text-[10px] text-red-500 uppercase hover:bg-red-600 hover:text-white transition-all">
             Mission Map
           </Link>
