@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
-import { RefreshCw, X, Link, Check, Loader } from 'lucide-react';
+import { RefreshCw, X, Link, Check, Loader, Equal } from 'lucide-react';
 
 type Problem = {
   f1: number;
@@ -22,43 +22,41 @@ const generateProblem = (): Problem => {
   return { f1, f2, f3, product: f1 * f2 * f3 };
 };
 
-const EquationStep = ({ 
-    part, 
-    value, 
-    onChange, 
-    isCorrect,
-    isDisabled,
-    onEnter
-}: { 
-    part: string, 
-    value: string, 
-    onChange: (v: string) => void,
-    isCorrect: boolean,
-    isDisabled: boolean,
-    onEnter: () => void,
+const EquationStep = ({
+  part,
+  value,
+  onChange,
+  isCorrect,
+  isDisabled,
+  onEnter,
+}: {
+  part: string;
+  value: string;
+  onChange: (v: string) => void;
+  isCorrect: boolean;
+  isDisabled: boolean;
+  onEnter: () => void;
 }) => (
-    <div className="flex items-center justify-center gap-2">
-        <span className="w-40 text-right text-lg text-muted-foreground">{part} =</span>
-        <Input 
-            type="number"
-            value={value}
-            onChange={e => onChange(e.target.value)}
-            onKeyDown={e => e.key === 'Enter' && onEnter()}
-            className={cn(
-                "w-24 h-12 text-2xl text-center bg-secondary/50",
-                value && isCorrect && "border-green-500",
-                value && !isCorrect && "border-destructive animate-shake"
-            )}
-            disabled={isDisabled}
-        />
-        {isCorrect && <Check className="w-6 h-6 text-green-400" />}
-    </div>
+  <div className="flex items-center justify-center gap-2">
+    <span className="w-40 text-right text-lg text-muted-foreground">{part} =</span>
+    <Input
+      type="number"
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      onKeyDown={(e) => e.key === 'Enter' && onEnter()}
+      className={cn(
+        'w-24 h-12 text-2xl text-center bg-secondary/50',
+        value && isCorrect && 'border-green-500',
+        value && !isCorrect && 'border-destructive animate-shake'
+      )}
+      disabled={isDisabled}
+    />
+    {isCorrect && <Check className="w-6 h-6 text-green-400" />}
+  </div>
 );
-
 
 export default function AssociativeLink() {
   const [problem, setProblem] = useState<Problem | null>(null);
-  const [step, setStep] = useState(0); // 0,1 for eq1, 2,3 for eq2, 4 for complete
   const [key, setKey] = useState(Date.now());
   const { addXp } = useGamification();
 
@@ -69,18 +67,20 @@ export default function AssociativeLink() {
   // State for second equation: f1 x (f2 x f3)
   const [part2Input, setPart2Input] = useState('');
   const [total2Input, setTotal2Input] = useState('');
-  
+
   const [solvedState, setSolvedState] = useState({
-      part1: false,
-      total1: false,
-      part2: false,
-      total2: false
+    part1: false,
+    total1: false,
+    part2: false,
+    total2: false,
   });
 
   const startNewProblem = useCallback(() => {
     setProblem(generateProblem());
-    setPart1Input(''); setTotal1Input('');
-    setPart2Input(''); setTotal2Input('');
+    setPart1Input('');
+    setTotal1Input('');
+    setPart2Input('');
+    setTotal2Input('');
     setSolvedState({ part1: false, total1: false, part2: false, total2: false });
     setKey(Date.now());
   }, []);
@@ -96,104 +96,130 @@ export default function AssociativeLink() {
       total1: problem.product,
       part2: problem.f2 * problem.f3,
       total2: problem.product,
-    }
+    };
   }, [problem]);
 
   const checks = useMemo(() => {
-    if(!correctAnswers) return { part1: false, total1: false, part2: false, total2: false };
+    if (!correctAnswers) return { part1: false, total1: false, part2: false, total2: false };
     return {
       part1: parseInt(part1Input) === correctAnswers.part1,
       total1: parseInt(total1Input) === correctAnswers.total1,
       part2: parseInt(part2Input) === correctAnswers.part2,
       total2: parseInt(total2Input) === correctAnswers.total2,
-    }
+    };
   }, [part1Input, total1Input, part2Input, total2Input, correctAnswers]);
 
   const checkSolution = (part: keyof typeof solvedState) => {
     if (solvedState[part] || !checks[part]) return;
 
-    setSolvedState(prev => ({...prev, [part]: true}));
+    setSolvedState((prev) => ({ ...prev, [part]: true }));
     if (part === 'part1' || part === 'part2') {
-        addXp(5);
+      addXp(5);
     } else {
-        addXp(10);
+      addXp(10);
     }
-  }
+  };
 
   const isComplete = useMemo(() => Object.values(solvedState).every(Boolean), [solvedState]);
+  
+  useEffect(() => {
+    if (isComplete) {
+      setTimeout(() => {
+        startNewProblem();
+      }, 2500);
+    }
+  }, [isComplete, startNewProblem]);
+
 
   if (!problem || !correctAnswers) {
     return <div className="flex justify-center items-center h-full min-h-[300px]"><Loader className="w-8 h-8 animate-spin text-primary" /></div>;
   }
-  
+
   const { f1, f2, f3 } = problem;
 
   return (
     <div key={key} className="flex flex-col items-center gap-6 p-4 md:p-8 animate-fade-in-up font-code">
-       <div className="text-center">
+      <div className="text-center">
         <h2 className="text-xl font-bold text-primary tracking-widest uppercase">The Associative Link</h2>
         <p className="text-muted-foreground">Rewire the energy chains and prove the output is stable.</p>
+      </div>
+      
+      <div className="flex flex-col md:flex-row items-center justify-center gap-4 w-full max-w-5xl text-center">
+        <span className="text-2xl md:text-3xl font-bold text-cyan-400">({f1} <X size={20} className="inline"/> {f2}) <X size={20} className="inline"/> {f3}</span>
+        <Equal className="w-8 h-8 text-primary" />
+        <span className="text-2xl md:text-3xl font-bold text-red-400">{f1} <X size={20} className="inline"/> ({f2} <X size={20} className="inline"/> {f3})</span>
       </div>
 
       <div className="flex flex-col md:flex-row items-start justify-center gap-8 w-full max-w-5xl">
         {/* First Configuration */}
-        <Card className={cn("flex-1 w-full p-4 space-y-4 bg-secondary/20 border-cyan-500/30 transition-all", isComplete && "opacity-50")}>
-            <h3 className="text-center text-2xl font-bold text-cyan-400">({f1} <X /> {f2}) <X /> {f3}</h3>
-            <EquationStep 
-                part={`(${f1} x ${f2})`}
-                value={part1Input}
-                onChange={setPart1Input}
-                isCorrect={checks.part1}
-                isDisabled={solvedState.part1}
-                onEnter={() => checkSolution('part1')}
-            />
-             <EquationStep 
-                part={`(${correctAnswers.part1}) x ${f3}`}
-                value={total1Input}
-                onChange={setTotal1Input}
-                isCorrect={checks.total1}
-                isDisabled={solvedState.total1}
-                onEnter={() => checkSolution('total1')}
-            />
+        <Card className={cn('flex-1 w-full p-4 space-y-4 bg-secondary/20 border-cyan-500/30 transition-all', isComplete && 'opacity-50')}>
+          <EquationStep
+            part={`(${f1} x ${f2})`}
+            value={part1Input}
+            onChange={setPart1Input}
+            isCorrect={checks.part1}
+            isDisabled={solvedState.part1}
+            onEnter={() => checkSolution('part1')}
+          />
+          <EquationStep
+            part={`(${correctAnswers.part1}) x ${f3}`}
+            value={total1Input}
+            onChange={setTotal1Input}
+            isCorrect={checks.total1}
+            isDisabled={solvedState.total1}
+            onEnter={() => checkSolution('total1')}
+          />
         </Card>
 
         {/* Second Configuration */}
-        <Card className={cn("flex-1 w-full p-4 space-y-4 bg-secondary/20 border-red-500/30 transition-all", isComplete && "opacity-50")}>
-            <h3 className="text-center text-2xl font-bold text-red-400">{f1} <X /> ({f2} <X /> {f3})</h3>
-             <EquationStep 
-                part={`(${f2} x ${f3})`}
-                value={part2Input}
-                onChange={setPart2Input}
-                isCorrect={checks.part2}
-                isDisabled={solvedState.part2}
-                onEnter={() => checkSolution('part2')}
-            />
-             <EquationStep 
-                part={`${f1} x (${correctAnswers.part2})`}
-                value={total2Input}
-                onChange={setTotal2Input}
-                isCorrect={checks.total2}
-                isDisabled={solvedState.total2}
-                onEnter={() => checkSolution('total2')}
-            />
+        <Card className={cn('flex-1 w-full p-4 space-y-4 bg-secondary/20 border-red-500/30 transition-all', isComplete && 'opacity-50')}>
+          <EquationStep
+            part={`(${f2} x ${f3})`}
+            value={part2Input}
+            onChange={setPart2Input}
+            isCorrect={checks.part2}
+            isDisabled={solvedState.part2}
+            onEnter={() => checkSolution('part2')}
+          />
+          <EquationStep
+            part={`${f1} x (${correctAnswers.part2})`}
+            value={total2Input}
+            onChange={setTotal2Input}
+            isCorrect={checks.total2}
+            isDisabled={solvedState.total2}
+            onEnter={() => checkSolution('total2')}
+          />
         </Card>
       </div>
 
-       {isComplete && (
-         <div className="flex flex-col items-center gap-4 mt-4 text-center animate-fade-in-up">
-            <Link className="w-16 h-16 text-green-400 animate-pulse"/>
-            <p className="text-2xl text-green-400 font-bold">System Linked! Output is stable at {problem.product}.</p>
-            <Button onClick={startNewProblem} variant="outline" className="mt-2">
-                <RefreshCw className="mr-2"/> New Chain
-            </Button>
-         </div>
-       )}
+      {isComplete && (
+        <div className="flex flex-col items-center gap-4 mt-4 text-center animate-fade-in-up">
+          <Link className="w-16 h-16 text-green-400 animate-ping absolute opacity-75" />
+          <Link className="w-16 h-16 text-green-400" />
+          <p className="text-2xl text-green-400 font-bold">System Linked! Output is stable at {problem.product}.</p>
+          <p className="text-muted-foreground">Generating new chain...</p>
+        </div>
+      )}
 
-       <style jsx>{`
+      <style jsx>{`
         @keyframes shake {
-          0%, 100% { transform: translateX(0); }
-          10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
-          20%, 40%, 60%, 80% { transform: translateX(8px); }
+          0%,
+          100% {
+            transform: translateX(0);
+          }
+          10%,
+          30%,
+          50%,
+          70%,
+          90% {
+            transform: translateX(-8px);
+          }
+          20%,
+          40%,
+          60%,
+          80% {
+            transform: translateX(8px);
+          }
         }
         .animate-shake {
           animation: shake 0.5s ease-in-out;
