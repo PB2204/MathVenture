@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { GamificationProvider } from '@/context/gamification-context';
 import { MainLayout } from '@/components/layout/main-layout';
+import { SidebarProvider } from '@/components/ui/sidebar';
 
 export const metadata: Metadata = {
   title: 'Mathventure',
@@ -22,10 +23,12 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
-        <GamificationProvider>
-          <MainLayout>{children}</MainLayout>
-          <Toaster />
-        </GamificationProvider>
+        <SidebarProvider>
+          <GamificationProvider>
+            <MainLayout>{children}</MainLayout>
+            <Toaster />
+          </GamificationProvider>
+        </SidebarProvider>
       </body>
     </html>
   );
