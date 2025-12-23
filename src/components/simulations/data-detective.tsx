@@ -146,17 +146,15 @@ export default function DataDetective() {
 
                     <div className="flex-1 flex items-end justify-around gap-4 select-none">
                         {problem.data.map((item) => (
-                            <div key={item.category} className="flex flex-col items-center h-full w-1/5 z-10">
-                                <div className="relative flex-1 w-full flex items-end">
-                                    <div className="w-full relative group" style={{ height: `${item.value}%` }}>
-                                        <div 
-                                            className="absolute inset-0"
-                                            style={{ 
-                                                backgroundColor: item.color,
-                                                boxShadow: `0 0 15px ${item.color}` 
-                                            }}
-                                        />
-                                    </div>
+                            <div key={item.category} className="flex flex-col items-center justify-end h-full w-1/5 z-10">
+                                <div className="w-full relative group" style={{ height: `${item.value}%` }}>
+                                    <div 
+                                        className="absolute inset-0"
+                                        style={{ 
+                                            backgroundColor: item.color,
+                                            boxShadow: `0 0 15px ${item.color}` 
+                                        }}
+                                    />
                                 </div>
                                 <div className="text-sm font-bold mt-2 text-white/80">{item.category}</div>
                             </div>
