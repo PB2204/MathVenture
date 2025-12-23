@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
@@ -21,13 +21,17 @@ const generateNewProblem = () => {
 };
 
 export default function RoundingRadar() {
-  const [problem, setProblem] = useState(generateNewProblem());
+  const [problem, setProblem] = useState<{ number: number; options: number[]; correctAnswer: number } | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [key, setKey] = useState(0);
   const { addXp } = useGamification();
 
+  useEffect(() => {
+    setProblem(generateNewProblem());
+  }, []);
+
   const handleAnswer = useCallback((selectedOption: number) => {
-    if (feedback) return; // Prevent multiple clicks
+    if (feedback || !problem) return; // Prevent multiple clicks
 
     if (selectedOption === problem.correctAnswer) {
       setFeedback('correct');
@@ -42,7 +46,15 @@ export default function RoundingRadar() {
       setProblem(generateNewProblem());
       setKey(prev => prev + 1);
     }, 1500);
-  }, [problem.correctAnswer, feedback, addXp]);
+  }, [problem, feedback, addXp]);
+
+  if (!problem) {
+    return (
+      <div className="flex items-center justify-center h-full min-h-[300px]">
+        <p className="text-muted-foreground">Loading Simulation...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col items-center justify-center p-4 md:p-8 space-y-12 h-full">
