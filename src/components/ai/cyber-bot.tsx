@@ -41,7 +41,7 @@ export function CyberBot({ lessonName }: CyberBotProps) {
         <Button
           variant="ghost"
           size="icon"
-          className="fixed bottom-6 right-6 z-50 h-16 w-16 rounded-full bg-primary/80 text-primary-foreground backdrop-blur-sm hover:bg-primary hover:shadow-glow-primary transition-all duration-300 animate-pulse"
+          className="fixed bottom-6 right-6 z-50 h-16 w-16 rounded-full bg-primary/80 text-primary-foreground backdrop-blur-sm hover:bg-primary hover:shadow-glow-primary transition-all duration-300 animate-pulsate"
           aria-label="Open Cyber-Bot"
         >
           <Bot className="h-8 w-8" />

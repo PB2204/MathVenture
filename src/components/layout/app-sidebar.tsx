@@ -7,6 +7,7 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  SidebarTrigger,
 } from '@/components/ui/sidebar';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { usePathname } from 'next/navigation';
@@ -19,14 +20,17 @@ export function AppSidebar() {
   const pathname = usePathname();
 
   return (
-    <Sidebar collapsible="offcanvas" side="right">
-      <SidebarHeader>
+    <Sidebar side="right">
+      <SidebarHeader className="flex items-center justify-between">
         <Logo />
+        <SidebarTrigger>
+          <span className="sr-only">Toggle Menu</span>
+        </SidebarTrigger>
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
           <SidebarMenuItem>
-            <Link href="/" passHref>
+            <Link href="/">
               <SidebarMenuButton isActive={pathname === '/'} tooltip="Dashboard">
                 <LayoutGrid />
                 <span>Dashboard</span>
@@ -48,7 +52,7 @@ export function AppSidebar() {
                       const lessonUniqueId = `${chapter.id}-${lesson.id}`;
                       return (
                         <SidebarMenuItem key={lessonUniqueId}>
-                          <Link href={lessonPath} passHref>
+                          <Link href={lessonPath}>
                             <SidebarMenuButton
                               variant="ghost"
                               isActive={pathname === lessonPath}
