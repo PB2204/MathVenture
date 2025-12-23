@@ -20,7 +20,7 @@ export default function Home() {
     <div className="flex flex-col gap-8">
       <section className="text-center animate-fade-in-down">
         <h1 className="text-3xl font-bold font-headline text-primary tracking-wider">Mission Dashboard</h1>
-        <p className="mt-2 text-lg text-muted-foreground">Select a chapter to begin your training.</p>
+        <p className="mt-2 text-lg text-muted-foreground">Your mission awaits! Choose a Cyber-Kingdom to conquer.</p>
       </section>
 
       <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
