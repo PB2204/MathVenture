@@ -2,7 +2,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective';
 };
 
 export type Chapter = {
@@ -30,7 +30,7 @@ export const syllabus: Chapter[] = [
         { id: '1', title: 'Pixel Picture Graph', description: 'Drag-and-drop icons to build a picture graph that matches a data set.', simulationComponent: 'PixelPictureGraph' },
         { id: '2', title: 'Bar Graph Battler', description: 'Adjust the heights of neon bars to represent the number of "Alien Sightings".', simulationComponent: 'BarGraphBattler' },
         { id: '3', title: 'Line Plot Laser', description: 'Click along a number line to mark "X" spots based on measurement data.', simulationComponent: 'LinePlotLaser' },
-        { id: '4', title: 'Data Detective', description: 'Read a graph and answer "How many more?" questions to solve a mystery.' },
+        { id: '4', title: 'Data Detective', description: 'Read a graph and answer "How many more?" questions to solve a mystery.', simulationComponent: 'DataDetective' },
         { id: '5', title: 'Survey Satellite', description: 'Create your own poll and watch the graph generate in real-time.' },
     ],
   },
@@ -141,7 +141,7 @@ export const syllabus: Chapter[] = [
       { id: '2', title: 'Angle Aim', description: 'Identify if an angle in a shape is "Right," "Less than," or "Greater than" a right angle.' },
       { id: '3', title: 'Quadrilateral Quest', description: 'Identify a shape as a Square, Rhombus, or Trapezoid based on its "Traits".' },
       { id: '4', title: 'Triangle Tracker', description: 'Categorize triangles by their sides and angles.' },
-      { id: '5', title: 'Shape Shader', description: 'Divide a shape into equal parts and color them to represent a fraction.' },
+      { id: '5', 'title': 'Shape Shader', description: 'Divide a shape into equal parts and color them to represent a fraction.' },
     ],
   },
 ];

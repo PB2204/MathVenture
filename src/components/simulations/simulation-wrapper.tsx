@@ -8,6 +8,7 @@ import PlaceValueVault from './place-value-vault';
 import BarGraphBattler from './bar-graph-battler';
 import PixelPictureGraph from './pixel-picture-graph';
 import LinePlotLaser from './line-plot-laser';
+import DataDetective from './data-detective';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -33,6 +34,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <PixelPictureGraph />;
     case 'LinePlotLaser':
       return <LinePlotLaser />;
+    case 'DataDetective':
+      return <DataDetective />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;
