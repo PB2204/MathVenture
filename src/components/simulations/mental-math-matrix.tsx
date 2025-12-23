@@ -77,7 +77,7 @@ const createGameBoard = (pairs: ProblemPair[]): CardData[] => {
     return cards.sort(() => Math.random() - 0.5);
 };
 
-const GRID_SIZE = 8; // For 4x4 grid, we need 8 pairs. Let's make it 8 pairs for a 4x4 grid.
+const GRID_SIZE = 6; // 6 pairs for a 12-card grid
 
 export default function MentalMathMatrix() {
   const [cards, setCards] = useState<CardData[]>([]);
