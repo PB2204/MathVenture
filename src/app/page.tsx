@@ -1,10 +1,10 @@
 'use client';
 
 import { syllabus } from '@/lib/syllabus';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, CheckCircle } from 'lucide-react';
 import { useGamification } from '@/context/gamification-context';
 
 const chapterColors = [
