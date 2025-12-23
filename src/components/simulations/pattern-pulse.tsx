@@ -44,6 +44,15 @@ export default function PatternPulse() {
   useEffect(() => {
     initializeGame();
   }, [initializeGame]);
+  
+  useEffect(() => {
+    if (allFound) {
+      const timer = setTimeout(() => {
+        initializeGame();
+      }, 2000); // Wait 2 seconds before starting a new game
+      return () => clearTimeout(timer);
+    }
+  }, [allFound, initializeGame]);
 
   const handleCellClick = (row: number, col: number) => {
     const cellValue = grid[row][col];
@@ -71,17 +80,17 @@ export default function PatternPulse() {
           row.map((cellValue, c) => {
             const cellKey = `${r}-${c}`;
             const isFound = foundCells.includes(cellKey);
-            const isTarget = targetMultiples.has(cellValue);
-
+            
             return (
               <button
                 key={cellKey}
                 onClick={() => handleCellClick(r, c)}
-                disabled={isFound}
+                disabled={allFound || isFound}
                 className={cn(
                   "flex items-center justify-center rounded-md border text-sm md:text-base font-bold transition-all duration-300",
                   "border-secondary/50 bg-secondary/20 text-muted-foreground hover:bg-secondary/50 hover:border-accent",
-                  isFound && "bg-cyan-500/30 border-cyan-400 text-white shadow-[0_0_10px_rgba(0,255,255,0.5)] animate-pulse",
+                  isFound && "bg-cyan-500/30 border-cyan-400 text-white shadow-[0_0_10px_rgba(0,255,255,0.5)]",
+                  allFound && isFound && "animate-pulse"
                 )}
               >
                 {cellValue}
@@ -94,10 +103,7 @@ export default function PatternPulse() {
       {allFound && (
         <div className="flex flex-col items-center gap-4 mt-4 animate-fade-in-down">
            <p className="text-2xl text-green-400 font-bold flex items-center gap-2"><Check /> Pattern Complete!</p>
-           <Button onClick={initializeGame} variant="outline">
-               <RefreshCw className="mr-2"/>
-               Scan for New Pattern
-           </Button>
+           <p className="text-muted-foreground">Loading next pattern...</p>
         </div>
       )}
     </div>
