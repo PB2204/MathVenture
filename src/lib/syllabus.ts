@@ -16,8 +16,8 @@ export const syllabus: Chapter[] = [
     id: '1',
     title: 'Addition and Subtraction Within 1,000',
     lessons: [
-      { id: '1', title: 'Understanding Place Value', description: 'Grasp the concept of ones, tens, and hundreds.' },
-      { id: '2', title: 'Comparing Numbers', description: 'Learn to compare numbers using <, >, and =.' },
+      { id: '1', title: 'Number Patterns', description: 'Identify and explain patterns in arithmetic.' },
+      { id: '2', title: 'Round to the Nearest Ten or Hundred', description: 'Learn to round numbers to the nearest ten or hundred.' },
       { id: '3', title: 'Basic Addition', description: 'Master the fundamentals of adding numbers.' },
       { id: '4', title: 'Basic Subtraction', description: 'Master the fundamentals of subtracting numbers.' },
     ],

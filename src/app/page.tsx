@@ -17,10 +17,10 @@ export default function Home() {
   const { isLessonCompleted } = useGamification();
 
   return (
-    <div className="flex flex-col gap-12">
+    <div className="flex flex-col gap-8">
       <section className="text-center animate-fade-in-down">
-        <h1 className="text-5xl font-bold font-headline text-primary tracking-wider">Welcome to Mathventure</h1>
-        <p className="mt-4 text-xl text-muted-foreground">Your epic journey into the world of mathematics begins now!</p>
+        <h1 className="text-3xl font-bold font-headline text-primary tracking-wider">Mission Dashboard</h1>
+        <p className="mt-2 text-lg text-muted-foreground">Select a chapter to begin your training.</p>
       </section>
 
       <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
@@ -29,17 +29,16 @@ export default function Home() {
           const completedInChapter = chapter.lessons.filter(l => isLessonCompleted(`${chapter.id}-${l.id}`)).length;
           const totalInChapter = chapter.lessons.length;
           const progressPercentage = totalInChapter > 0 ? (completedInChapter / totalInChapter) * 100 : 0;
+          const isChapterComplete = progressPercentage === 100;
 
           return (
             <div
               key={chapter.id}
-              className="bg-secondary/20 backdrop-blur-sm border rounded-lg p-4 transition-all duration-300 hover:scale-105 hover:shadow-glow-primary"
+              className="bg-secondary/20 backdrop-blur-sm border border-primary/30 rounded-2xl p-4 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_15px_rgba(255,0,0,0.8)]"
               style={{
-                '--chapter-color': chapterColor,
-                borderColor: 'hsl(var(--primary) / 0.3)',
                 animation: `fade-in-up 0.5s ease-out ${0.2 + index * 0.1}s forwards`,
                 opacity: 0,
-              } as React.CSSProperties}
+              }}
             >
               <CardHeader className="p-2">
                 <div className="flex justify-between items-start">
@@ -85,7 +84,7 @@ export default function Home() {
                 </div>
               </CardContent>
               <div className="p-2 mt-2">
-                <Progress value={progressPercentage} className="h-2 [&>div]:bg-primary" />
+                <Progress value={progressPercentage} className={`h-2 [&>div]:bg-primary ${isChapterComplete ? '[&>div]:bg-[#39FF14]' : ''}`} />
               </div>
             </div>
           );
