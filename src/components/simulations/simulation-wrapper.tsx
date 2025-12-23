@@ -7,6 +7,7 @@ import MentalMathMatrix from './mental-math-matrix';
 import PlaceValueVault from './place-value-vault';
 import BarGraphBattler from './bar-graph-battler';
 import PixelPictureGraph from './pixel-picture-graph';
+import LinePlotLaser from './line-plot-laser';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -30,6 +31,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <BarGraphBattler />;
     case 'PixelPictureGraph':
       return <PixelPictureGraph />;
+    case 'LinePlotLaser':
+      return <LinePlotLaser />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;
