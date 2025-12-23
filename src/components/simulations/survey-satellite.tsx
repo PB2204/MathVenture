@@ -17,7 +17,7 @@ const CREATURE_TYPES = [
 ];
 
 const MIN_CREATURES = 10;
-const MAX_CREATURES = 20;
+const MAX_CREATURES_TOTAL = 20;
 
 type Creature = {
   id: number;
@@ -26,7 +26,7 @@ type Creature = {
 };
 
 const generateCreatures = (): Creature[] => {
-  const count = Math.floor(Math.random() * (MAX_CREATURES - MIN_CREATURES + 1)) + MIN_CREATURES;
+  const count = Math.floor(Math.random() * (MAX_CREATURES_TOTAL - MIN_CREATURES + 1)) + MIN_CREATURES;
   return Array.from({ length: count }, (_, i) => ({
     id: i,
     typeIndex: Math.floor(Math.random() * CREATURE_TYPES.length),
@@ -76,6 +76,11 @@ export default function SurveySatellite() {
     });
     return counts;
   }, [creatures]);
+
+  const maxCountInGraph = useMemo(() => {
+    if (creatureCounts.length === 0) return 1;
+    return Math.max(...creatureCounts);
+  }, [creatureCounts]);
 
   const allCreaturesCounted = useMemo(() => creatures.every(c => c.counted), [creatures]);
 
@@ -163,7 +168,7 @@ export default function SurveySatellite() {
                              <div className="relative flex-1 w-full flex items-end">
                                 <div 
                                     className="w-full relative group transition-all duration-500"
-                                    style={{ height: `${(creatureCounts[index] / MAX_CREATURES) * 100}%`, backgroundColor: type.color, boxShadow: `0 0 15px ${type.color}`}}
+                                    style={{ height: `${(creatureCounts[index] / maxCountInGraph) * 100}%`, backgroundColor: type.color, boxShadow: `0 0 15px ${type.color}`}}
                                 >
                                      <div className="absolute -top-6 text-center w-full text-lg font-mono text-white opacity-90">{creatureCounts[index]}</div>
                                 </div>
