@@ -17,6 +17,7 @@ import CommutativeFlip from './commutative-flip';
 import DistributiveLaser from './distributive-laser';
 import PatternPulse from './pattern-pulse';
 import FactFire from './fact-fire';
+import AssociativeLink from './associative-link';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -60,6 +61,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <PatternPulse />;
     case 'FactFire':
       return <FactFire />;
+    case 'AssociativeLink':
+      return <AssociativeLink />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;
