@@ -27,11 +27,14 @@ type Problem = {
 
 const generateProblem = (): Problem => {
   const colors = ['#FF0000', '#00FFFF', '#39FF14', '#F5A623'];
-  const data = CATEGORIES.map((cat, index) => ({
-    category: cat,
-    value: Math.floor(Math.random() * (MAX_VALUE - 10)) + 10,
-    color: colors[index],
-  }));
+  const data = CATEGORIES.map((cat, index) => {
+      const randomFactor = Math.floor(Math.random() * 19) + 2; // generates 2..20
+      return {
+          category: cat,
+          value: randomFactor * 5, // Ensures value is a multiple of 5 between 10 and 100
+          color: colors[index],
+      }
+  });
 
   const cat1Index = Math.floor(Math.random() * data.length);
   let cat2Index;
