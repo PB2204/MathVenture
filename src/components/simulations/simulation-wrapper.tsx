@@ -11,6 +11,7 @@ import LinePlotLaser from './line-plot-laser';
 import DataDetective from './data-detective';
 import SurveySatellite from './survey-satellite';
 import EqualGroupExplorer from './equal-group-explorer';
+import NumberLineJumper from './number-line-jumper';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -42,6 +43,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <SurveySatellite />;
     case 'EqualGroupExplorer':
       return <EqualGroupExplorer />;
+    case 'NumberLineJumper':
+      return <NumberLineJumper />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;

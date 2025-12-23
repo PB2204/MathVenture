@@ -2,7 +2,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper';
 };
 
 export type Chapter = {
@@ -39,7 +39,7 @@ export const syllabus: Chapter[] = [
     title: 'Understand Multiplication',
     lessons: [
       { id: '1', title: 'Equal Group Explorer', description: 'Drop "Energy Cells" into containers to create equal groups.', simulationComponent: 'EqualGroupExplorer' },
-      { id: '2', title: 'Number Line Jumper', description: 'Command a robot to "skip-count" across a digital number line.' },
+      { id: '2', title: 'Number Line Jumper', description: 'Command a robot to "skip-count" across a digital number line.', simulationComponent: 'NumberLineJumper' },
       { id: '3', title: 'Array Architect', description: 'Click-and-drag to light up a grid (e.g., 3 rows of 5) to see the product.', simulationComponent: 'ArrayBuilder' },
       { id: '4', title: 'The Repeater', description: 'Convert a long addition string (e.g., 2+2+2+2) into a multiplication equation.' },
       { id: '5', title: 'Commutative Flip', description: 'Watch a 2x5 array rotate 90 degrees to prove it’s the same as 5x2.' },
@@ -129,7 +129,7 @@ export const syllabus: Chapter[] = [
       { id: '1', title: 'Perimeter Patrol', description: 'Walk a robot around the edge of a shape and add up the side lengths.' },
       { id: '2', title: 'Area Architect', description: 'Tile a floor with square units to find the total area.' },
       { id: '3', title: 'L-Shape Lab', description: 'Break complex shapes into two rectangles to find the total area.' },
-      { id: '4', title: 'Same Perimeter, Different Area', description: 'A "Sandbox" game where you try to make the largest area with 20m of fence.' },
+      { id: '4', 'title': 'Same Perimeter, Different Area', description: 'A "Sandbox" game where you try to make the largest area with 20m of fence.' },
       { id: '5', title: 'The Unknown Side', description: 'If you know the Area is 20 and the length is 5, "Hack" the system to find the width.' },
     ],
   },
