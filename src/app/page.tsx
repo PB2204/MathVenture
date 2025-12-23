@@ -1,7 +1,7 @@
 'use client';
 
 import { syllabus } from '@/lib/syllabus';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle } from 'lucide-react';
