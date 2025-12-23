@@ -100,7 +100,7 @@ export const MissionMap: React.FC<MissionMapProps> = ({ isOpen, onClose }) => {
             </h3>
              <p className="text-sm text-gray-400 mb-2 italic">Mission Objective: The History of the Mathventure Project.</p>
             <p className="text-gray-300 text-sm leading-relaxed">
-              Mathventure was hand-crafted by a team of dedicated Earthlings who believe that mathematics is the ultimate superpower. Our mission was to bridge the gap between "hard work" and "epic play," ensuring that the California Common Core Standards are not just hurdles to jump over, but worlds to be conquered. The Architect of this universe was Pabitra Banerjee (sdepabitra.me). The core engine was developed by MB WEBBER'S (mbwebbers.dev). Together, they spent countless hours mapping out every chapter, from the logic of Chapter 6 to the precision of Chapter 12.
+              Mathventure was hand-crafted by Pabitra Banerjee, the CEO of MB WEBBER'S (mbwebbers.dev), who believes that mathematics is the ultimate superpower. His mission was to bridge the gap between "hard work" and "epic play," ensuring that the California Common Core Standards are not just hurdles to jump over, but worlds to be conquered. He spent countless hours mapping out every chapter, from the logic of Chapter 6 to the precision of Chapter 12.
             </p>
           </div>
         </div>
