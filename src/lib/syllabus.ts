@@ -2,7 +2,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater';
 };
 
 export type Chapter = {
@@ -30,18 +30,18 @@ export const syllabus: Chapter[] = [
         { id: '1', title: 'Pixel Picture Graph', description: 'Drag-and-drop icons to build a picture graph that matches a data set.', simulationComponent: 'PixelPictureGraph' },
         { id: '2', title: 'Bar Graph Battler', description: 'Adjust the heights of neon bars to represent the number of "Alien Sightings".', simulationComponent: 'BarGraphBattler' },
         { id: '3', title: 'Line Plot Laser', description: 'Click along a number line to mark "X" spots based on measurement data.', simulationComponent: 'LinePlotLaser' },
-        { id: '4', title: 'Data Detective', description: 'Read a graph and answer "How many more?" questions to solve a mystery.', simulationComponent: 'DataDetective' },
-        { id: '5', title: 'Survey Satellite', description: 'Create your own poll and watch the graph generate in real-time.', simulationComponent: 'SurveySatellite' },
+        { id: '4', title: 'Data Detective', description: 'Analyze a tally chart to answer "How many more?" questions and solve a mystery.', simulationComponent: 'DataDetective' },
+        { id: '5', title: 'Survey Satellite', description: 'Collect and organize your own data by counting "Space Creatures" and displaying the data in different graph types.', simulationComponent: 'SurveySatellite' },
     ],
   },
   {
     id: '3',
     title: 'Understand Multiplication',
     lessons: [
-      { id: '1', title: 'Equal Group Explorer', description: 'Drop "Energy Cells" into containers to create equal groups.', simulationComponent: 'EqualGroupExplorer' },
-      { id: '2', title: 'Number Line Jumper', description: 'Command a robot to "skip-count" across a digital number line.', simulationComponent: 'NumberLineJumper' },
+      { id: '1', title: 'Equal Group Explorer', description: 'Distribute "Energy Orbs" into containers to create equal groups.', simulationComponent: 'EqualGroupExplorer' },
+      { id: '2', title: 'Number Line Jumper', description: 'Command a robot to "skip-count" across a digital number line to see the product.', simulationComponent: 'NumberLineJumper' },
       { id: '3', title: 'Array Architect', description: 'Click-and-drag to light up a grid (e.g., 3 rows of 5) to see the product.', simulationComponent: 'ArrayBuilder' },
-      { id: '4', title: 'The Repeater', description: 'Convert a long addition string (e.g., 2+2+2+2) into a multiplication equation.' },
+      { id: '4', title: 'The Repeater', description: 'Convert a long addition string (e.g., 2+2+2+2) into a multiplication equation.', simulationComponent: 'TheRepeater' },
       { id: '5', title: 'Commutative Flip', description: 'Watch a 2x5 array rotate 90 degrees to prove it’s the same as 5x2.' },
     ],
   },
