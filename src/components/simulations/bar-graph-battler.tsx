@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo, useCallback } from 'react';
@@ -144,11 +145,9 @@ export default function BarGraphBattler() {
                   style={{ height: `${userValue}%` }}
                  >
                     <div 
-                      className={cn(
-                        "absolute inset-0 transition-all duration-200",
-                        isCorrect ? 'bg-green-500' : item.color,
-                      )}
+                      className="absolute inset-0 transition-all duration-200"
                       style={{ 
+                        backgroundColor: isCorrect ? '#39FF14' : item.color,
                         boxShadow: isCorrect 
                           ? `0 0 15px rgba(57, 255, 20, 0.8)` 
                           : `0 0 15px ${item.color}` 
