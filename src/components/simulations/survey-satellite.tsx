@@ -79,7 +79,7 @@ export default function SurveySatellite() {
 
   const maxCountInGraph = useMemo(() => {
     if (creatureCounts.length === 0) return 1;
-    return Math.max(...creatureCounts);
+    return Math.max(...creatureCounts, 1);
   }, [creatureCounts]);
 
   const allCreaturesCounted = useMemo(() => creatures.every(c => c.counted), [creatures]);
