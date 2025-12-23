@@ -4,6 +4,7 @@ import RoundingRadar from './rounding-radar';
 import GreatEstimate from './great-estimate';
 import BreakApartBuilder from './break-apart-builder';
 import MentalMathMatrix from './mental-math-matrix';
+import PlaceValueVault from './place-value-vault';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -21,6 +22,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <BreakApartBuilder />;
     case 'MentalMathMatrix':
       return <MentalMathMatrix />;
+    case 'PlaceValueVault':
+      return <PlaceValueVault />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;

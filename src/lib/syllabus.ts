@@ -2,7 +2,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault';
 };
 
 export type Chapter = {
@@ -20,7 +20,7 @@ export const syllabus: Chapter[] = [
       { id: '2', title: 'The Great Estimate', description: 'Quickly choose the best estimate for a sum before the timer runs out.', simulationComponent: 'GreatEstimate' },
       { id: '3', title: 'Break-Apart Builder', description: 'Physically drag digits into hundreds, tens, and ones to build a "Power Bridge".', simulationComponent: 'BreakApartBuilder' },
       { id: '4', title: 'Mental Math Matrix', description: 'Solve addition/subtraction problems using only mental math strategies to unlock doors.', simulationComponent: 'MentalMathMatrix' },
-      { id: '5', title: 'Place Value Vault', description: 'Use a digital keypad to enter values and "unlock" 3-digit subtraction locks.' },
+      { id: '5', title: 'Place Value Vault', description: 'Use a digital keypad to enter values and "unlock" 3-digit subtraction locks.', simulationComponent: 'PlaceValueVault' },
     ],
   },
   {
