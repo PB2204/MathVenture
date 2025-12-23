@@ -2,110 +2,161 @@
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
-import { Check, RefreshCw, Eye } from 'lucide-react';
+import { Check, RefreshCw, Zap, X } from 'lucide-react';
 
-const GRID_SIZE = 10;
-const PATTERN_NUMBER = 9;
+const SEQUENCE_LENGTH = 5;
 
-const generateGrid = () => {
-  return Array.from({ length: GRID_SIZE }, (_, r) =>
-    Array.from({ length: GRID_SIZE }, (_, c) => (r + 1) * (c + 1))
-  );
+type Problem = {
+  rule: number;
+  sequence: (number | null)[];
+  answer: number[];
+  options: number[];
+};
+
+const generateProblem = (): Problem => {
+  const rule = Math.floor(Math.random() * 8) + 2; // 2 to 9
+  const start = rule * (Math.floor(Math.random() * 3) + 1); // Start at 1st, 2nd, or 3rd multiple
+  
+  const fullSequence = Array.from({ length: SEQUENCE_LENGTH }, (_, i) => start + (i * rule));
+
+  const missingIndexes = new Set<number>();
+  while (missingIndexes.size < 2) {
+    missingIndexes.add(Math.floor(Math.random() * SEQUENCE_LENGTH));
+  }
+
+  const sequence = fullSequence.map((num, i) => (missingIndexes.has(i) ? null : num));
+  const answer = fullSequence;
+
+  const options = new Set<number>([rule]);
+  while(options.size < 3) {
+    const randomOption = Math.floor(Math.random() * 8) + 2;
+    options.add(randomOption);
+  }
+
+  return {
+    rule,
+    sequence,
+    answer,
+    options: Array.from(options).sort(() => Math.random() - 0.5),
+  };
 };
 
 export default function PatternPulse() {
-  const [grid, setGrid] = useState<number[][]>([]);
-  const [foundCells, setFoundCells] = useState<string[]>([]);
-  const [key, setKey] = useState(Date.now());
+  const [problem, setProblem] = useState<Problem | null>(null);
+  const [revealedSequence, setRevealedSequence] = useState<(number | null)[]>([]);
+  const [selectedRule, setSelectedRule] = useState<number | null>(null);
+  const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const { addXp } = useGamification();
+  const [key, setKey] = useState(Date.now());
 
-  const targetMultiples = useMemo(() => {
-    const multiples = new Set<number>();
-    for (let i = 1; i <= GRID_SIZE * GRID_SIZE / PATTERN_NUMBER; i++) {
-        const multiple = i * PATTERN_NUMBER;
-        if (multiple <= 100) {
-            multiples.add(multiple);
-        }
-    }
-    return multiples;
-  }, []);
-
-  const allFound = useMemo(() => foundCells.length === targetMultiples.size, [foundCells, targetMultiples]);
-
-  const initializeGame = useCallback(() => {
-    setGrid(generateGrid());
-    setFoundCells([]);
+  const startNewProblem = useCallback(() => {
+    const newProblem = generateProblem();
+    setProblem(newProblem);
+    setRevealedSequence(newProblem.sequence);
+    setSelectedRule(null);
+    setFeedback(null);
     setKey(Date.now());
   }, []);
 
   useEffect(() => {
-    initializeGame();
-  }, [initializeGame]);
-  
-  useEffect(() => {
-    if (allFound) {
-      const timer = setTimeout(() => {
-        initializeGame();
-      }, 2000); // Wait 2 seconds before starting a new game
-      return () => clearTimeout(timer);
-    }
-  }, [allFound, initializeGame]);
+    startNewProblem();
+  }, [startNewProblem]);
 
-  const handleCellClick = (row: number, col: number) => {
-    const cellValue = grid[row][col];
-    const cellKey = `${row}-${col}`;
+  const handleRuleSelection = (rule: number) => {
+    if (feedback || !problem) return;
+    
+    setSelectedRule(rule);
 
-    if (allFound || foundCells.includes(cellKey)) return;
-
-    if (targetMultiples.has(cellValue)) {
-      setFoundCells(prev => [...prev, cellKey]);
-      addXp(5);
+    if (rule === problem.rule) {
+      setFeedback('correct');
+      setRevealedSequence(problem.answer);
+      addXp(20);
+      setTimeout(startNewProblem, 2500);
     } else {
-        // Optional: Add incorrect click feedback
+      setFeedback('incorrect');
+      setTimeout(() => {
+        setFeedback(null);
+        setSelectedRule(null);
+      }, 1500);
     }
   };
 
+  if (!problem) {
+    return <div className="text-muted-foreground">Loading...</div>;
+  }
+
   return (
-    <div key={key} className="flex flex-col items-center gap-6 p-4 md:p-8 animate-fade-in-up font-code">
+    <div key={key} className="flex flex-col items-center gap-8 p-4 md:p-8 animate-fade-in-up font-code">
       <div className="text-center">
-        <h2 className="text-xl font-bold text-primary tracking-widest uppercase">Pattern Pulse</h2>
-        <p className="text-muted-foreground">Scan the grid and identify the multiples of {PATTERN_NUMBER}.</p>
+        <h2 className="text-xl font-bold text-primary tracking-widest uppercase">Pattern Cipher</h2>
+        <p className="text-muted-foreground">Tune the frequency to decrypt the data stream.</p>
       </div>
 
-      <div className="w-full max-w-xl aspect-square grid grid-cols-10 gap-1 p-2 bg-black/50 border-2 border-primary/30 rounded-lg">
-        {grid.map((row, r) =>
-          row.map((cellValue, c) => {
-            const cellKey = `${r}-${c}`;
-            const isFound = foundCells.includes(cellKey);
-            
-            return (
-              <button
-                key={cellKey}
-                onClick={() => handleCellClick(r, c)}
-                disabled={allFound || isFound}
-                className={cn(
-                  "flex items-center justify-center rounded-md border text-sm md:text-base font-bold transition-all duration-300",
-                  "border-secondary/50 bg-secondary/20 text-muted-foreground hover:bg-secondary/50 hover:border-accent",
-                  isFound && "bg-cyan-500/30 border-cyan-400 text-white shadow-[0_0_10px_rgba(0,255,255,0.5)]",
-                  allFound && isFound && "animate-pulse"
-                )}
-              >
-                {cellValue}
-              </button>
-            );
-          })
-        )}
+      {/* Data Stream */}
+      <div className="flex items-center justify-center gap-2 md:gap-4">
+        {revealedSequence.map((num, index) => (
+          <Card 
+            key={index}
+            className={cn(
+                "w-16 h-20 md:w-24 md:h-28 flex items-center justify-center bg-secondary/30 border-2 border-primary/20 transition-all duration-500",
+                num !== null && problem.sequence[index] === null && "border-cyan-400 bg-cyan-950/50 animate-fade-in-down",
+                feedback === 'correct' && "border-green-500 bg-green-950/50"
+            )}
+          >
+            <span className="text-3xl md:text-5xl font-bold text-white">
+              {num ?? '?'}
+            </span>
+          </Card>
+        ))}
       </div>
 
-      {allFound && (
-        <div className="flex flex-col items-center gap-4 mt-4 animate-fade-in-down">
-           <p className="text-2xl text-green-400 font-bold flex items-center gap-2"><Check /> Pattern Complete!</p>
-           <p className="text-muted-foreground">Loading next pattern...</p>
+      {/* Rule Selection */}
+      <div className="flex flex-col items-center gap-4 w-full max-w-md">
+        <p className="text-muted-foreground">Select Signal Frequency (Rule):</p>
+        <div className="grid grid-cols-3 gap-3 w-full">
+            {problem.options.map(option => {
+                const isSelected = selectedRule === option;
+                const isCorrect = problem.rule === option;
+                
+                return (
+                    <Button
+                        key={option}
+                        onClick={() => handleRuleSelection(option)}
+                        disabled={!!feedback}
+                        className={cn(
+                            "h-16 text-2xl font-bold transition-all",
+                            isSelected && feedback === 'correct' && "bg-green-500 hover:bg-green-500 animate-pulse",
+                            isSelected && feedback === 'incorrect' && "bg-destructive hover:bg-destructive animate-shake",
+                            !isSelected && "bg-secondary/50 hover:bg-secondary/80 border-2 border-primary/30"
+                        )}
+                    >
+                        {feedback && isSelected ? (isCorrect ? <Check size={32}/> : <X size={32} />) : `+${option}`}
+                    </Button>
+                )
+            })}
+        </div>
+      </div>
+      
+      {feedback === 'correct' && (
+        <div className="flex flex-col items-center gap-2 mt-4 text-center animate-fade-in-up">
+            <Zap className="w-10 h-10 text-green-400 animate-ping"/>
+            <p className="text-xl text-green-400 font-bold">Signal Synchronized!</p>
+            <p className="text-muted-foreground">Loading next data stream...</p>
         </div>
       )}
+       <style jsx>{`
+        @keyframes shake {
+          0%, 100% { transform: translateX(0); }
+          10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+          20%, 40%, 60%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+          animation: shake 0.5s ease-in-out;
+        }
+      `}</style>
     </div>
   );
 }

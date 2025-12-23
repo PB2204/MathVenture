@@ -50,7 +50,7 @@ export const syllabus: Chapter[] = [
     title: 'Multiplication Facts & Strategies',
     lessons: [
       { id: '1', title: 'The Distributive Laser', description: 'Use a laser to "cut" a large array into two smaller, easier ones.', simulationComponent: 'DistributiveLaser' },
-      { id: '2', title: 'Pattern Pulse', description: 'Find the hidden color patterns on a 0–10 multiplication table.', simulationComponent: 'PatternPulse' },
+      { id: '2', title: 'Pattern Cipher', description: 'Tune a signal to find the rule in a number sequence and fix the data stream.', simulationComponent: 'PatternPulse' },
       { id: '3', title: 'Fact Fire', description: 'Rapid-fire game where you hit targets representing facts for 2s, 5s, and 10s.' },
       { id: '4', title: 'The Associative Link', description: 'Group three numbers in different ways to see which "Link" is easiest to solve.' },
       { id: '5', title: 'Multiply or Bust', description: 'A high-stakes card game comparing two multiplication expressions.' },
