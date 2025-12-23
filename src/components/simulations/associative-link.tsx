@@ -69,12 +69,19 @@ export default function AssociativeLink() {
   // State for second equation: f1 x (f2 x f3)
   const [part2Input, setPart2Input] = useState('');
   const [total2Input, setTotal2Input] = useState('');
+  
+  const [solvedState, setSolvedState] = useState({
+      part1: false,
+      total1: false,
+      part2: false,
+      total2: false
+  });
 
   const startNewProblem = useCallback(() => {
     setProblem(generateProblem());
-    setStep(0);
     setPart1Input(''); setTotal1Input('');
     setPart2Input(''); setTotal2Input('');
+    setSolvedState({ part1: false, total1: false, part2: false, total2: false });
     setKey(Date.now());
   }, []);
 
@@ -93,7 +100,7 @@ export default function AssociativeLink() {
   }, [problem]);
 
   const checks = useMemo(() => {
-    if(!correctAnswers) return null;
+    if(!correctAnswers) return { part1: false, total1: false, part2: false, total2: false };
     return {
       part1: parseInt(part1Input) === correctAnswers.part1,
       total1: parseInt(total1Input) === correctAnswers.total1,
@@ -102,16 +109,20 @@ export default function AssociativeLink() {
     }
   }, [part1Input, total1Input, part2Input, total2Input, correctAnswers]);
 
-  const handleStep = () => {
-    if(!checks || !problem) return;
+  const checkSolution = (part: keyof typeof solvedState) => {
+    if (solvedState[part] || !checks[part]) return;
 
-    if (step === 0 && checks.part1) { setStep(1); addXp(5); }
-    else if (step === 1 && checks.total1) { setStep(2); addXp(10); }
-    else if (step === 2 && checks.part2) { setStep(3); addXp(5); }
-    else if (step === 3 && checks.total2) { setStep(4); addXp(10); }
-  };
+    setSolvedState(prev => ({...prev, [part]: true}));
+    if (part === 'part1' || part === 'part2') {
+        addXp(5);
+    } else {
+        addXp(10);
+    }
+  }
 
-  if (!problem || !correctAnswers || !checks) {
+  const isComplete = useMemo(() => Object.values(solvedState).every(Boolean), [solvedState]);
+
+  if (!problem || !correctAnswers) {
     return <div className="flex justify-center items-center h-full min-h-[300px]"><Loader className="w-8 h-8 animate-spin text-primary" /></div>;
   }
   
@@ -126,49 +137,49 @@ export default function AssociativeLink() {
 
       <div className="flex flex-col md:flex-row items-start justify-center gap-8 w-full max-w-5xl">
         {/* First Configuration */}
-        <Card className={cn("flex-1 w-full p-4 space-y-4 bg-secondary/20 border-cyan-500/30 transition-all", step >= 2 && "opacity-50")}>
+        <Card className={cn("flex-1 w-full p-4 space-y-4 bg-secondary/20 border-cyan-500/30 transition-all", isComplete && "opacity-50")}>
             <h3 className="text-center text-2xl font-bold text-cyan-400">({f1} <X /> {f2}) <X /> {f3}</h3>
             <EquationStep 
                 part={`(${f1} x ${f2})`}
                 value={part1Input}
                 onChange={setPart1Input}
                 isCorrect={checks.part1}
-                isDisabled={step > 0}
-                onEnter={handleStep}
+                isDisabled={solvedState.part1}
+                onEnter={() => checkSolution('part1')}
             />
              <EquationStep 
                 part={`(${correctAnswers.part1}) x ${f3}`}
                 value={total1Input}
                 onChange={setTotal1Input}
                 isCorrect={checks.total1}
-                isDisabled={step === 0 || step > 1}
-                onEnter={handleStep}
+                isDisabled={solvedState.total1}
+                onEnter={() => checkSolution('total1')}
             />
         </Card>
 
         {/* Second Configuration */}
-        <Card className={cn("flex-1 w-full p-4 space-y-4 bg-secondary/20 border-red-500/30 transition-all", step < 2 && "opacity-30", step > 3 && "opacity-50")}>
+        <Card className={cn("flex-1 w-full p-4 space-y-4 bg-secondary/20 border-red-500/30 transition-all", isComplete && "opacity-50")}>
             <h3 className="text-center text-2xl font-bold text-red-400">{f1} <X /> ({f2} <X /> {f3})</h3>
              <EquationStep 
                 part={`(${f2} x ${f3})`}
                 value={part2Input}
                 onChange={setPart2Input}
                 isCorrect={checks.part2}
-                isDisabled={step < 2 || step > 2}
-                onEnter={handleStep}
+                isDisabled={solvedState.part2}
+                onEnter={() => checkSolution('part2')}
             />
              <EquationStep 
                 part={`${f1} x (${correctAnswers.part2})`}
                 value={total2Input}
                 onChange={setTotal2Input}
                 isCorrect={checks.total2}
-                isDisabled={step < 3 || step > 3}
-                onEnter={handleStep}
+                isDisabled={solvedState.total2}
+                onEnter={() => checkSolution('total2')}
             />
         </Card>
       </div>
 
-       {step === 4 && (
+       {isComplete && (
          <div className="flex flex-col items-center gap-4 mt-4 text-center animate-fade-in-up">
             <Link className="w-16 h-16 text-green-400 animate-pulse"/>
             <p className="text-2xl text-green-400 font-bold">System Linked! Output is stable at {problem.product}.</p>
