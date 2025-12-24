@@ -37,8 +37,10 @@ export default function FactFamilyTree() {
   const [correctFacts, setCorrectFacts] = useState<string[]>([]);
   const { addXp } = useGamification();
   const [key, setKey] = useState(Date.now());
+  const [isComplete, setIsComplete] = useState(false);
 
   const startNewProblem = useCallback(() => {
+    setIsComplete(false);
     setProblem(generateProblem());
     setInputs(['', '', '', '']);
     setCorrectFacts([]);
@@ -59,8 +61,20 @@ export default function FactFamilyTree() {
         `${product}/${f2}=${f1}`,
     ]);
   }, [problem]);
+  
+  useEffect(() => {
+    if (correctFacts.length === 4) {
+      setIsComplete(true);
+      const timer = setTimeout(() => {
+        startNewProblem();
+      }, 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [correctFacts, startNewProblem]);
 
   const handleInputChange = (index: number, value: string) => {
+    if (isComplete) return;
+
     const newInputs = [...inputs];
     newInputs[index] = value;
     setInputs(newInputs);
@@ -82,8 +96,6 @@ export default function FactFamilyTree() {
         addXp(10);
     }
   };
-
-  const isComplete = correctFacts.length === 4;
 
   if (!problem) {
     return <div className="flex justify-center items-center h-full min-h-[300px]"><Loader className="w-8 h-8 animate-spin text-primary" /></div>;
@@ -147,9 +159,7 @@ export default function FactFamilyTree() {
        {isComplete && (
          <div className="flex flex-col items-center gap-4 mt-4 text-center animate-fade-in-up">
             <p className="text-2xl text-green-400 font-bold">Circuit Complete!</p>
-             <Button onClick={startNewProblem} variant="outline" className="mt-2">
-                <RefreshCw className="mr-2"/> New Circuit
-            </Button>
+            <p className="text-muted-foreground">Loading new circuit...</p>
          </div>
        )}
     </div>
