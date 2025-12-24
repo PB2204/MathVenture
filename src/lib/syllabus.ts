@@ -82,7 +82,7 @@ export const syllabus: Chapter[] = [
     id: '7',
     title: 'Division Facts & Strategies',
     lessons: [
-      { id: '1', title: 'The Divider', description: 'Navigate a maze by choosing paths with the correct division answers.', simulationComponent: 'DivisionWordProblem' },
+      { id: '1', title: 'The Divider', description: 'Navigate a maze by choosing paths with the correct division answers.', simulationComponent: 'FactFire' },
       { id: '2', title: 'Two-Step Takedown', description: 'Solve a story problem that requires both addition and division.', simulationComponent: 'WordProblemWar' },
       { id: '3', title: 'Order of Ops Ops', description: 'A "Defuse the Bomb" game where you must follow PEMDAS/Order of Operations.' },
       { id: '4', title: 'Fact Family Tree', description: 'Connect three numbers (e.g., 3, 4, 12) to all 4 related math facts.' },
