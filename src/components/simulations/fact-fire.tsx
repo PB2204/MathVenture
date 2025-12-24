@@ -6,22 +6,37 @@ import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, Loader, RefreshCw, Zap, Divide } from 'lucide-react';
-import { useLocation } from 'react-router-dom';
 import { useParams } from 'next/navigation';
 
 const ELITE_FACTORS = [3, 4, 6, 7, 8, 9, 11, 12];
 const OTHER_FACTORS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 const DIVISORS = [2, 3, 4, 5, 6, 7, 8, 9];
 
-type Problem = {
+type MultiplicationProblem = {
   text: string;
   answer: number;
   options: number[];
-  type: 'multiplication' | 'division';
-  target?: number;
+  type: 'multiplication';
 };
 
-const generateMultiplicationProblem = (): Omit<Problem, 'type'> => {
+type DivisionOption = {
+    dividend: number;
+    divisor: number;
+    isCorrect: boolean;
+}
+
+type DivisionProblem = {
+    text: string; // Target quotient
+    answer: number; // Correct dividend
+    target: number;
+    options: DivisionOption[];
+    type: 'division';
+}
+
+type Problem = MultiplicationProblem | DivisionProblem;
+
+
+const generateMultiplicationProblem = (): Omit<MultiplicationProblem, 'type'> => {
   let factor1, factor2, answer;
   do {
     factor1 = ELITE_FACTORS[Math.floor(Math.random() * ELITE_FACTORS.length)];
@@ -46,24 +61,38 @@ const generateMultiplicationProblem = (): Omit<Problem, 'type'> => {
   };
 };
 
-const generateDivisionProblem = (): Omit<Problem, 'type'> => {
-    const target = DIVISORS[Math.floor(Math.random() * DIVISORS.length)];
-    const correctDividend = target * (Math.floor(Math.random() * 8) + 2);
+const generateDivisionProblem = (): Omit<DivisionProblem, 'type'> => {
+    const targetQuotient = DIVISORS[Math.floor(Math.random() * DIVISORS.length)];
+    const correctDivisor = Math.floor(Math.random() * 8) + 2;
+    const correctDividend = targetQuotient * correctDivisor;
     
-    const options = new Set<number>([correctDividend]);
-    while(options.size < 3) {
-        const wrongTarget = DIVISORS.filter(d => d !== target)[Math.floor(Math.random() * (DIVISORS.length - 1))];
-        const wrongDividend = wrongTarget * (Math.floor(Math.random() * 8) + 2);
-        if (wrongDividend !== correctDividend) {
-            options.add(wrongDividend);
+    const correctOption: DivisionOption = {
+        dividend: correctDividend,
+        divisor: correctDivisor,
+        isCorrect: true,
+    };
+
+    const options: DivisionOption[] = [correctOption];
+    
+    while(options.length < 3) {
+        const wrongDivisor = DIVISORS.filter(d => d !== correctDivisor)[Math.floor(Math.random() * (DIVISORS.length - 1))];
+        const wrongQuotient = targetQuotient + (Math.random() > 0.5 ? 1 : -1) * (Math.floor(Math.random() * 2) + 1) ;
+        const wrongDividend = wrongQuotient * wrongDivisor;
+
+        if (wrongDividend !== correctDividend && wrongQuotient > 0 && wrongDividend > 0) {
+            options.push({
+                dividend: wrongDividend,
+                divisor: wrongDivisor,
+                isCorrect: false,
+            });
         }
     }
 
     return {
-        text: `Target: ${target}`,
+        text: `Find path = ${targetQuotient}`,
         answer: correctDividend,
-        target,
-        options: Array.from(options).sort(() => Math.random() - 0.5),
+        target: targetQuotient,
+        options: options.sort(() => Math.random() - 0.5),
     }
 }
 
@@ -81,8 +110,11 @@ export default function FactFire() {
   const isDivisionMode = chapterId === '7' && lessonId === '1';
 
   const startNewProblem = useCallback(() => {
-    const newProblemData = isDivisionMode ? generateDivisionProblem() : generateMultiplicationProblem();
-    setProblem({ ...newProblemData, type: isDivisionMode ? 'division' : 'multiplication'});
+    if (isDivisionMode) {
+        setProblem({ ...generateDivisionProblem(), type: 'division' });
+    } else {
+        setProblem({ ...generateMultiplicationProblem(), type: 'multiplication' });
+    }
     setFeedback(null);
     setSelectedAnswer(null);
     setKey(Date.now());
@@ -92,12 +124,23 @@ export default function FactFire() {
     startNewProblem();
   }, [startNewProblem]);
 
-  const handleAnswer = (option: number) => {
+  const handleAnswer = (option: number | DivisionOption) => {
     if (feedback || !problem) return;
     
-    setSelectedAnswer(option);
+    let answerValue: number;
+    let isCorrect: boolean;
+
+    if (typeof option === 'number') { // Multiplication mode
+        answerValue = option;
+        isCorrect = option === problem.answer;
+    } else { // Division mode
+        answerValue = option.dividend;
+        isCorrect = option.isCorrect;
+    }
     
-    if (option === problem.answer) {
+    setSelectedAnswer(answerValue);
+    
+    if (isCorrect) {
       setFeedback('correct');
       addXp(10 + streak); // Bonus XP for streaks
       setStreak(prev => prev + 1);
@@ -133,8 +176,8 @@ export default function FactFire() {
         </p>
       </Card>
       
-      <div className="grid grid-cols-3 gap-4 w-full max-w-lg">
-        {problem.options.map(option => {
+      <div className="grid grid-cols-3 gap-4 w-full max-w-2xl">
+        {problem.type === 'multiplication' ? problem.options.map(option => {
           const isSelected = selectedAnswer === option;
           const isCorrect = problem.answer === option;
 
@@ -150,11 +193,29 @@ export default function FactFire() {
                 isSelected && feedback === 'incorrect' && "bg-destructive/80 border-destructive animate-shake"
               )}
             >
-              {feedback && isSelected 
-                ? (isCorrect ? <Check size={40} /> : <X size={40}/>) 
-                : (isDivisionMode ? `${option} ÷ ${option/problem.target!}`: option)}
+              {feedback && isSelected ? (isCorrect ? <Check size={40} /> : <X size={40}/>) : option}
             </Button>
           )
+        }) : 
+        problem.options.map((option) => {
+            const isSelected = selectedAnswer === option.dividend;
+            return (
+              <Button
+                key={`${option.dividend}-${option.divisor}`}
+                onClick={() => handleAnswer(option)}
+                disabled={!!feedback}
+                className={cn(
+                  "h-24 text-2xl md:text-3xl font-bold transition-all duration-300 transform",
+                  "bg-secondary/50 hover:bg-secondary/80 border-2 border-primary/30",
+                  isSelected && feedback === 'correct' && "bg-green-500/80 border-green-400 animate-pulse",
+                  isSelected && feedback === 'incorrect' && "bg-destructive/80 border-destructive animate-shake"
+                )}
+              >
+                {feedback && isSelected 
+                    ? (option.isCorrect ? <Check size={40} /> : <X size={40}/>) 
+                    : `${option.dividend} ÷ ${option.divisor}`}
+              </Button>
+            );
         })}
       </div>
 
