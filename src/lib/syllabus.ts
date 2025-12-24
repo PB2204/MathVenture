@@ -2,7 +2,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable';
 };
 
 export type Chapter = {
@@ -61,7 +61,7 @@ export const syllabus: Chapter[] = [
     title: 'Use Multiplication Facts',
     lessons: [
         { id: '1', title: 'Multiples of 10 Thruster', description: 'Multiply single digits by multiples of 10 to power up a spaceship.', simulationComponent: 'MultiplesOf10Thruster' },
-        { id: '2', title: 'The Unknown Variable', description: 'Find the "Missing Code" (n) in equations like n x 5 = 30.' },
+        { id: '2', title: 'The Unknown Variable', description: 'Find the "Missing Code" (n) in equations like n x 5 = 30.', simulationComponent: 'UnknownVariable' },
         { id: '3', title: 'Pattern Describer', description: 'Type the rule for a sequence of numbers to stop a system glitch.' },
         { id: '4', title: 'Grid Master', description: 'Fill in missing chunks of a multiplication table.' },
         { id: '5', title: 'Word Problem War', description: 'Read a story and build the correct multiplication model to win.' },

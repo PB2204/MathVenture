@@ -20,6 +20,7 @@ import FactFire from './fact-fire';
 import AssociativeLink from './associative-link';
 import MultiplyOrBust from './multiply-or-bust';
 import MultiplesOf10Thruster from './multiples-of-10-thruster';
+import UnknownVariable from './unknown-variable';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -69,6 +70,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <MultiplyOrBust />;
     case 'MultiplesOf10Thruster':
       return <MultiplesOf10Thruster />;
+    case 'UnknownVariable':
+      return <UnknownVariable />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;
