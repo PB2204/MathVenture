@@ -28,7 +28,7 @@ const generateTwoStepWordProblemPrompt = ai.definePrompt({
   prompt: `
     You are an expert in creating engaging, 3rd-grade appropriate, two-step math word problems with a cool sci-fi theme.
 
-    Your task is to generate a unique word problem that requires two steps to solve: one multiplication step and one addition or subtraction step.
+    Your task is to generate a unique word problem that requires two steps to solve: one multiplication step and one other operation (addition, subtraction, or another multiplication/division).
     The final answer should be a 3 or 4-digit number.
 
     The scenarios should be creative and fit a futuristic, space-adventure theme (e.g., power cells, data chips, resource crates, starship shields).

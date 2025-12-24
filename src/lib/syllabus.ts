@@ -83,7 +83,7 @@ export const syllabus: Chapter[] = [
     title: 'Division Facts & Strategies',
     lessons: [
       { id: '1', title: 'The Divider', description: 'Navigate a maze by choosing paths with the correct division answers.' },
-      { id: '2', title: 'Two-Step Takedown', description: 'Solve a story problem that requires both addition and division.' },
+      { id: '2', title: 'Two-Step Takedown', description: 'Solve a story problem that requires both addition and division.', simulationComponent: 'WordProblemWar' },
       { id: '3', title: 'Order of Ops Ops', description: 'A "Defuse the Bomb" game where you must follow PEMDAS/Order of Operations.' },
       { id: '4', title: 'Fact Family Tree', description: 'Connect three numbers (e.g., 3, 4, 12) to all 4 related math facts.' },
       { id: '5', title: 'Division Dash', description: 'A racing game where speed depends on correctly dividing by 3, 4, and 6.' },
@@ -95,7 +95,7 @@ export const syllabus: Chapter[] = [
     lessons: [
       { id: '1', title: 'Fraction Slicer', description: 'Use a "Light Saber" to cut shapes into perfectly equal parts.' },
       { id: '2', title: 'Unit Fraction Unit', description: 'Capture "Energy Orbs" that represent 1/2, 1/3, or 1/4.' },
-      { id: '3', title: 'Number Line Navigator', description: 'Place a flag at the exact spot for a fraction like 3/4 on a line.' },
+      { id: '3', title: 'Number Line Navigator', description: 'Place a flag at the exact spot for a fraction like 3/4 on a number line.' },
       { id: '4', title: 'Wholes and Parts', description: 'Match a fraction to a picture of a "Group" (e.g., 2 red apples out of 5).' },
       { id: '5', title: 'The Whole Maker', description: 'Collect enough pieces to build a "Full Energy Core" (one whole).' },
     ],
