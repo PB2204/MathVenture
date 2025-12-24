@@ -33,6 +33,8 @@ const generateTwoStepWordProblemPrompt = ai.definePrompt({
     The multiplication step should involve a single-digit number and a multiple of 10 (e.g., 4 x 30).
     The second step should be adding or subtracting a two-digit number.
     The scenarios should be creative and fit a futuristic, space-adventure theme (e.g., power cells, data chips, resource crates, starship shields).
+    
+    IMPORTANT: Use a wide variety of numbers and try not to repeat the same numbers in subsequent problems. For example, use different single-digit numbers, different multiples of 10, and different two-digit numbers for the second step.
 
     Return ONLY the problem text and the calculated numerical answer.
 
