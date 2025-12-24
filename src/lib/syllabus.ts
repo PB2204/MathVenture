@@ -71,7 +71,7 @@ export const syllabus: Chapter[] = [
     id: '6',
     title: 'Understand Division',
     lessons: [
-      { id: '1', title: 'Sharing Station', description: 'Drag "Supplies" equally among different "Squads".' },
+      { id: '1', title: 'Sharing Station', description: 'Drag "Supplies" equally among different "Squads".', simulationComponent: 'EqualGroupExplorer' },
       { id: '2', title: 'Subtraction Slider', description: 'Subtract the same number repeatedly until you reach zero to find the quotient.' },
       { id: '3', title: 'Inverse Invaders', description: 'Match multiplication "Facts" to their "Division" counterparts.' },
       { id: '4', title: 'Bar Model Balancer', description: 'Fill in a bar model to show total, groups, and items per group.' },
