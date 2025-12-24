@@ -2,7 +2,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster';
 };
 
 export type Chapter = {
@@ -50,8 +50,8 @@ export const syllabus: Chapter[] = [
     title: 'Multiplication Facts & Strategies',
     lessons: [
       { id: '1', title: 'The Distributive Laser', description: 'Slice a large multiplication problem into smaller, easier-to-solve parts.', simulationComponent: 'DistributiveLaser' },
-      { id: '2', title: 'The Pattern Cipher', description: 'Find the rule in a number sequence to fix a broken data stream.', simulationComponent: 'PatternPulse' },
-      { id: '3', title: 'Fact Fire', description: 'Rapid-fire game where you hit targets representing facts for 2s, 5s, and 10s.', simulationComponent: 'FactFire' },
+      { id: '2', title: 'The Pattern Cipher', description: 'Tune a signal to find the rule in a number sequence and fix the data stream.', simulationComponent: 'PatternPulse' },
+      { id: '3', title: 'Fact Fire', description: 'Rapid-fire game where you hit targets representing facts for "elite" numbers.', simulationComponent: 'FactFire' },
       { id: '4', title: 'The Associative Link', description: 'Group three numbers in different ways to see which "Link" is easiest to solve.', simulationComponent: 'AssociativeLink' },
       { id: '5', title: 'Multiply or Bust', description: 'A high-stakes card game comparing two multiplication expressions.', simulationComponent: 'MultiplyOrBust' },
     ],
@@ -60,7 +60,7 @@ export const syllabus: Chapter[] = [
     id: '5',
     title: 'Use Multiplication Facts',
     lessons: [
-        { id: '1', title: 'Multiples of 10 Thruster', description: 'Multiply single digits by 10, 20, or 30 to power up a spaceship.' },
+        { id: '1', title: 'Multiples of 10 Thruster', description: 'Multiply single digits by multiples of 10 to power up a spaceship.', simulationComponent: 'MultiplesOf10Thruster' },
         { id: '2', title: 'The Unknown Variable', description: 'Find the "Missing Code" (n) in equations like n x 5 = 30.' },
         { id: '3', title: 'Pattern Describer', description: 'Type the rule for a sequence of numbers to stop a system glitch.' },
         { id: '4', title: 'Grid Master', description: 'Fill in missing chunks of a multiplication table.' },

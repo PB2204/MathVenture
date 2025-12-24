@@ -19,6 +19,7 @@ import PatternPulse from './pattern-pulse';
 import FactFire from './fact-fire';
 import AssociativeLink from './associative-link';
 import MultiplyOrBust from './multiply-or-bust';
+import MultiplesOf10Thruster from './multiples-of-10-thruster';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -66,6 +67,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <AssociativeLink />;
     case 'MultiplyOrBust':
       return <MultiplyOrBust />;
+    case 'MultiplesOf10Thruster':
+      return <MultiplesOf10Thruster />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;
