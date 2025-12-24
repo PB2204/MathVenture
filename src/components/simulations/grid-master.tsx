@@ -28,7 +28,7 @@ export default function GridMaster() {
         if (Math.random() < CORRUPTION_LEVEL) {
           newGrid.push(null);
         } else {
-          newGrid.push((start + row) * (start + col));
+          newGrid.push((start + row) * (col + 1));
         }
       }
     }
@@ -48,14 +48,13 @@ export default function GridMaster() {
 
   const handleBuildGrid = () => {
     setGridStartNumber(startNumber);
-    // This will trigger the useEffect due to dependency change in startNewGame
   };
 
   const handleCellSubmit = () => {
     if (activeCell === null) return;
     const row = Math.floor(activeCell / GRID_SIZE);
     const col = activeCell % GRID_SIZE;
-    const correctAnswer = (gridStartNumber + row) * (gridStartNumber + col);
+    const correctAnswer = (gridStartNumber + row) * (col + 1);
     const userAnswer = parseInt(inputValue, 10);
 
     if (userAnswer === correctAnswer) {
@@ -87,7 +86,9 @@ export default function GridMaster() {
       </div>
 
       <div className="flex items-center gap-2">
-        <Input 
+        <label htmlFor="start-number-input" className="text-muted-foreground">Row Start:</label>
+        <Input
+          id="start-number-input"
           type="number"
           value={startNumber}
           onChange={(e) => setStartNumber(parseInt(e.target.value) || 1)}
@@ -104,7 +105,7 @@ export default function GridMaster() {
         {/* Headers */}
         <div />
         {Array.from({ length: GRID_SIZE }).map((_, i) => (
-          <div key={`header-col-${i}`} className="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center text-cyan-400 font-bold">{gridStartNumber + i}</div>
+          <div key={`header-col-${i}`} className="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center text-cyan-400 font-bold">{i + 1}</div>
         ))}
 
         {/* Grid content */}
