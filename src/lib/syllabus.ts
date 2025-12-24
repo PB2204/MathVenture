@@ -2,7 +2,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown';
 };
 
 export type Chapter = {
@@ -30,7 +30,7 @@ export const syllabus: Chapter[] = [
         { id: '1', title: 'Pixel Picture Graph', description: 'Drag-and-drop icons to build a picture graph that matches a data set.', simulationComponent: 'PixelPictureGraph' },
         { id: '2', title: 'Bar Graph Battler', description: 'Adjust the heights of neon bars to represent the number of "Alien Sightings".', simulationComponent: 'BarGraphBattler' },
         { id: '3', title: 'Line Plot Laser', description: 'Click along a number line to mark "X" spots based on measurement data.', simulationComponent: 'LinePlotLaser' },
-        { id: '4', title: 'Data Detective', description: 'Analyze a tally chart to answer "How many more?" questions and solve a mystery.', simulationComponent: 'DataDetective' },
+        { id:- '4', title: 'Data Detective', description: 'Analyze a tally chart to answer "How many more?" questions and solve a mystery.', simulationComponent: 'DataDetective' },
         { id: '5', title: 'Survey Satellite', description: 'Collect and organize your own data by counting "Space Creatures" and displaying the data in different graph types.', simulationComponent: 'SurveySatellite' },
     ],
   },
@@ -83,7 +83,7 @@ export const syllabus: Chapter[] = [
     title: 'Division Facts & Strategies',
     lessons: [
       { id: '1', title: 'The Divider', description: 'Navigate a maze by choosing paths with the correct division answers.', simulationComponent: 'FactFire' },
-      { id: '2', title: 'Two-Step Takedown', description: 'Solve a story problem that requires both addition and division.', simulationComponent: 'WordProblemWar' },
+      { id: '2', title: 'Two-Step Takedown', description: 'Solve a story problem that requires both addition and division.', simulationComponent: 'TwoStepTakedown' },
       { id: '3', title: 'Order of Ops Ops', description: 'A "Defuse the Bomb" game where you must follow PEMDAS/Order of Operations.' },
       { id: '4', title: 'Fact Family Tree', description: 'Connect three numbers (e.g., 3, 4, 12) to all 4 related math facts.' },
       { id: '5', title: 'Division Dash', description: 'A racing game where speed depends on correctly dividing by 3, 4, and 6.' },
