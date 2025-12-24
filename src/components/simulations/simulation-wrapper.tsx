@@ -26,6 +26,7 @@ import WordProblemWar from './word-problem-war';
 import InverseInvaders from './inverse-invaders';
 import BarModelBalancer from './bar-model-balancer';
 import ZeroLaw from './zero-law';
+import DivisionWordProblem from './division-word-problem';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -87,6 +88,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <BarModelBalancer />;
     case 'ZeroLaw':
       return <ZeroLaw />;
+    case 'DivisionWordProblem':
+      return <DivisionWordProblem />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;

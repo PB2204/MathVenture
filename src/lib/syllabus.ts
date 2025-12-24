@@ -2,7 +2,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem';
 };
 
 export type Chapter = {
@@ -71,7 +71,7 @@ export const syllabus: Chapter[] = [
     id: '6',
     title: 'Understand Division',
     lessons: [
-      { id: '1', title: 'Sharing Station', description: 'Drag "Supplies" equally among different "Squads".', simulationComponent: 'EqualGroupExplorer' },
+      { id: '1', title: 'Equal Group Explorer', description: 'Distribute "Supplies" equally among different "Squads".', simulationComponent: 'EqualGroupExplorer' },
       { id: '2', title: 'Subtraction Slider', description: 'Subtract the same number repeatedly until you reach zero to find the quotient.', simulationComponent: 'TheRepeater' },
       { id: '3', title: 'Inverse Invaders', description: 'Match multiplication "Facts" to their "Division" counterparts.', simulationComponent: 'InverseInvaders' },
       { id: '4', title: 'Bar Model Balancer', description: 'Fill in a bar model to show total, groups, and items per group.', simulationComponent: 'BarModelBalancer' },
@@ -82,7 +82,7 @@ export const syllabus: Chapter[] = [
     id: '7',
     title: 'Division Facts & Strategies',
     lessons: [
-      { id: '1', title: 'The Divider', description: 'Navigate a maze by choosing paths with the correct division answers.' },
+      { id: '1', title: 'The Divider', description: 'Navigate a maze by choosing paths with the correct division answers.', simulationComponent: 'DivisionWordProblem' },
       { id: '2', title: 'Two-Step Takedown', description: 'Solve a story problem that requires both addition and division.', simulationComponent: 'WordProblemWar' },
       { id: '3', title: 'Order of Ops Ops', description: 'A "Defuse the Bomb" game where you must follow PEMDAS/Order of Operations.' },
       { id: '4', title: 'Fact Family Tree', description: 'Connect three numbers (e.g., 3, 4, 12) to all 4 related math facts.' },
