@@ -22,6 +22,7 @@ import MultiplyOrBust from './multiply-or-bust';
 import MultiplesOf10Thruster from './multiples-of-10-thruster';
 import UnknownVariable from './unknown-variable';
 import GridMaster from './grid-master';
+import WordProblemWar from './word-problem-war';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -75,6 +76,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <UnknownVariable />;
     case 'GridMaster':
       return <GridMaster />;
+    case 'WordProblemWar':
+      return <WordProblemWar />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;
