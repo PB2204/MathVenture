@@ -12,43 +12,50 @@ import React from 'react';
 const GRID_SIZE = 10;
 const CORRUPTION_LEVEL = 0.4; // 40% of cells will be missing
 
-const generateGrid = () => {
-  const newGrid: (number | null)[] = [];
-  for (let row = 1; row <= GRID_SIZE; row++) {
-    for (let col = 1; col <= GRID_SIZE; col++) {
-      if (Math.random() < CORRUPTION_LEVEL) {
-        newGrid.push(null);
-      } else {
-        newGrid.push(row * col);
-      }
-    }
-  }
-  return newGrid;
-};
-
 export default function GridMaster() {
   const [grid, setGrid] = useState<(number | null)[]>([]);
   const [activeCell, setActiveCell] = useState<number | null>(null);
   const [inputValue, setInputValue] = useState('');
   const [key, setKey] = useState(Date.now());
   const { addXp } = useGamification();
+  const [startNumber, setStartNumber] = useState(1);
+  const [gridStartNumber, setGridStartNumber] = useState(1);
+
+  const generateGrid = useCallback((start: number) => {
+    const newGrid: (number | null)[] = [];
+    for (let row = 0; row < GRID_SIZE; row++) {
+      for (let col = 0; col < GRID_SIZE; col++) {
+        if (Math.random() < CORRUPTION_LEVEL) {
+          newGrid.push(null);
+        } else {
+          newGrid.push((start + row) * (start + col));
+        }
+      }
+    }
+    return newGrid;
+  }, []);
 
   const startNewGame = useCallback(() => {
-    setGrid(generateGrid());
+    setGrid(generateGrid(gridStartNumber));
     setActiveCell(null);
     setInputValue('');
     setKey(Date.now());
-  }, []);
+  }, [generateGrid, gridStartNumber]);
 
   useEffect(() => {
     startNewGame();
   }, [startNewGame]);
 
+  const handleBuildGrid = () => {
+    setGridStartNumber(startNumber);
+    // This will trigger the useEffect due to dependency change in startNewGame
+  };
+
   const handleCellSubmit = () => {
     if (activeCell === null) return;
-    const row = Math.floor(activeCell / GRID_SIZE) + 1;
-    const col = (activeCell % GRID_SIZE) + 1;
-    const correctAnswer = row * col;
+    const row = Math.floor(activeCell / GRID_SIZE);
+    const col = activeCell % GRID_SIZE;
+    const correctAnswer = (gridStartNumber + row) * (gridStartNumber + col);
     const userAnswer = parseInt(inputValue, 10);
 
     if (userAnswer === correctAnswer) {
@@ -79,6 +86,17 @@ export default function GridMaster() {
         <p className="text-muted-foreground">Restore the corrupted multiplication grid.</p>
       </div>
 
+      <div className="flex items-center gap-2">
+        <Input 
+          type="number"
+          value={startNumber}
+          onChange={(e) => setStartNumber(parseInt(e.target.value) || 1)}
+          className="w-24 text-center bg-secondary/50"
+          placeholder="Start number"
+        />
+        <Button onClick={handleBuildGrid}>Build Grid</Button>
+      </div>
+
       <div 
         className="grid border-2 border-primary/20 p-1 bg-black/30 rounded-lg gap-1"
         style={{ gridTemplateColumns: `repeat(${GRID_SIZE + 1}, minmax(0, 1fr))` }}
@@ -86,13 +104,13 @@ export default function GridMaster() {
         {/* Headers */}
         <div />
         {Array.from({ length: GRID_SIZE }).map((_, i) => (
-          <div key={`header-col-${i}`} className="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center text-cyan-400 font-bold">{i + 1}</div>
+          <div key={`header-col-${i}`} className="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center text-cyan-400 font-bold">{gridStartNumber + i}</div>
         ))}
 
         {/* Grid content */}
         {Array.from({ length: GRID_SIZE }).map((_, rowIndex) => (
-          <React.Fragment key={rowIndex}>
-            <div key={`header-row-${rowIndex}`} className="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center text-cyan-400 font-bold">{rowIndex + 1}</div>
+          <React.Fragment key={`row-fragment-${rowIndex}`}>
+            <div key={`header-row-${rowIndex}`} className="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center text-cyan-400 font-bold">{gridStartNumber + rowIndex}</div>
             {Array.from({ length: GRID_SIZE }).map((_, colIndex) => {
               const cellIndex = rowIndex * GRID_SIZE + colIndex;
               const cellValue = grid[cellIndex];
