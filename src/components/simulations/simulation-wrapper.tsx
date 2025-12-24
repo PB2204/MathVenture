@@ -27,6 +27,7 @@ import InverseInvaders from './inverse-invaders';
 import BarModelBalancer from './bar-model-balancer';
 import ZeroLaw from './zero-law';
 import TwoStepTakedown from './two-step-takedown';
+import OrderOfOpsOps from './order-of-ops-ops';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -90,6 +91,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <ZeroLaw />;
     case 'TwoStepTakedown':
       return <TwoStepTakedown />;
+    case 'OrderOfOpsOps':
+      return <OrderOfOpsOps />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;
