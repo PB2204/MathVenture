@@ -14,7 +14,10 @@ import { z } from 'genkit';
 
 const GenerateTwoStepWordProblemOutputSchema = z.object({
   problem: z.string().describe('The generated two-step word problem text.'),
-  answer: z.number().describe('The correct numerical answer to the problem.'),
+  step1: z.string().describe('The first mathematical expression to solve (e.g., "7 x 50").'),
+  step1_answer: z.number().describe('The numerical answer to the first step.'),
+  step2: z.string().describe('The second mathematical expression to solve, using the result of the first step (e.g., "350 - 85").'),
+  answer: z.number().describe('The correct final numerical answer to the problem.'),
 });
 export type GenerateTwoStepWordProblemOutput = z.infer<typeof GenerateTwoStepWordProblemOutputSchema>;
 
@@ -28,22 +31,26 @@ const generateTwoStepWordProblemPrompt = ai.definePrompt({
   prompt: `
     You are an expert in creating engaging, 3rd-grade appropriate, two-step math word problems with a cool sci-fi theme.
 
-    Your task is to generate a unique word problem that requires two steps to solve: one multiplication step and one other operation (addition, subtraction, or another multiplication/division).
+    Your task is to generate a unique word problem that requires two steps to solve: one multiplication step and one other operation (addition or subtraction).
     The final answer should be a 3 or 4-digit number.
 
     The scenarios should be creative and fit a futuristic, space-adventure theme (e.g., power cells, data chips, resource crates, starship shields).
     
-    IMPORTANT: Use a wide variety of numbers and try not to repeat the same numbers in subsequent problems.
-
-    Return ONLY the problem text and the calculated numerical answer.
+    IMPORTANT: You must return the problem, BOTH steps of the solution as mathematical expressions, the intermediate answer, and the final answer.
 
     Example for (multiplication + addition):
     Problem: "A factory produces 8 batches of 60 drones each. If they start with 115 drones in the hangar, how many drones do they have in total?"
-    Answer: 595
+    step1: "8 x 60"
+    step1_answer: 480
+    step2: "480 + 115"
+    answer: 595
 
     Example for (multiplication - subtraction):
-    Problem: "A cargo ship has 7 crates, each holding 50 energy cells, making a total of 350 cells. If 85 cells are used to power a shield, how many are left?"
-    Answer: 265
+    Problem: "A cargo ship has 7 crates, each holding 50 energy cells. After a delivery, only 85 cells are left. How many cells were delivered?"
+    step1: "7 x 50"
+    step1_answer: 350
+    step2: "350 - 85"
+    answer: 265
   `,
 });
 
