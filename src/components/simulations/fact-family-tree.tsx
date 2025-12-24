@@ -34,7 +34,7 @@ const parseEquation = (input: string): { n1: number, n2: number, n3: number, op:
 export default function FactFamilyTree() {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [inputs, setInputs] = useState<string[]>(['', '', '', '']);
-  const [correctFacts, setCorrectFacts] = useState<string[]>([]);
+  const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const { addXp } = useGamification();
   const [key, setKey] = useState(Date.now());
   const [isComplete, setIsComplete] = useState(false);
@@ -43,7 +43,7 @@ export default function FactFamilyTree() {
     setIsComplete(false);
     setProblem(generateProblem());
     setInputs(['', '', '', '']);
-    setCorrectFacts([]);
+    setFeedback(null);
     setKey(Date.now());
   }, []);
 
@@ -52,7 +52,7 @@ export default function FactFamilyTree() {
   }, [startNewProblem]);
 
   const allPossibleFacts = useMemo(() => {
-    if (!problem) return [];
+    if (!problem) return new Set<string>();
     const { f1, f2, product } = problem;
     return new Set([
         `${f1}*${f2}=${product}`,
@@ -62,40 +62,46 @@ export default function FactFamilyTree() {
     ]);
   }, [problem]);
   
-  useEffect(() => {
-    if (correctFacts.length === 4) {
-      setIsComplete(true);
-      const timer = setTimeout(() => {
-        startNewProblem();
-      }, 2000);
-      return () => clearTimeout(timer);
-    }
-  }, [correctFacts, startNewProblem]);
-
   const handleInputChange = (index: number, value: string) => {
-    if (isComplete) return;
-
+    if (isComplete || feedback) return;
     const newInputs = [...inputs];
     newInputs[index] = value;
     setInputs(newInputs);
+  };
 
-    const parsed = parseEquation(value.replace(/\s/g, ''));
-    if (!parsed || !problem) return;
-
-    const { n1, n2, n3, op } = parsed;
-    let factString = '';
-
-    if(op === '*') {
-        factString = `${Math.min(n1, n2)}*${Math.max(n1, n2)}=${n3}`;
-    } else {
-        factString = `${n1}/${n2}=${n3}`;
+  const handleVerify = () => {
+    if (!problem) return;
+    
+    const userFacts = new Set<string>();
+    for (const input of inputs) {
+      const parsed = parseEquation(input.replace(/\s/g, ''));
+      if (parsed) {
+        let factString = '';
+        if (parsed.op === '*') {
+            factString = `${Math.min(parsed.n1, parsed.n2)}*${Math.max(parsed.n1, parsed.n2)}=${parsed.n3}`;
+        } else {
+            factString = `${parsed.n1}/${parsed.n2}=${parsed.n3}`;
+        }
+        userFacts.add(factString);
+      }
     }
+    
+    const isCorrect = userFacts.size === 4 && [...userFacts].every(fact => allPossibleFacts.has(fact));
 
-    if (allPossibleFacts.has(factString) && !correctFacts.includes(factString)) {
-        setCorrectFacts(prev => [...prev, factString]);
-        addXp(10);
+    if (isCorrect) {
+      setFeedback('correct');
+      setIsComplete(true);
+      addXp(40);
+      setTimeout(startNewProblem, 2000);
+    } else {
+      setFeedback('incorrect');
+      setTimeout(() => {
+        setFeedback(null);
+      }, 1500);
     }
   };
+
+  const allInputsFilled = useMemo(() => inputs.every(input => input.trim() !== ''), [inputs]);
 
   if (!problem) {
     return <div className="flex justify-center items-center h-full min-h-[300px]"><Loader className="w-8 h-8 animate-spin text-primary" /></div>;
@@ -129,39 +135,49 @@ export default function FactFamilyTree() {
       </div>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-2xl">
-        {inputs.map((input, i) => {
-            const parsed = parseEquation(input.replace(/\s/g, ''));
-            let isCorrect = false;
-            if(parsed) {
-                 const { n1, n2, n3, op } = parsed;
-                let factString = '';
-                 if(op === '*') factString = `${Math.min(n1, n2)}*${Math.max(n1, n2)}=${n3}`;
-                else factString = `${n1}/${n2}=${n3}`;
-                isCorrect = allPossibleFacts.has(factString);
-            }
-            return (
-                <Input
-                    key={i}
-                    value={input}
-                    onChange={(e) => handleInputChange(i, e.target.value)}
-                    placeholder="e.g. 7 * 9 = 63"
-                    className={cn(
-                        "h-14 text-2xl text-center bg-secondary/50 border-primary/30",
-                        input && isCorrect && "border-green-500 bg-green-950/50",
-                        input && !isCorrect && "border-destructive bg-red-950/50"
-                    )}
-                    disabled={isComplete}
-                />
-            )
-        })}
+        {inputs.map((input, i) => (
+          <Input
+            key={i}
+            value={input}
+            onChange={(e) => handleInputChange(i, e.target.value)}
+            placeholder="e.g. 7 * 9 = 63"
+            className={cn(
+              "h-14 text-2xl text-center bg-secondary/50 border-primary/30",
+              feedback === 'correct' && "border-green-500 bg-green-950/50",
+              feedback === 'incorrect' && "border-destructive bg-red-950/50 animate-shake"
+            )}
+            disabled={isComplete || !!feedback}
+          />
+        ))}
       </div>
 
-       {isComplete && (
-         <div className="flex flex-col items-center gap-4 mt-4 text-center animate-fade-in-up">
-            <p className="text-2xl text-green-400 font-bold">Circuit Complete!</p>
-            <p className="text-muted-foreground">Loading new circuit...</p>
-         </div>
-       )}
+       <div className="h-16 flex items-center justify-center">
+         {!isComplete && (
+            <Button onClick={handleVerify} disabled={!allInputsFilled || !!feedback} size="lg">
+              Verify Circuit
+            </Button>
+         )}
+         {isComplete && (
+           <div className="flex flex-col items-center gap-4 text-center animate-fade-in-up">
+              <p className="text-2xl text-green-400 font-bold">Circuit Complete!</p>
+              <p className="text-muted-foreground">Loading new circuit...</p>
+           </div>
+         )}
+         {feedback === 'incorrect' && (
+            <p className="text-destructive text-lg animate-shake">Incorrect wiring. Please re-check the facts.</p>
+         )}
+       </div>
+
+      <style jsx>{`
+        @keyframes shake {
+          0%, 100% { transform: translateX(0); }
+          10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+          20%, 40%, 60%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+          animation: shake 0.5s ease-in-out;
+        }
+      `}</style>
     </div>
   );
 }
