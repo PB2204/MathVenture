@@ -17,15 +17,15 @@ type Problem = {
 
 const generateProblem = (): Problem => {
   const operation = Math.random() > 0.5 ? '+' : '-';
-  let num1 = Math.floor(Math.random() * 899) + 100;
-  let num2 = Math.floor(Math.random() * 899) + 100;
+  let num1 = Math.floor(Math.random() * 8999) + 100; // 100-9098
+  let num2 = Math.floor(Math.random() * 8999) + 100; // 100-9098
 
   if (operation === '-') {
     if (num1 < num2) [num1, num2] = [num2, num1]; // Ensure num1 is larger
     if (num1 === num2) num2 -= 10;
   }
   
-  if (operation === '+' && num1 + num2 > 1000) {
+  if (operation === '+' && num1 + num2 > 10000) {
     num1 = Math.floor(num1 / 2);
     num2 = Math.floor(num2 / 2);
   }

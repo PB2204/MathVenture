@@ -15,9 +15,9 @@ type Problem = {
 };
 
 const generateFallbackProblem = (): Problem => {
-    const multFactor1 = Math.floor(Math.random() * 5) + 2; // 2-6
-    const multFactor2 = (Math.floor(Math.random() * 4) + 2) * 10; // 20-50
-    const addend = Math.floor(Math.random() * 50) + 10; // 10-59
+    const multFactor1 = Math.floor(Math.random() * 20) + 5; // 5-24
+    const multFactor2 = Math.floor(Math.random() * 20) + 5; // 5-24
+    const addend = Math.floor(Math.random() * 500) + 100; // 100-599
 
     if (Math.random() > 0.5) { // Addition
         const answer = multFactor1 * multFactor2 + addend;
@@ -26,9 +26,11 @@ const generateFallbackProblem = (): Problem => {
             answer,
         };
     } else { // Subtraction
-        const answer = multFactor1 * multFactor2 - addend;
+        const product = multFactor1 * multFactor2;
+        const subtrahend = Math.floor(Math.random() * (product - 100)) + 50;
+        const answer = product - subtrahend;
         return {
-            text: `A station starts with ${multFactor1} crates, each containing ${multFactor2} power cores. If ${addend} cores are used for repairs, how many are left?`,
+            text: `A station starts with ${multFactor1} crates, each containing ${multFactor2} power cores. If ${subtrahend} cores are used for repairs, how many are left?`,
             answer,
         };
     }
@@ -70,7 +72,7 @@ export default function WordProblemWar() {
     if (feedback) return;
     if (key === 'del') {
       setCurrentInput(prev => prev.slice(0, -1));
-    } else if (currentInput.length < 4) {
+    } else if (currentInput.length < 5) {
       setCurrentInput(prev => prev + key);
     }
   };

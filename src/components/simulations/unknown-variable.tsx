@@ -16,9 +16,12 @@ type Problem = {
 };
 
 const generateProblem = (): Problem => {
-  const factor1 = Math.floor(Math.random() * 8) + 2; // 2-9
-  const factor2 = Math.floor(Math.random() * 8) + 2; // 2-9
-  const product = factor1 * factor2;
+  let factor1, factor2, product;
+  do {
+    factor1 = Math.floor(Math.random() * 90) + 10; // 10-99
+    factor2 = Math.floor(Math.random() * 8) + 2; // 2-9
+    product = factor1 * factor2;
+  } while (product < 100 || product > 9999);
   
   if (Math.random() > 0.5) {
     // Missing factor 1

@@ -10,22 +10,25 @@ import { useGamification } from '@/context/gamification-context';
 const generateNewProblem = () => {
   let number;
   do {
-    number = Math.floor(Math.random() * 800) + 100; // Random number between 100 and 899
-  } while (number % 5 === 0);
+    number = Math.floor(Math.random() * 99899) + 100; // Random number between 100 and 99998
+  } while (number % 5 === 0 && (number/10) % 5 === 0);
 
-  const lowerBound = Math.floor(number / 10) * 10;
-  const upperBound = lowerBound + 10;
+  const roundTo = Math.pow(10, Math.floor(Math.random() * (Math.floor(Math.log10(number)) -1)) + 1 ); // Round to 10s, 100s, 1000s etc.
+
+  const lowerBound = Math.floor(number / roundTo) * roundTo;
+  const upperBound = lowerBound + roundTo;
   const correctAnswer =
     number - lowerBound < upperBound - number ? lowerBound : upperBound;
   return {
     number,
     options: [lowerBound, upperBound],
     correctAnswer,
+    roundTo,
   };
 };
 
 export default function RoundingRadar() {
-  const [problem, setProblem] = useState<{ number: number; options: number[]; correctAnswer: number } | null>(null);
+  const [problem, setProblem] = useState<{ number: number; options: number[]; correctAnswer: number; roundTo: number } | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [key, setKey] = useState(0);
   const { addXp } = useGamification();
@@ -64,7 +67,7 @@ export default function RoundingRadar() {
     <div className="flex flex-col items-center justify-center p-4 md:p-8 space-y-12 h-full">
       <div className="text-center space-y-2">
         <h2 className="text-xl font-bold text-primary tracking-widest uppercase">Incoming Object</h2>
-        <p className="text-muted-foreground">Neutralize the meteor by rounding to the nearest 10.</p>
+        <p className="text-muted-foreground">Neutralize the meteor by rounding to the nearest {problem.roundTo}.</p>
       </div>
       
       {/* Meteor */}
@@ -93,7 +96,7 @@ export default function RoundingRadar() {
             onClick={() => handleAnswer(option)}
             disabled={!!feedback}
             className={cn(
-              "w-40 h-24 text-3xl font-mono transition-all duration-300 transform hover:scale-110",
+              "w-48 h-24 text-3xl font-mono transition-all duration-300 transform hover:scale-110",
               "bg-secondary/50 border-primary/50 border-2 text-primary",
               "hover:bg-primary/20 hover:shadow-glow-primary",
               feedback && option === problem.correctAnswer && "bg-green-500/30 border-green-500 text-white animate-pulse",

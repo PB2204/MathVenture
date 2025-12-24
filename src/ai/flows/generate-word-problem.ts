@@ -37,7 +37,7 @@ const generateWordProblemPrompt = ai.definePrompt({
 
     Your task is to generate a unique word problem based on the requested operation: {{{operation}}}.
 
-    The problem must involve two different 3-digit numbers.
+    The problem must involve two different numbers between 3 and 5 digits long.
     For subtraction, ensure the first number is larger than the second to result in a positive answer.
     The numbers should feel random and not always be multiples of 10 or 100.
     The scenarios should be creative and fit a futuristic, space-adventure theme (e.g., power cells, data chips, resource crates, starship shields).
@@ -45,12 +45,12 @@ const generateWordProblemPrompt = ai.definePrompt({
     Return ONLY the problem text and the calculated numerical answer.
 
     Example for addition:
-    Problem: "Squad Alpha collects 245 data chips. Squad Beta collects 312. How many chips do they have in total?"
-    Answer: 557
+    Problem: "Squad Alpha collects 2451 data chips. Squad Beta collects 312. How many chips do they have in total?"
+    Answer: 2763
 
     Example for subtraction:
-    Problem: "A cargo ship starts with 980 resource crates. It delivers 250 to Sector 5. How many crates are left?"
-    Answer: 730
+    Problem: "A cargo ship starts with 9870 resource crates. It delivers 2510 to Sector 5. How many crates are left?"
+    Answer: 7360
   `,
 });
 

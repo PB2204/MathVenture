@@ -16,8 +16,8 @@ type Problem = {
 
 const generateFallbackProblem = (): Problem => {
     const operation = Math.random() > 0.5 ? 'addition' : 'subtraction';
-    let num1 = Math.floor(Math.random() * 899) + 100;
-    let num2 = Math.floor(Math.random() * 899) + 100;
+    let num1 = Math.floor(Math.random() * 98999) + 100; // 100 - 99098
+    let num2 = Math.floor(Math.random() * 98999) + 100;
 
     if (operation === 'subtraction') {
         if (num1 < num2) [num1, num2] = [num2, num1];
@@ -27,10 +27,6 @@ const generateFallbackProblem = (): Problem => {
             answer,
         };
     } else {
-        if (num1 + num2 > 1000) {
-            num1 = Math.floor(num1 / 2);
-            num2 = Math.floor(num2 / 2);
-        }
         const answer = num1 + num2;
         return {
             text: `Data cluster Alpha has ${num1} files. Cluster Beta has ${num2} files. What is the total number of files?`,
@@ -76,7 +72,7 @@ export default function PlaceValueVault() {
     if (feedback) return;
     if (key === 'del') {
       setCurrentInput(prev => prev.slice(0, -1));
-    } else if (currentInput.length < 4) {
+    } else if (currentInput.length < 6) {
       setCurrentInput(prev => prev + key);
     }
   };

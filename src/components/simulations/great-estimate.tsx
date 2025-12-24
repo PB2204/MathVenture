@@ -21,21 +21,21 @@ const generateNewProblem = (): Problem => {
   let num1, num2, actualResult;
 
   if (operation === '+') {
-    num1 = Math.floor(Math.random() * 800) + 101; // 101-900
-    num2 = Math.floor(Math.random() * 800) + 101; // 101-900
+    num1 = Math.floor(Math.random() * 98999) + 100; // 100-99098
+    num2 = Math.floor(Math.random() * 98999) + 100; // 100-99098
     actualResult = num1 + num2;
   } else {
-    num1 = Math.floor(Math.random() * 800) + 201; // 201-1000 to ensure it's larger
-    num2 = Math.floor(Math.random() * (num1 - 101)) + 101; // Ensure num2 is smaller and > 100
+    num1 = Math.floor(Math.random() * 98999) + 1000; // Ensure num1 is large enough
+    num2 = Math.floor(Math.random() * (num1 - 100)); // Ensure num2 is smaller
     actualResult = num1 - num2;
   }
 
-  const correctAnswer = Math.round(actualResult / 100) * 100;
+  const roundTo = Math.pow(10, Math.floor(Math.log10(actualResult)));
+  const correctAnswer = Math.round(actualResult / roundTo) * roundTo;
 
   const incorrectAnswers = new Set<number>();
   while (incorrectAnswers.size < 2) {
-    const offset = (Math.floor(Math.random() * 3) - 1) * 100; // -100, 0, or 100
-    // Ensure the offset doesn't accidentally create the correct answer
+    const offset = (Math.floor(Math.random() * 3) - 1) * roundTo; // -roundTo, 0, or +roundTo
     if (offset === 0 && Math.random() > 0.2) continue; 
     const potentialAnswer = correctAnswer + offset;
     if (potentialAnswer !== correctAnswer && potentialAnswer > 0) {
@@ -60,7 +60,7 @@ export default function GreatEstimate() {
   }, []);
 
   const handleAnswer = useCallback((selectedOption: number) => {
-    if (feedback || !problem) return;
+    if (feedback || !problem) return; // Prevent multiple clicks
 
     setSelectedAnswer(selectedOption);
 
@@ -71,6 +71,7 @@ export default function GreatEstimate() {
       setFeedback('incorrect');
     }
 
+    // After a short delay, generate a new problem
     setTimeout(() => {
       setFeedback(null);
       setSelectedAnswer(null);
@@ -99,7 +100,7 @@ export default function GreatEstimate() {
         key={key}
         className="animate-fade-in-down"
       >
-        <Card className="bg-secondary/30 border-2 border-dashed border-primary/50 rounded-lg w-72 h-40 flex items-center justify-center">
+        <Card className="bg-secondary/30 border-2 border-dashed border-primary/50 rounded-lg w-auto h-40 flex items-center justify-center p-6">
           <CardContent className="p-0 flex flex-col items-center justify-center text-center">
             <BrainCircuit className="w-8 h-8 text-primary mb-2" />
             <span className="text-5xl font-mono font-bold text-white tracking-wider">
@@ -150,8 +151,8 @@ export default function GreatEstimate() {
       <style jsx>{`
         @keyframes shake {
           0%, 100% { transform: translateX(0); }
-          10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
-          20%, 40%, 60%, 80% { transform: translateX(8px); }
+          10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+          20%, 40%, 60%, 80% { transform: translateX(10px); }
         }
         .animate-shake {
           animation: shake 0.5s ease-in-out;

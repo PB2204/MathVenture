@@ -16,8 +16,8 @@ type Problem = {
 };
 
 const generateProblem = (): Problem => {
+  const quotient = Math.floor(Math.random() * 90) + 10; // 10-99
   const divisor = Math.floor(Math.random() * 8) + 2; // 2-9
-  const quotient = Math.floor(Math.random() * 8) + 2; // 2-9
   const dividend = divisor * quotient;
 
   return { dividend, divisor, quotient };

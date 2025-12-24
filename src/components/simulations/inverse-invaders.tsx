@@ -20,9 +20,13 @@ type Problem = {
 };
 
 const generateProblem = (): Problem => {
-  const divisor = Math.floor(Math.random() * 8) + 2; // 2-9
-  const quotient = Math.floor(Math.random() * 8) + 2; // 2-9
-  const dividend = divisor * quotient;
+  let divisor, quotient, dividend;
+  do {
+    divisor = Math.floor(Math.random() * 90) + 10; // 10-99
+    quotient = Math.floor(Math.random() * 8) + 2; // 2-9
+    dividend = divisor * quotient;
+  } while (dividend < 100 || dividend > 9999);
+
 
   const correctOption: Fact = {
     text: `${divisor} × ${quotient} = ${dividend}`,

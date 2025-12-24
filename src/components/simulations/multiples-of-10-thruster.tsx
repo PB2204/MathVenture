@@ -15,14 +15,18 @@ type Problem = {
 };
 
 const generateProblem = (): Problem => {
-  const factor1 = Math.floor(Math.random() * 8) + 2; // 2-9
-  const factor2_base = Math.floor(Math.random() * 4) + 1; // 1-4
+  let factor1, factor2_base, product;
+  do {
+    factor1 = Math.floor(Math.random() * 8) + 2; // 2-9
+    factor2_base = Math.floor(Math.random() * 90) + 10; // 10-99
+    product = factor1 * (factor2_base * 10);
+  } while (product < 100 || product > 9999);
+  
   const factor2 = factor2_base * 10;
-  const product = factor1 * factor2;
 
   const options = new Set<number>([factor2]);
   while (options.size < 4) {
-    const random_base = Math.floor(Math.random() * 9) + 1; // 1-9
+    const random_base = Math.floor(Math.random() * 90) + 10;
     options.add(random_base * 10);
   }
 
@@ -110,7 +114,7 @@ export default function MultiplesOf10Thruster() {
               onClick={() => handleSelect(option)}
               disabled={!!feedback}
               className={cn(
-                "h-20 w-20 text-2xl font-bold transition-all duration-300 transform",
+                "h-20 w-24 text-2xl font-bold transition-all duration-300 transform",
                 "bg-cyan-900/50 hover:bg-cyan-900/80 border-2 border-cyan-500/50 text-cyan-300",
                 "hover:shadow-[0_0_15px_rgba(0,255,255,0.5)]",
                 isSelected && feedback === 'correct' && "bg-green-500/80 border-green-400 text-white animate-pulse",

@@ -7,8 +7,8 @@ import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, Loader, RefreshCw, Zap } from 'lucide-react';
 
-const ELITE_FACTORS = [3, 4, 6, 7, 8, 9];
-const OTHER_FACTORS = [2, 3, 4, 5, 6, 7, 8, 9];
+const ELITE_FACTORS = [3, 4, 6, 7, 8, 9, 11, 12];
+const OTHER_FACTORS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
 type Problem = {
   factor1: number;
@@ -18,9 +18,13 @@ type Problem = {
 };
 
 const generateProblem = (): Problem => {
-  const factor1 = ELITE_FACTORS[Math.floor(Math.random() * ELITE_FACTORS.length)];
-  const factor2 = OTHER_FACTORS[Math.floor(Math.random() * OTHER_FACTORS.length)];
-  const answer = factor1 * factor2;
+  let factor1, factor2, answer;
+  do {
+    factor1 = ELITE_FACTORS[Math.floor(Math.random() * ELITE_FACTORS.length)];
+    factor2 = OTHER_FACTORS[Math.floor(Math.random() * OTHER_FACTORS.length)];
+    answer = factor1 * factor2;
+  } while (answer < 100 || answer > 9999);
+
 
   const options = new Set<number>([answer]);
   while (options.size < 3) {
