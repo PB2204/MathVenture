@@ -7,6 +7,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, Loader2, RefreshCw, XIcon } from 'lucide-react';
+import React from 'react';
 
 const GRID_SIZE = 10;
 const CORRUPTION_LEVEL = 0.4; // 40% of cells will be missing
@@ -90,7 +91,7 @@ export default function GridMaster() {
 
         {/* Grid content */}
         {Array.from({ length: GRID_SIZE }).map((_, rowIndex) => (
-          <>
+          <React.Fragment key={rowIndex}>
             <div key={`header-row-${rowIndex}`} className="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center text-cyan-400 font-bold">{rowIndex + 1}</div>
             {Array.from({ length: GRID_SIZE }).map((_, colIndex) => {
               const cellIndex = rowIndex * GRID_SIZE + colIndex;
@@ -127,7 +128,7 @@ export default function GridMaster() {
                 );
               }
             })}
-          </>
+          </React.Fragment>
         ))}
       </div>
       
