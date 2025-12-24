@@ -29,6 +29,7 @@ import ZeroLaw from './zero-law';
 import TwoStepTakedown from './two-step-takedown';
 import OrderOfOpsOps from './order-of-ops-ops';
 import FactFamilyTree from './fact-family-tree';
+import DivisionDash from './division-dash';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -96,6 +97,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <OrderOfOpsOps />;
     case 'FactFamilyTree':
       return <FactFamilyTree />;
+    case 'DivisionDash':
+      return <DivisionDash />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;

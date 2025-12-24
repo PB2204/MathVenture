@@ -2,7 +2,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown' | 'OrderOfOpsOps' | 'FactFamilyTree';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown' | 'OrderOfOpsOps' | 'FactFamilyTree' | 'DivisionDash';
 };
 
 export type Chapter = {
@@ -86,7 +86,7 @@ export const syllabus: Chapter[] = [
       { id: '2', title: 'Two-Step Takedown', description: 'Solve a story problem that requires both addition and division.', simulationComponent: 'TwoStepTakedown' },
       { id: '3', title: 'Order of Ops Ops', description: 'A "Defuse the Bomb" game where you must follow PEMDAS/Order of Operations.', simulationComponent: 'OrderOfOpsOps' },
       { id: '4', title: 'Fact Family Tree', description: 'Connect three numbers (e.g., 3, 4, 12) to all 4 related math facts.', simulationComponent: 'FactFamilyTree' },
-      { id: '5', title: 'Division Dash', description: 'A racing game where speed depends on correctly dividing by 3, 4, and 6.' },
+      { id: '5', title: 'Division Dash', description: 'A racing game where speed depends on correctly dividing by 3, 4, and 6.', simulationComponent: 'DivisionDash' },
     ],
   },
   {
@@ -140,7 +140,7 @@ export const syllabus: Chapter[] = [
       { id: '1', title: 'Polygon Polisher', description: 'Sort shapes into "Polygons" and "Not Polygons".' },
       { id: '2', title: 'Angle Aim', description: 'Identify if an angle in a shape is "Right," "Less than," or "Greater than" a right angle.' },
       { id: '3', title: 'Quadrilateral Quest', description: 'Identify a shape as a Square, Rhombus, or Trapezoid based on its "Traits".' },
-      { id: '4', 'title': 'Triangle Tracker', description: 'Categorize triangles by their sides and angles.' },
+      { id: '4', title: 'Triangle Tracker', description: 'Categorize triangles by their sides and angles.' },
       { id: '5', 'title': 'Shape Shader', description: 'Divide a shape into equal parts and color them to represent a fraction.' },
     ],
   },
