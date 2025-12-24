@@ -72,7 +72,7 @@ export const syllabus: Chapter[] = [
     title: 'Understand Division',
     lessons: [
       { id: '1', title: 'Sharing Station', description: 'Drag "Supplies" equally among different "Squads".', simulationComponent: 'EqualGroupExplorer' },
-      { id: '2', title: 'Subtraction Slider', description: 'Subtract the same number repeatedly until you reach zero to find the quotient.' },
+      { id: '2', title: 'Subtraction Slider', description: 'Subtract the same number repeatedly until you reach zero to find the quotient.', simulationComponent: 'TheRepeater' },
       { id: '3', title: 'Inverse Invaders', description: 'Match multiplication "Facts" to their "Division" counterparts.' },
       { id: '4', title: 'Bar Model Balancer', description: 'Fill in a bar model to show total, groups, and items per group.' },
       { id: '5', title: 'The Zero Law', description: 'A puzzle game teaching why you can\'t divide by zero.' },
