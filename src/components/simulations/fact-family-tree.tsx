@@ -16,16 +16,20 @@ type Problem = {
 
 const generateProblem = (): Problem => {
   const f1 = Math.floor(Math.random() * 8) + 2; // 2-9
-  const f2 = Math.floor(Math.random() * 8) + 2; // 2-9
-  if (f1 === f2) return generateProblem(); // Avoid squares for now
+  let f2 = Math.floor(Math.random() * 8) + 2; // 2-9
+  if (f1 === f2) {
+    f2 = f2 > 2 ? f2 -1 : f2 + 1; // Avoid squares for now
+  }
   return { f1, f2, product: f1 * f2 };
 };
 
 const parseEquation = (input: string): { n1: number, n2: number, n3: number, op: string } | null => {
-    const multMatch = input.match(/(\d+)\s*\*\s*(\d+)\s*=\s*(\d+)/);
+    const cleanedInput = input.replace(/\s/g, '');
+    
+    const multMatch = cleanedInput.match(/(\d+)\*(\d+)=(\d+)/);
     if (multMatch) return { n1: parseInt(multMatch[1]), n2: parseInt(multMatch[2]), n3: parseInt(multMatch[3]), op: '*' };
 
-    const divMatch = input.match(/(\d+)\s*\/\s*(\d+)\s*=\s*(\d+)/);
+    const divMatch = cleanedInput.match(/(\d+)\/(\d+)=(\d+)/);
     if (divMatch) return { n1: parseInt(divMatch[1]), n2: parseInt(divMatch[2]), n3: parseInt(divMatch[3]), op: '/' };
     
     return null;
@@ -54,9 +58,9 @@ export default function FactFamilyTree() {
   const allPossibleFacts = useMemo(() => {
     if (!problem) return new Set<string>();
     const { f1, f2, product } = problem;
+    // Canonical representation for comparison
     return new Set([
-        `${f1}*${f2}=${product}`,
-        `${f2}*${f1}=${product}`,
+        `${Math.min(f1, f2)}*${Math.max(f1, f2)}=${product}`,
         `${product}/${f1}=${f2}`,
         `${product}/${f2}=${f1}`,
     ]);
@@ -73,20 +77,38 @@ export default function FactFamilyTree() {
     if (!problem) return;
     
     const userFacts = new Set<string>();
+    
     for (const input of inputs) {
-      const parsed = parseEquation(input.replace(/\s/g, ''));
+      const parsed = parseEquation(input);
       if (parsed) {
-        let factString = '';
+        let factString: string;
         if (parsed.op === '*') {
-            factString = `${Math.min(parsed.n1, parsed.n2)}*${Math.max(parsed.n1, parsed.n2)}=${parsed.n3}`;
+          // Normalize multiplication to handle commutativity
+          const smaller = Math.min(parsed.n1, parsed.n2);
+          const larger = Math.max(parsed.n1, parsed.n2);
+          factString = `${smaller}*${larger}=${parsed.n3}`;
         } else {
-            factString = `${parsed.n1}/${parsed.n2}=${parsed.n3}`;
+          factString = `${parsed.n1}/${parsed.n2}=${parsed.n3}`;
         }
-        userFacts.add(factString);
+        
+        // Add both original and normalized multiplication to userFacts
+        if (parsed.op === '*') {
+             userFacts.add(`${parsed.n1}*${parsed.n2}=${parsed.n3}`);
+             userFacts.add(`${parsed.n2}*${parsed.n1}=${parsed.n3}`);
+        } else {
+            userFacts.add(factString);
+        }
       }
     }
-    
-    const isCorrect = userFacts.size === 4 && [...userFacts].every(fact => allPossibleFacts.has(fact));
+
+    const correctFacts = [
+        `${problem.f1}*${problem.f2}=${problem.product}`,
+        `${problem.f2}*${problem.f1}=${problem.product}`,
+        `${problem.product}/${problem.f1}=${problem.f2}`,
+        `${problem.product}/${problem.f2}=${problem.f1}`,
+    ]
+
+    const isCorrect = userFacts.size === 4 && correctFacts.every(fact => userFacts.has(fact));
 
     if (isCorrect) {
       setFeedback('correct');
