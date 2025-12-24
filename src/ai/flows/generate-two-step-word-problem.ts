@@ -12,7 +12,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
-export const GenerateTwoStepWordProblemOutputSchema = z.object({
+const GenerateTwoStepWordProblemOutputSchema = z.object({
   problem: z.string().describe('The generated two-step word problem text.'),
   answer: z.number().describe('The correct numerical answer to the problem.'),
 });
