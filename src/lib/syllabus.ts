@@ -62,7 +62,7 @@ export const syllabus: Chapter[] = [
     lessons: [
         { id: '1', title: 'Multiples of 10 Thruster', description: 'Multiply single digits by multiples of 10 to power up a spaceship.', simulationComponent: 'MultiplesOf10Thruster' },
         { id: '2', title: 'The Unknown Variable', description: 'Find the "Missing Code" (n) in equations like n x 5 = 30.', simulationComponent: 'UnknownVariable' },
-        { id: '3', title: 'Pattern Describer', description: 'Type the rule for a sequence of numbers to stop a system glitch.' },
+        { id: '3', title: 'Pattern Describer', description: 'Type the rule for a sequence of numbers to stop a system glitch.', simulationComponent: 'PatternPulse' },
         { id: '4', title: 'Grid Master', description: 'Fill in missing chunks of a multiplication table.' },
         { id: '5', title: 'Word Problem War', description: 'Read a story and build the correct multiplication model to win.' },
     ],
