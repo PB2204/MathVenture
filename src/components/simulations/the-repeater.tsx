@@ -8,19 +8,15 @@ import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, Plus, Divide, Loader, RefreshCw, Zap } from 'lucide-react';
 
-type Operation = 'addition' | 'subtraction';
-
 type Problem = {
   number: number;
   count: number;
-  operation: Operation;
 };
 
 const generateProblem = (): Problem => {
-  const operation: Operation = Math.random() > 0.5 ? 'addition' : 'subtraction';
   const number = Math.floor(Math.random() * 8) + 2; // 2 to 9
   const count = Math.floor(Math.random() * 5) + 3; // 3 to 7 times
-  return { number, count, operation };
+  return { number, count };
 };
 
 export default function TheRepeater() {
@@ -49,14 +45,8 @@ export default function TheRepeater() {
     const numFactor1 = parseInt(factor1);
     const numFactor2 = parseInt(factor2);
 
-    let isCorrect = false;
-    if (problem.operation === 'addition') {
-      isCorrect = (numFactor1 === problem.count && numFactor2 === problem.number) ||
-                  (numFactor1 === problem.number && numFactor2 === problem.count);
-    } else { // subtraction
-      const dividend = problem.number * problem.count;
-      isCorrect = (numFactor1 === dividend && numFactor2 === problem.number)
-    }
+    const dividend = problem.number * problem.count;
+    const isCorrect = (numFactor1 === dividend && numFactor2 === problem.number)
 
     if (isCorrect) {
       setFeedback('correct');
@@ -75,27 +65,24 @@ export default function TheRepeater() {
     return <div className="flex justify-center items-center h-full min-h-[300px]"><Loader className="w-8 h-8 animate-spin text-primary" /></div>;
   }
 
-  const { number, count, operation } = problem;
-
-  const expressionString = operation === 'addition'
-    ? Array(count).fill(number).join(' + ')
-    : `${number * count} - ` + Array(count).fill(number).join(' - ');
+  const { number, count } = problem;
+  
+  const dividend = number * count;
+  const expressionString = `${dividend} - ` + Array(count).fill(number).join(' - ');
     
-  const OperationIcon = operation === 'addition' ? X : Divide;
-  const resultString = operation === 'addition'
-    ? `${count} x ${number} = ${count * number}`
-    : `${number * count} ÷ ${number} = ${count}`;
+  const OperationIcon = Divide;
+  const resultString = `${dividend} ÷ ${number} = ${count}`;
 
   return (
     <div key={key} className="flex flex-col items-center gap-8 p-4 md:p-8 animate-fade-in-up font-code">
       <div className="text-center">
-        <h2 className="text-xl font-bold text-primary tracking-widest uppercase">The Repeater: Multi-Link</h2>
-        <p className="text-muted-foreground">Convert legacy code to a modern, efficient link.</p>
+        <h2 className="text-xl font-bold text-primary tracking-widest uppercase">The Repeater: De-Link</h2>
+        <p className="text-muted-foreground">Convert legacy repeated subtraction to a division link.</p>
       </div>
 
       <Card className="w-full max-w-2xl bg-secondary/30 border border-primary/20 p-6 text-center">
         <p className="text-3xl font-bold text-cyan-300 tracking-wider">
-            {expressionString}
+            {expressionString} = 0
         </p>
       </Card>
       
