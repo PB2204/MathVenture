@@ -2,7 +2,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw';
 };
 
 export type Chapter = {
@@ -75,7 +75,7 @@ export const syllabus: Chapter[] = [
       { id: '2', title: 'Subtraction Slider', description: 'Subtract the same number repeatedly until you reach zero to find the quotient.', simulationComponent: 'TheRepeater' },
       { id: '3', title: 'Inverse Invaders', description: 'Match multiplication "Facts" to their "Division" counterparts.', simulationComponent: 'InverseInvaders' },
       { id: '4', title: 'Bar Model Balancer', description: 'Fill in a bar model to show total, groups, and items per group.', simulationComponent: 'BarModelBalancer' },
-      { id: '5', title: 'The Zero Law', description: 'A puzzle game teaching why you can\'t divide by zero.' },
+      { id: '5', title: 'The Zero Law', description: 'A puzzle game teaching why you can\'t divide by zero.', simulationComponent: 'ZeroLaw' },
     ],
   },
   {

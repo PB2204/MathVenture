@@ -25,6 +25,7 @@ import GridMaster from './grid-master';
 import WordProblemWar from './word-problem-war';
 import InverseInvaders from './inverse-invaders';
 import BarModelBalancer from './bar-model-balancer';
+import ZeroLaw from './zero-law';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -84,6 +85,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <InverseInvaders />;
     case 'BarModelBalancer':
       return <BarModelBalancer />;
+    case 'ZeroLaw':
+      return <ZeroLaw />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;
