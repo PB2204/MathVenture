@@ -23,6 +23,7 @@ import MultiplesOf10Thruster from './multiples-of-10-thruster';
 import UnknownVariable from './unknown-variable';
 import GridMaster from './grid-master';
 import WordProblemWar from './word-problem-war';
+import InverseInvaders from './inverse-invaders';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -78,6 +79,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <GridMaster />;
     case 'WordProblemWar':
       return <WordProblemWar />;
+    case 'InverseInvaders':
+      return <InverseInvaders />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;
