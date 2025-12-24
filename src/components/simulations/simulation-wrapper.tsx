@@ -21,6 +21,7 @@ import AssociativeLink from './associative-link';
 import MultiplyOrBust from './multiply-or-bust';
 import MultiplesOf10Thruster from './multiples-of-10-thruster';
 import UnknownVariable from './unknown-variable';
+import GridMaster from './grid-master';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -72,6 +73,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <MultiplesOf10Thruster />;
     case 'UnknownVariable':
       return <UnknownVariable />;
+    case 'GridMaster':
+      return <GridMaster />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;
