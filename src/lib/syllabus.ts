@@ -2,7 +2,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown' | 'OrderOfOpsOps';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown' | 'OrderOfOpsOps' | 'FactFamilyTree';
 };
 
 export type Chapter = {
@@ -85,7 +85,7 @@ export const syllabus: Chapter[] = [
       { id: '1', title: 'The Divider', description: 'Navigate a maze by choosing paths with the correct division answers.', simulationComponent: 'FactFire' },
       { id: '2', title: 'Two-Step Takedown', description: 'Solve a story problem that requires both addition and division.', simulationComponent: 'TwoStepTakedown' },
       { id: '3', title: 'Order of Ops Ops', description: 'A "Defuse the Bomb" game where you must follow PEMDAS/Order of Operations.', simulationComponent: 'OrderOfOpsOps' },
-      { id: '4', title: 'Fact Family Tree', description: 'Connect three numbers (e.g., 3, 4, 12) to all 4 related math facts.' },
+      { id: '4', title: 'Fact Family Tree', description: 'Connect three numbers (e.g., 3, 4, 12) to all 4 related math facts.', simulationComponent: 'FactFamilyTree' },
       { id: '5', title: 'Division Dash', description: 'A racing game where speed depends on correctly dividing by 3, 4, and 6.' },
     ],
   },

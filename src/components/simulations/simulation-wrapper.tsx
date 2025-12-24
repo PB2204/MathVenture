@@ -28,6 +28,7 @@ import BarModelBalancer from './bar-model-balancer';
 import ZeroLaw from './zero-law';
 import TwoStepTakedown from './two-step-takedown';
 import OrderOfOpsOps from './order-of-ops-ops';
+import FactFamilyTree from './fact-family-tree';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -93,6 +94,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <TwoStepTakedown />;
     case 'OrderOfOpsOps':
       return <OrderOfOpsOps />;
+    case 'FactFamilyTree':
+      return <FactFamilyTree />;
     // Future simulations can be added here
     // case 'FractionSlicer':
     //   return <FractionSlicer />;
