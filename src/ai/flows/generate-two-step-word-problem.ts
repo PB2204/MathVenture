@@ -2,7 +2,7 @@
 /**
  * @fileOverview A Genkit flow for generating unique two-step math word problems.
  *
- * This flow creates 3rd-grade appropriate two-step word problems involving multiplication
+ * This flow creates 3rd-grade appropriate two-step word problems involving multiplication, division,
  * and either addition or subtraction.
  *
  * @exports generateTwoStepWordProblem - The main function to generate a word problem.
@@ -31,8 +31,10 @@ const generateTwoStepWordProblemPrompt = ai.definePrompt({
   prompt: `
     You are an expert in creating engaging, 3rd-grade appropriate, two-step math word problems with a cool sci-fi theme.
 
-    Your task is to generate a unique word problem that requires two steps to solve: one multiplication step and one other operation (addition or subtraction).
-    The final answer should be a 3 or 4-digit number.
+    Your task is to generate a unique word problem that requires two steps to solve.
+    The first step will be either multiplication or division.
+    The second step will be either addition or subtraction.
+    The final answer should be a 2 or 3-digit number.
 
     The scenarios should be creative and fit a futuristic, space-adventure theme (e.g., power cells, data chips, resource crates, starship shields).
     
@@ -51,6 +53,13 @@ const generateTwoStepWordProblemPrompt = ai.definePrompt({
     step1_answer: 350
     step2: "350 - 85"
     answer: 265
+    
+    Example for (division + addition):
+    Problem: "A technician splits 120 power cells equally among 6 shield generators. If she then adds 15 more cells to one generator, how many cells does that one have?"
+    step1: "120 / 6"
+    step1_answer: 20
+    step2: "20 + 15"
+    answer: 35
   `,
 });
 
