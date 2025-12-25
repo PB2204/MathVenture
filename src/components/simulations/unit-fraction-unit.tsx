@@ -9,30 +9,53 @@ import { useGamification } from '@/context/gamification-context';
 import { Check, X, Loader, RefreshCw, ScanLine } from 'lucide-react';
 
 type Problem = {
+  numerator: number;
   denominator: number;
-  options: number[];
+  options: { numerator: number; denominator: number }[];
 };
 
-const DENOMINATORS = [2, 3, 4, 6, 8];
+const DENOMINATORS = [2, 3, 4, 5, 6, 8, 10, 12];
 
 const generateProblem = (): Problem => {
   const denominator = DENOMINATORS[Math.floor(Math.random() * DENOMINATORS.length)];
+  const numerator = Math.floor(Math.random() * (denominator - 1)) + 1; // 1 to denominator-1
+
+  const correctOption = { numerator, denominator };
+  const options = new Set<string>([`${numerator}/${denominator}`]);
   
-  const options = new Set<number>([denominator]);
   while(options.size < 3) {
-    options.add(DENOMINATORS[Math.floor(Math.random() * DENOMINATORS.length)]);
+    const randomDenom = DENOMINATORS[Math.floor(Math.random() * DENOMINATORS.length)];
+    let randomNum;
+    if (randomDenom === denominator) {
+      // Ensure different numerator for same denominator
+      do {
+        randomNum = Math.floor(Math.random() * (randomDenom - 1)) + 1;
+      } while (randomNum === numerator);
+    } else {
+      randomNum = Math.floor(Math.random() * (randomDenom - 1)) + 1;
+    }
+
+    if (randomNum > 0) {
+        options.add(`${randomNum}/${randomDenom}`);
+    }
   }
 
+  const parsedOptions = Array.from(options).map(opt => {
+      const [num, den] = opt.split('/');
+      return { numerator: parseInt(num), denominator: parseInt(den) };
+  })
+
   return {
+    numerator,
     denominator,
-    options: Array.from(options).sort(() => Math.random() - 0.5),
+    options: parsedOptions.sort(() => Math.random() - 0.5),
   };
 };
 
 export default function UnitFractionUnit() {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
-  const [selectedOption, setSelectedOption] = useState<number | null>(null);
+  const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const { addXp } = useGamification();
   const [key, setKey] = useState(Date.now());
 
@@ -47,12 +70,15 @@ export default function UnitFractionUnit() {
     startNewProblem();
   }, [startNewProblem]);
 
-  const handleSelect = (option: number) => {
+  const handleSelect = (option: {numerator: number, denominator: number}) => {
     if (feedback || !problem) return;
     
-    setSelectedOption(option);
+    const optionString = `${option.numerator}/${option.denominator}`;
+    setSelectedOption(optionString);
 
-    if (option === problem.denominator) {
+    const isCorrect = option.numerator === problem.numerator && option.denominator === problem.denominator;
+
+    if (isCorrect) {
       setFeedback('correct');
       addXp(10);
       setTimeout(startNewProblem, 1200);
@@ -69,13 +95,13 @@ export default function UnitFractionUnit() {
     return <div className="flex justify-center items-center h-full min-h-[300px]"><Loader className="w-8 h-8 animate-spin text-primary" /></div>;
   }
   
-  const { denominator, options } = problem;
+  const { numerator, denominator, options } = problem;
 
   return (
     <div key={key} className="flex flex-col items-center gap-8 p-4 md:p-8 animate-fade-in-up font-code h-full justify-center">
       <div className="text-center">
-        <h2 className="text-xl font-bold text-primary tracking-widest uppercase">Unit Fraction Scanner</h2>
-        <p className="text-muted-foreground">Scan the highlighted energy cell and identify its value.</p>
+        <h2 className="text-xl font-bold text-primary tracking-widest uppercase">Fraction Scanner</h2>
+        <p className="text-muted-foreground">Scan the highlighted energy cells and identify the fraction.</p>
       </div>
 
       <div className="w-full max-w-lg">
@@ -86,11 +112,11 @@ export default function UnitFractionUnit() {
                         key={i}
                         className={cn(
                             "flex-1 border-r border-primary/30 last:border-r-0 flex items-center justify-center transition-all duration-300",
-                            i === 0 && "bg-cyan-500/30",
-                            feedback === 'correct' && i === 0 && "bg-green-500/40"
+                            i < numerator && "bg-cyan-500/30",
+                            feedback === 'correct' && i < numerator && "bg-green-500/40"
                         )}
                     >
-                      {i === 0 && <ScanLine className="w-8 h-8 text-cyan-300" />}
+                      {i < numerator && <ScanLine className="w-8 h-8 text-cyan-300" />}
                     </div>
                 ))}
             </div>
@@ -99,12 +125,13 @@ export default function UnitFractionUnit() {
       
       <div className="grid grid-cols-3 gap-4 w-full max-w-lg">
         {options.map(option => {
-          const isSelected = selectedOption === option;
-          const isCorrect = problem.denominator === option;
+          const optionString = `${option.numerator}/${option.denominator}`;
+          const isSelected = selectedOption === optionString;
+          const isCorrect = option.numerator === numerator && option.denominator === denominator;
 
           return (
             <Button
-              key={option}
+              key={optionString}
               onClick={() => handleSelect(option)}
               disabled={!!feedback}
               className={cn(
@@ -114,14 +141,14 @@ export default function UnitFractionUnit() {
                 isSelected && feedback === 'incorrect' && "bg-destructive/80 border-destructive animate-shake"
               )}
             >
-              {feedback && isSelected ? (isCorrect ? <Check size={40} /> : <X size={40}/>) : `1/${option}`}
+              {feedback && isSelected ? (isCorrect ? <Check size={40} /> : <X size={40}/>) : optionString}
             </Button>
           )
         })}
       </div>
       
       <div className="h-10 mt-2 text-lg font-bold">
-        {feedback === 'correct' && <p className="text-green-400 flex items-center gap-2"><Check/> Unit Identified!</p>}
+        {feedback === 'correct' && <p className="text-green-400 flex items-center gap-2"><Check/> Value Identified!</p>}
         {feedback === 'incorrect' && <p className="text-destructive flex items-center gap-2 animate-shake"><X/> Scan Failed. Recalibrating...</p>}
       </div>
 
