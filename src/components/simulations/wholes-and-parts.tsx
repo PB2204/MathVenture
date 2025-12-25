@@ -75,7 +75,7 @@ const AreaModel = ({ n, d }: { n: number, d: number }) => (
 );
 
 const SetModel = ({ n, d }: { n: number, d: number }) => (
-    <div className="grid grid-cols-5 gap-1.5 w-full h-12">
+    <div className="grid grid-cols-5 gap-1.5 w-full h-12 items-center">
         {Array.from({ length: d }).map((_, i) => (
             <div key={i} className={cn("w-5 h-5 rounded-full", i < n ? "bg-red-500/80" : "bg-secondary")}/>
         ))}
@@ -152,12 +152,11 @@ export default function WholesAndParts() {
                 isSelected && feedback === 'incorrect' && "border-destructive bg-red-950/50 animate-shake"
               )}
             >
-              <CardContent className="p-0 flex flex-col items-center justify-center gap-4">
+              <CardContent className="p-0 flex flex-col items-center justify-center gap-4 min-h-[6rem]">
                   {option.type === 'area' 
                     ? <AreaModel n={option.numerator} d={option.denominator} />
                     : <SetModel n={option.numerator} d={option.denominator} />
                   }
-                  <p className="text-2xl text-white">{option.numerator}/{option.denominator}</p>
               </CardContent>
             </Card>
           );
@@ -182,3 +181,4 @@ export default function WholesAndParts() {
     </div>
   );
 }
+
