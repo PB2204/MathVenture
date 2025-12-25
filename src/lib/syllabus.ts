@@ -1,3 +1,4 @@
+
 export type Lesson = {
   id: string;
   title: string;
@@ -93,7 +94,7 @@ export const syllabus: Chapter[] = [
     id: '8',
     title: 'Understand Fractions',
     lessons: [
-      { id: '1', title: 'Fraction Slicer', description: 'Use a "Light Saber" to cut shapes into perfectly equal parts.' },
+      { id: '1', title: 'Fraction Slicer', description: 'Use a "Light Saber" to cut shapes into perfectly equal parts.', simulationComponent: 'FractionSlicer' },
       { id: '2', title: 'Unit Fraction Unit', description: 'Capture "Energy Orbs" that represent 1/2, 1/3, or 1/4.' },
       { id: '3', title: 'Number Line Navigator', description: 'Place a flag at the exact spot for a fraction like 3/4 on a number line.' },
       { id: '4', title: 'Wholes and Parts', description: 'Match a fraction to a picture of a "Group" (e.g., 2 red apples out of 5).' },
@@ -129,7 +130,7 @@ export const syllabus: Chapter[] = [
       { id: '1', title: 'Perimeter Patrol', description: 'Walk a robot around the edge of a shape and add up the side lengths.' },
       { id: '2', title: 'Area Architect', description: 'Tile a floor with square units to find the total area.' },
       { id: '3', title: 'L-Shape Lab', description: 'Break complex shapes into two rectangles to find the total area.' },
-      { id: '4', 'title': 'Same Perimeter, Different Area', description: 'A "Sandbox" game where you try to make the largest area with 20m of fence.' },
+      { id: '4', title: 'Same Perimeter, Different Area', description: 'A "Sandbox" game where you try to make the largest area with 20m of fence.' },
       { id: '5', title: 'The Unknown Side', description: 'If you know the Area is 20 and the length is 5, "Hack" the system to find the width.' },
     ],
   },
@@ -145,3 +146,5 @@ export const syllabus: Chapter[] = [
     ],
   },
 ];
+
+    

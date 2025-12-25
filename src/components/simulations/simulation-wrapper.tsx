@@ -30,6 +30,7 @@ import TwoStepTakedown from './two-step-takedown';
 import OrderOfOpsOps from './order-of-ops-ops';
 import FactFamilyTree from './fact-family-tree';
 import DivisionDash from './division-dash';
+import FractionSlicer from './fraction-slicer';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -99,9 +100,9 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <FactFamilyTree />;
     case 'DivisionDash':
       return <DivisionDash />;
+    case 'FractionSlicer':
+      return <FractionSlicer />;
     // Future simulations can be added here
-    // case 'FractionSlicer':
-    //   return <FractionSlicer />;
     // case 'BeakerFiller':
     //   return <BeakerFiller />;
     default:
