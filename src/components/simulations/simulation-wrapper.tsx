@@ -34,6 +34,8 @@ import FractionSlicer from './fraction-slicer';
 import UnitFractionUnit from './unit-fraction-unit';
 import NumberLineNavigator from './number-line-navigator';
 import WholesAndParts from './wholes-and-parts';
+import TheWholeMaker from './the-whole-maker';
+import BeakerFiller from './beaker-filler';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -111,9 +113,10 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <NumberLineNavigator />;
     case 'WholesAndParts':
       return <WholesAndParts />;
-    // Future simulations can be added here
-    // case 'BeakerFiller':
-    //   return <BeakerFiller />;
+    case 'TheWholeMaker':
+      return <TheWholeMaker />;
+    case 'BeakerFiller':
+      return <BeakerFiller />;
     default:
       return (
         <div className="flex items-center justify-center h-full min-h-[300px] text-center">
