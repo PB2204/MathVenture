@@ -34,7 +34,7 @@ export default function Home() {
           return (
             <div
               key={chapter.id}
-              className="bg-secondary/20 backdrop-blur-sm border border-primary/30 rounded-2xl p-4 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_15px_rgba(255,0,0,0.8)]"
+              className="bg-secondary/20 backdrop-blur-sm border border-primary/30 rounded-2xl p-4 flex flex-col transition-all duration-300 hover:scale-105 hover:shadow-[0_0_15px_rgba(255,0,0,0.8)]"
               style={{
                 animation: `fade-in-up 0.5s ease-out ${0.2 + index * 0.1}s forwards`,
                 opacity: 0,
@@ -53,7 +53,7 @@ export default function Home() {
                   </div>
                 </div>
               </CardHeader>
-              <CardContent className="p-2 flex flex-col gap-2">
+              <CardContent className="p-2 flex-1 flex-col gap-2">
                 <div className="space-y-3">
                   {chapter.lessons.map((lesson) => {
                       return (
@@ -73,9 +73,7 @@ export default function Home() {
                   })}
                 </div>
               </CardContent>
-              <div className="p-2 mt-2">
-                <Progress value={progressPercentage} className={`h-2 [&>div]:bg-primary ${isChapterComplete ? '[&>div]:bg-[#39FF14]' : ''}`} />
-              </div>
+              <Progress value={progressPercentage} className={`h-2 mt-4 [&>div]:bg-primary ${isChapterComplete ? '[&>div]:bg-[#39FF14]' : ''}`} />
             </div>
           );
         })}
