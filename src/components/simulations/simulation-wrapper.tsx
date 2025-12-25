@@ -32,6 +32,7 @@ import FactFamilyTree from './fact-family-tree';
 import DivisionDash from './division-dash';
 import FractionSlicer from './fraction-slicer';
 import UnitFractionUnit from './unit-fraction-unit';
+import NumberLineNavigator from './number-line-navigator';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -105,6 +106,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <FractionSlicer />;
     case 'UnitFractionUnit':
       return <UnitFractionUnit />;
+    case 'NumberLineNavigator':
+      return <NumberLineNavigator />;
     // Future simulations can be added here
     // case 'BeakerFiller':
     //   return <BeakerFiller />;
