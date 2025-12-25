@@ -28,7 +28,6 @@ export default function Home() {
       <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
         {syllabus.map((chapter, index) => {
           const chapterColor = chapterColors[index % chapterColors.length];
-          const progressPercentage = 0; // Placeholder until lesson completion is tracked again
           const isChapterComplete = false;
 
           return (
@@ -73,7 +72,6 @@ export default function Home() {
                   })}
                 </div>
               </CardContent>
-              <Progress value={progressPercentage} className={`h-2 mt-4 [&>div]:bg-primary ${isChapterComplete ? '[&>div]:bg-[#39FF14]' : ''}`} />
             </div>
           );
         })}
