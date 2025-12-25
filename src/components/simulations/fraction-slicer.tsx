@@ -1,14 +1,13 @@
-
 'use client';
 
-import { useState, useMemo, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, RefreshCw, Slice, X } from 'lucide-react';
 
-const SLICE_OPTIONS = [2, 3, 4, 5, 6, 8, 10, 12];
+const SLICE_OPTIONS = Array.from({ length: 20 }, (_, i) => i + 1);
 
 type Problem = {
   numerator: number;
@@ -36,30 +35,44 @@ const SliceComponent = ({
   isIncorrect: boolean;
   onClick: () => void;
 }) => {
+  const radius = 100;
+  const center = 105;
   const angle = 360 / totalSlices;
-  const rotation = index * angle;
+  const startAngle = index * angle;
+  const endAngle = startAngle + angle;
+
+  const polarToCartesian = (centerX: number, centerY: number, radius: number, angleInDegrees: number) => {
+    const angleInRadians = (angleInDegrees - 90) * Math.PI / 180.0;
+    return {
+      x: centerX + (radius * Math.cos(angleInRadians)),
+      y: centerY + (radius * Math.sin(angleInRadians))
+    };
+  };
+
+  const start = polarToCartesian(center, center, radius, endAngle);
+  const end = polarToCartesian(center, center, radius, startAngle);
+
+  const largeArcFlag = angle <= 180 ? "0" : "1";
+
+  const d = [
+    "M", center, center,
+    "L", start.x, start.y,
+    "A", radius, radius, 0, largeArcFlag, 0, end.x, end.y,
+    "Z"
+  ].join(" ");
 
   return (
-    <div
-      className="absolute top-0 left-0 w-full h-full"
-      style={{ transform: `rotate(${rotation}deg)` }}
+    <path
+      d={d}
       onClick={onClick}
-    >
-      <div
-        className={cn(
-          "absolute w-1/2 h-1/2 top-0 left-1/2 origin-bottom-left transition-all duration-200",
-           "border-l-2 border-primary/50",
-           "bg-primary/20",
-           isSelected && "bg-cyan-400/50 border-cyan-300 shadow-[0_0_15px_#00FFFF] scale-105 z-10",
-           isCorrect && isSelected && "bg-green-500/50 border-green-400",
-           isIncorrect && isSelected && "bg-destructive/50 border-destructive animate-shake"
-        )}
-        style={{
-          transform: `skewX(${90 - angle}deg)`,
-          clipPath: `polygon(0 0, 100% 0, 100% 100%)`
-        }}
-      />
-    </div>
+      className={cn(
+        "cursor-pointer transition-all duration-200 stroke-primary/50 stroke-2",
+        "fill-primary/20",
+        isSelected && "fill-cyan-400/50 stroke-cyan-300",
+        isCorrect && isSelected && "fill-green-500/50 stroke-green-400",
+        isIncorrect && isSelected && "fill-destructive/50 stroke-destructive animate-shake"
+      )}
+    />
   );
 };
 
@@ -142,7 +155,7 @@ export default function FractionSlicer() {
             {stage === 'slicing' && (
                 <div className="space-y-2">
                     <p className="text-center text-cyan-400">Step 1: Select number of slices (Denominator)</p>
-                    <div className="grid grid-cols-4 gap-2">
+                    <div className="grid grid-cols-5 gap-2">
                         {SLICE_OPTIONS.map(opt => (
                             <Button 
                                 key={opt}
@@ -174,19 +187,21 @@ export default function FractionSlicer() {
         </CardContent>
       </Card>
       <div className="flex-1 flex items-center justify-center min-h-[300px] lg:min-h-0">
-          <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full cursor-pointer">
+          <div className="relative w-64 h-64 md:w-80 md:h-80">
             {numberOfSlices ? (
-              Array.from({ length: numberOfSlices }).map((_, i) => (
-                <SliceComponent
-                  key={i}
-                  index={i}
-                  totalSlices={numberOfSlices}
-                  isSelected={selectedSlices.includes(i)}
-                  isCorrect={feedback === 'correct'}
-                  isIncorrect={feedback === 'incorrect'}
-                  onClick={() => handleSliceClick(i)}
-                />
-              ))
+              <svg viewBox="0 0 210 210" className="w-full h-full">
+                {Array.from({ length: numberOfSlices }).map((_, i) => (
+                  <SliceComponent
+                    key={i}
+                    index={i}
+                    totalSlices={numberOfSlices}
+                    isSelected={selectedSlices.includes(i)}
+                    isCorrect={feedback === 'correct'}
+                    isIncorrect={feedback === 'incorrect'}
+                    onClick={() => handleSliceClick(i)}
+                  />
+                ))}
+              </svg>
             ) : (
               <div className="w-full h-full rounded-full bg-primary/10 border-4 border-dashed border-primary/30 flex items-center justify-center">
                 <Slice className="w-16 h-16 text-primary/50" />
@@ -207,4 +222,3 @@ export default function FractionSlicer() {
     </div>
   );
 }
-
