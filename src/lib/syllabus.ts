@@ -3,7 +3,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'UnitFractionUnit' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown' | 'OrderOfOpsOps' | 'FactFamilyTree' | 'DivisionDash' | 'NumberLineNavigator';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'UnitFractionUnit' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown' | 'OrderOfOpsOps' | 'FactFamilyTree' | 'DivisionDash' | 'NumberLineNavigator' | 'WholesAndParts';
 };
 
 export type Chapter = {
@@ -97,7 +97,7 @@ export const syllabus: Chapter[] = [
       { id: '1', title: 'Fraction Slicer', description: 'Use a "Light Saber" to cut shapes into perfectly equal parts.', simulationComponent: 'FractionSlicer' },
       { id: '2', title: 'Unit Fraction Unit', description: 'Capture "Energy Orbs" that represent 1/2, 1/3, or 1/4.', simulationComponent: 'UnitFractionUnit' },
       { id: '3', title: 'Number Line Navigator', description: 'Place a flag at the exact spot for a fraction like 3/4 on a number line.', simulationComponent: 'NumberLineNavigator' },
-      { id: '4', title: 'Wholes and Parts', description: 'Match a fraction to a picture of a "Group" (e.g., 2 red apples out of 5).' },
+      { id: '4', title: 'Wholes and Parts', description: 'Identify the "Energy Signature" of different models (Area vs. Set models).', simulationComponent: 'WholesAndParts'},
       { id: '5', title: 'The Whole Maker', description: 'Collect enough pieces to build a "Full Energy Core" (one whole).' },
     ],
   },

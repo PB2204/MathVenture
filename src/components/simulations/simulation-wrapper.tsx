@@ -33,6 +33,7 @@ import DivisionDash from './division-dash';
 import FractionSlicer from './fraction-slicer';
 import UnitFractionUnit from './unit-fraction-unit';
 import NumberLineNavigator from './number-line-navigator';
+import WholesAndParts from './wholes-and-parts';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -108,6 +109,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <UnitFractionUnit />;
     case 'NumberLineNavigator':
       return <NumberLineNavigator />;
+    case 'WholesAndParts':
+      return <WholesAndParts />;
     // Future simulations can be added here
     // case 'BeakerFiller':
     //   return <BeakerFiller />;
