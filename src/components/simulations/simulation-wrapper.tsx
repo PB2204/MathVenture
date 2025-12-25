@@ -31,6 +31,7 @@ import OrderOfOpsOps from './order-of-ops-ops';
 import FactFamilyTree from './fact-family-tree';
 import DivisionDash from './division-dash';
 import FractionSlicer from './fraction-slicer';
+import UnitFractionUnit from './unit-fraction-unit';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -102,6 +103,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <DivisionDash />;
     case 'FractionSlicer':
       return <FractionSlicer />;
+    case 'UnitFractionUnit':
+      return <UnitFractionUnit />;
     // Future simulations can be added here
     // case 'BeakerFiller':
     //   return <BeakerFiller />;
