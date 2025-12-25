@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
@@ -20,38 +21,43 @@ const generateProblem = (): Problem => {
   return { numerator, denominator };
 };
 
-const SliceIcon = ({
+const SliceComponent = ({
   index,
   totalSlices,
   isSelected,
   isCorrect,
   isIncorrect,
+  onClick,
 }: {
   index: number;
   totalSlices: number;
   isSelected: boolean;
   isCorrect: boolean;
   isIncorrect: boolean;
+  onClick: () => void;
 }) => {
-  const angle = (360 / totalSlices) * index;
-  const skew = totalSlices > 2 ? 90 - 360 / totalSlices : 0;
-  
+  const angle = 360 / totalSlices;
+  const rotation = index * angle;
+
   return (
     <div
-      className={cn(
-        'absolute w-1/2 h-1/2 top-1/2 left-1/2 origin-top-left transition-all duration-300',
-        isSelected && 'scale-110 z-10',
-      )}
-      style={{ transform: `rotate(${angle}deg) skewX(${skew}deg)` }}
+      className="absolute top-0 left-0 w-full h-full"
+      style={{ transform: `rotate(${rotation}deg)` }}
+      onClick={onClick}
     >
       <div
         className={cn(
-          'w-full h-full bg-primary/20 border-2 border-primary/50',
-          isSelected && !isIncorrect && 'bg-cyan-400/50 border-cyan-300 shadow-[0_0_15px_#00FFFF]',
-          isCorrect && isSelected && 'bg-green-500/50 border-green-400',
-          isIncorrect && isSelected && 'bg-destructive/50 border-destructive animate-shake'
+          "absolute w-1/2 h-1/2 top-0 left-1/2 origin-bottom-left transition-all duration-200",
+           "border-l-2 border-primary/50",
+           "bg-primary/20",
+           isSelected && "bg-cyan-400/50 border-cyan-300 shadow-[0_0_15px_#00FFFF] scale-105 z-10",
+           isCorrect && isSelected && "bg-green-500/50 border-green-400",
+           isIncorrect && isSelected && "bg-destructive/50 border-destructive animate-shake"
         )}
-        style={{ clipPath: 'polygon(0% 0%, 100% 0%, 0% 100%)' }}
+        style={{
+          transform: `skewX(${90 - angle}deg)`,
+          clipPath: `polygon(0 0, 100% 0, 100% 100%)`
+        }}
       />
     </div>
   );
@@ -168,25 +174,22 @@ export default function FractionSlicer() {
         </CardContent>
       </Card>
       <div className="flex-1 flex items-center justify-center min-h-[300px] lg:min-h-0">
-          <div className="relative w-64 h-64 md:w-80 md:h-80">
-            {numberOfSlices && Array.from({ length: numberOfSlices }).map((_, i) => (
-              <div 
-                key={i} 
-                onClick={() => handleSliceClick(i)}
-                className="absolute w-full h-full cursor-pointer group"
-              >
-                <SliceIcon 
-                  index={i} 
+          <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full cursor-pointer">
+            {numberOfSlices ? (
+              Array.from({ length: numberOfSlices }).map((_, i) => (
+                <SliceComponent
+                  key={i}
+                  index={i}
                   totalSlices={numberOfSlices}
                   isSelected={selectedSlices.includes(i)}
                   isCorrect={feedback === 'correct'}
                   isIncorrect={feedback === 'incorrect'}
+                  onClick={() => handleSliceClick(i)}
                 />
-              </div>
-            ))}
-            {!numberOfSlices && (
+              ))
+            ) : (
               <div className="w-full h-full rounded-full bg-primary/10 border-4 border-dashed border-primary/30 flex items-center justify-center">
-                  <Slice className="w-16 h-16 text-primary/50" />
+                <Slice className="w-16 h-16 text-primary/50" />
               </div>
             )}
           </div>
@@ -204,3 +207,4 @@ export default function FractionSlicer() {
     </div>
   );
 }
+
