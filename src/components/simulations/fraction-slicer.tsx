@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, RefreshCw, Slice, X } from 'lucide-react';
 
-const SLICE_OPTIONS = [2, 3, 4, 6, 8];
+const SLICE_OPTIONS = [2, 3, 4, 5, 6, 8, 10, 12];
 
 type Problem = {
   numerator: number;
@@ -92,7 +92,7 @@ export default function FractionSlicer() {
   };
 
   const handleSliceClick = (index: number) => {
-    if (stage !== 'selecting') return;
+    if (stage !== 'selecting' || feedback === 'correct') return;
     setSelectedSlices(prev => {
       if (prev.includes(index)) {
         return prev.filter(i => i !== index);
@@ -135,8 +135,8 @@ export default function FractionSlicer() {
             
             {stage === 'slicing' && (
                 <div className="space-y-2">
-                    <p className="text-center text-cyan-400">Step 1: Select number of slices</p>
-                    <div className="grid grid-cols-3 gap-2">
+                    <p className="text-center text-cyan-400">Step 1: Select number of slices (Denominator)</p>
+                    <div className="grid grid-cols-4 gap-2">
                         {SLICE_OPTIONS.map(opt => (
                             <Button 
                                 key={opt}
@@ -153,8 +153,8 @@ export default function FractionSlicer() {
 
             {stage === 'selecting' && (
                  <div className="space-y-4 animate-fade-in-up">
-                    <p className="text-center text-green-400">Correct! Now select {problem.numerator} slice(s).</p>
-                    <Button onClick={handleVerify} className="w-full" disabled={selectedSlices.length === 0}>
+                    <p className="text-center text-green-400">Denominator set! Now select {problem.numerator} slice(s).</p>
+                    <Button onClick={handleVerify} className="w-full" disabled={selectedSlices.length === 0 || !!feedback}>
                         <Check className="mr-2" /> Verify Selection
                     </Button>
                  </div>
@@ -173,7 +173,7 @@ export default function FractionSlicer() {
               <div 
                 key={i} 
                 onClick={() => handleSliceClick(i)}
-                className="absolute w-full h-full cursor-pointer"
+                className="absolute w-full h-full cursor-pointer group"
               >
                 <SliceIcon 
                   index={i} 
