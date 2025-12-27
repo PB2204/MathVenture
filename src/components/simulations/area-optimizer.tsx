@@ -13,51 +13,70 @@ type Rectangle = {
   width: number;
   height: number;
   area: number;
+  perimeter: number;
 };
 
 type Problem = {
   rectA: Rectangle;
   rectB: Rectangle;
   correctChoice: number;
+  questionType: 'area' | 'perimeter';
 };
 
 const generateProblem = (): Problem => {
-  const w1 = Math.floor(Math.random() * 8) + 2;
-  const h1 = Math.floor(Math.random() * 8) + 2;
-  
-  let w2, h2;
+  const questionType = Math.random() > 0.5 ? 'area' : 'perimeter';
+  let w1, h1, w2, h2, area1, area2, perim1, perim2;
+
   do {
+    w1 = Math.floor(Math.random() * 8) + 2;
+    h1 = Math.floor(Math.random() * 8) + 2;
     w2 = Math.floor(Math.random() * 8) + 2;
     h2 = Math.floor(Math.random() * 8) + 2;
-  } while (w1 * h1 === w2 * h2);
+    area1 = w1 * h1;
+    area2 = w2 * h2;
+    perim1 = 2 * (w1 + h1);
+    perim2 = 2 * (w2 + h2);
+  } while (area1 === area2 || perim1 === perim2);
 
-  const rectA = { id: 1, width: w1, height: h1, area: w1 * h1 };
-  const rectB = { id: 2, width: w2, height: h2, area: w2 * h2 };
+  const rectA = { id: 1, width: w1, height: h1, area: area1, perimeter: perim1 };
+  const rectB = { id: 2, width: w2, height: h2, area: area2, perimeter: perim2 };
   
+  let correctChoice: number;
+  if (questionType === 'area') {
+    correctChoice = rectA.area > rectB.area ? 1 : 2;
+  } else {
+    correctChoice = rectA.perimeter > rectB.perimeter ? 1 : 2;
+  }
+
   return {
     rectA,
     rectB,
-    correctChoice: rectA.area > rectB.area ? 1 : 2,
+    correctChoice,
+    questionType,
   };
 };
 
 const RectangleVisual = ({ 
     width, 
     height, 
-    area, 
+    area,
+    perimeter,
     isSelected, 
     isCorrect, 
     isIncorrect,
-    showArea,
+    showInfo,
+    questionType,
     onClick 
 }: { 
     width: number; 
     height: number; 
     area: number;
+    perimeter: number;
     isSelected: boolean;
     isCorrect: boolean;
     isIncorrect: boolean;
-    showArea: boolean;
+    showInfo: boolean;
+    questionType: 'area' | 'perimeter';
     onClick: () => void;
 }) => (
   <Card 
@@ -75,14 +94,18 @@ const RectangleVisual = ({
     <div
       className="bg-secondary/30 rounded-lg border border-primary/20 p-2"
       style={{
-        width: `${width * 0.8}rem`,
-        height: `${height * 0.8}rem`,
-        maxWidth: '10rem',
-        maxHeight: '10rem'
+        width: `${width * 0.7}rem`,
+        height: `${height * 0.7}rem`,
+        maxWidth: '8rem',
+        maxHeight: '8rem'
       }}
     />
-    <div className={cn("text-xl font-bold transition-opacity duration-300", showArea ? 'opacity-100' : 'opacity-0', isCorrect ? "text-green-400" : "text-white")}>
-        Area: {area} m²
+    <div className={cn(
+        "text-sm font-bold text-center transition-opacity duration-300 space-y-1", 
+        showInfo ? 'opacity-100' : 'opacity-0'
+    )}>
+        <p className={cn("transition-colors", questionType === 'area' && isCorrect ? "text-green-400" : "text-white")}>Area: {area} m²</p>
+        <p className={cn("transition-colors", questionType === 'perimeter' && isCorrect ? "text-green-400" : "text-white")}>Perimeter: {perimeter} m</p>
     </div>
   </Card>
 );
@@ -121,22 +144,23 @@ export default function AreaOptimizer() {
     return <div>Loading...</div>;
   }
 
-  const { rectA, rectB, correctChoice } = problem;
+  const { rectA, rectB, correctChoice, questionType } = problem;
 
   return (
     <div key={key} className="flex flex-col items-center gap-6 p-4 md:p-8 animate-fade-in-up font-code">
       <div className="text-center">
-        <h2 className="text-xl font-bold text-primary tracking-widest uppercase">Area Optimizer</h2>
-        <p className="text-muted-foreground">Select the configuration with the largest area.</p>
+        <h2 className="text-xl font-bold text-primary tracking-widest uppercase">Area & Perimeter Optimizer</h2>
+        <p className="text-muted-foreground">Select the configuration with the largest <span className="text-primary font-bold">{questionType}</span>.</p>
       </div>
 
-      <div className="flex items-center justify-center gap-8 w-full max-w-4xl min-h-[300px]">
+      <div className="flex items-start justify-center gap-8 w-full max-w-4xl min-h-[320px]">
           <RectangleVisual 
             {...rectA}
             isSelected={selectedId === rectA.id}
             isCorrect={feedback !== null && correctChoice === rectA.id}
             isIncorrect={selectedId === rectA.id && feedback === 'incorrect'}
-            showArea={!!feedback}
+            showInfo={!!feedback}
+            questionType={questionType}
             onClick={() => handleSelection(rectA.id)}
           />
            <RectangleVisual 
@@ -144,7 +168,8 @@ export default function AreaOptimizer() {
             isSelected={selectedId === rectB.id}
             isCorrect={feedback !== null && correctChoice === rectB.id}
             isIncorrect={selectedId === rectB.id && feedback === 'incorrect'}
-            showArea={!!feedback}
+            showInfo={!!feedback}
+            questionType={questionType}
             onClick={() => handleSelection(rectB.id)}
           />
       </div>
@@ -152,7 +177,7 @@ export default function AreaOptimizer() {
       <div className="h-16">
         {feedback === 'correct' && (
           <div className="mt-4 flex flex-col items-center gap-3 text-center animate-fade-in-up">
-            <p className="text-xl text-green-400">Correct! Maximum area selected.</p>
+            <p className="text-xl text-green-400">Correct! Maximum {questionType} selected.</p>
             <Button onClick={startNewProblem} variant="outline" className="mt-2">
               <RefreshCw className="mr-2" /> New Mission
             </Button>
@@ -160,7 +185,7 @@ export default function AreaOptimizer() {
         )}
          {feedback === 'incorrect' && (
           <div className="mt-4 flex flex-col items-center gap-3 text-center animate-fade-in-up">
-            <p className="text-xl text-destructive">Incorrect. The other configuration had more area.</p>
+            <p className="text-xl text-destructive">Incorrect. Check the {questionType} calculation.</p>
              <Button onClick={startNewProblem} variant="outline" className="mt-2">
               <RefreshCw className="mr-2" /> Try Again
             </Button>
