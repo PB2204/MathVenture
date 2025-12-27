@@ -41,6 +41,7 @@ import BeakerFiller from './beaker-filler';
 import EquivalentEngine from './equivalent-engine';
 import NumeratorKnight from './numerator-knight';
 import DenominatorDuel from './denominator-duel';
+import FractionSorter from './fraction-sorter';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -130,6 +131,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <NumeratorKnight />;
     case 'DenominatorDuel':
       return <DenominatorDuel />;
+    case 'FractionSorter':
+      return <FractionSorter />;
     default:
       return (
         <div className="flex items-center justify-center h-full min-h-[300px] text-center">
