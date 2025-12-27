@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
-import { Check, RefreshCw, Plus, Minus, Zap, Link, Loader } from 'lucide-react';
+import { Check, RefreshCw, Plus, Minus, Zap, Link, Loader, AlertTriangle } from 'lucide-react';
 
 const BASE_FRACTIONS = [
   { n: 1, d: 2 },
@@ -47,15 +47,17 @@ const FractionDisplay = ({ n, d, title, colorClass }: { n: number, d: number, ti
 export default function EquivalentEngine() {
   const [baseFraction, setBaseFraction] = useState<Fraction | null>(null);
   const [userFraction, setUserFraction] = useState<Fraction>({ n: 1, d: 1 });
-  const [isSynced, setIsSynced] = useState(false);
+  const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const { addXp } = useGamification();
   const [key, setKey] = useState(Date.now());
+  const [isSynced, setIsSynced] = useState(false);
 
   const startNewProblem = useCallback(() => {
     const newBase = BASE_FRACTIONS[Math.floor(Math.random() * BASE_FRACTIONS.length)];
     setBaseFraction(newBase);
     setUserFraction({ n: 1, d: newBase.d + 1 }); // Start with a clearly incorrect fraction
     setIsSynced(false);
+    setFeedback(null);
     setKey(Date.now());
   }, []);
 
@@ -82,21 +84,23 @@ export default function EquivalentEngine() {
     });
   };
 
-  useEffect(() => {
-    if (!baseFraction) return;
+  const handleValidation = () => {
+    if (!baseFraction || isSynced) return;
 
     const baseValue = baseFraction.n / baseFraction.d;
     const userValue = userFraction.n / userFraction.d;
 
     if (baseValue === userValue && baseFraction.d !== userFraction.d) {
-        if (!isSynced) {
-            setIsSynced(true);
-            addXp(20);
-        }
+        setIsSynced(true);
+        setFeedback('correct');
+        addXp(20);
     } else {
-        if(isSynced) setIsSynced(false);
+        setFeedback('incorrect');
+        setTimeout(() => {
+            setFeedback(null);
+        }, 1500);
     }
-  }, [baseFraction, userFraction, addXp, isSynced]);
+  };
 
   if (!baseFraction) {
     return <div className="flex justify-center items-center h-full min-h-[300px]"><Loader className="w-8 h-8 animate-spin text-primary" /></div>;
@@ -116,7 +120,7 @@ export default function EquivalentEngine() {
            {isSynced ? (
                 <Link className="w-12 h-12 text-green-400 animate-pulse"/>
            ) : (
-                <Zap className="w-8 h-8 text-primary"/>
+                <Zap className={cn("w-8 h-8 text-primary transition-colors", feedback === 'incorrect' && 'text-destructive animate-shake')}/>
            )}
         </div>
 
@@ -154,7 +158,14 @@ export default function EquivalentEngine() {
         </Card>
       </div>
       
-      <div className="h-16 mt-4">
+      <div className="h-24 mt-4 flex flex-col items-center justify-center gap-2">
+        {!isSynced && (
+            <Button onClick={handleValidation} size="lg" className="animate-xp-pulse">Sync Engines</Button>
+        )}
+        {feedback === 'incorrect' && (
+             <p className="text-destructive text-lg flex items-center gap-2 animate-shake"><AlertTriangle/> Sync Failed. Recalibrating...</p>
+        )}
+
         {isSynced && (
             <div className="flex flex-col items-center gap-4 text-center animate-fade-in-down">
                 <p className="text-2xl font-bold text-green-400">SYNC LINK ESTABLISHED</p>
@@ -164,6 +175,16 @@ export default function EquivalentEngine() {
         )}
       </div>
 
+       <style jsx>{`
+        @keyframes shake {
+          0%, 100% { transform: translateX(0); }
+          10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+          20%, 40%, 60%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+          animation: shake 0.5s ease-in-out;
+        }
+      `}</style>
     </div>
   );
 }
