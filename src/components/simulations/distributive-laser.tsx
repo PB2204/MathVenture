@@ -16,7 +16,7 @@ type Problem = {
 };
 
 const generateProblem = (): Problem => {
-  const factor1 = Math.floor(Math.random() * 5) + 5; // 5-9
+  const factor1 = Math.floor(Math.random() * 89) + 11; // 11-99
   const factor2 = Math.floor(Math.random() * 8) + 2; // 2-9
   const product = factor1 * factor2;
   return { factor1, factor2, product };
