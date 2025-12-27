@@ -37,13 +37,13 @@ import NumberLineNavigator from './number-line-navigator';
 import WholesAndParts from './wholes-and-parts';
 import FractionFusionLab from './fraction-fusion-lab';
 import GreatComparison from './great-comparison';
-import BeakerFiller from './beaker-filler';
 import EquivalentEngine from './equivalent-engine';
 import NumeratorKnight from './numerator-knight';
 import DenominatorDuel from './denominator-duel';
 import FractionSorter from './fraction-sorter';
 import TimeTeller from './time-teller';
 import IntervalInbox from './interval-inbox';
+import LiquidLab from './liquid-lab';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -125,8 +125,6 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <FractionFusionLab />;
     case 'GreatComparison':
       return <GreatComparison />;
-    case 'BeakerFiller':
-      return <BeakerFiller />;
     case 'EquivalentEngine':
       return <EquivalentEngine />;
     case 'NumeratorKnight':
@@ -139,6 +137,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <TimeTeller />;
     case 'IntervalInbox':
       return <IntervalInbox />;
+    case 'LiquidLab':
+      return <LiquidLab />;
     default:
       return (
         <div className="flex items-center justify-center h-full min-h-[300px] text-center">
