@@ -3,7 +3,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'AreaOptimizer' | 'AreaArchitect' | 'ArrayBuilder' | 'FractionSlicer' | 'UnitFractionUnit' | 'LiquidLab' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown' | 'OrderOfOpsOps' | 'FactFamilyTree' | 'DivisionDash' | 'FractionSlicer' | 'UnitFractionUnit' | 'NumberLineNavigator' | 'WholesAndParts' | 'FractionFusionLab' | 'GreatComparison' | 'EquivalentEngine' | 'NumeratorKnight' | 'DenominatorDuel' | 'FractionSorter' | 'TimeTeller' | 'IntervalInbox' | 'GramGramScale' | 'RulerRun' | 'PerimeterPatrol' | 'PolygonPolisher' | 'AngleAim' | 'QuadrilateralQuest' | 'TriangleTracker';
+  simulationComponent?: 'AreaOptimizer' | 'AreaArchitect' | 'ArrayBuilder' | 'FractionSlicer' | 'UnitFractionUnit' | 'LiquidLab' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown' | 'OrderOfOpsOps' | 'FactFamilyTree' | 'DivisionDash' | 'FractionSlicer' | 'UnitFractionUnit' | 'NumberLineNavigator' | 'WholesAndParts' | 'FractionFusionLab' | 'GreatComparison' | 'EquivalentEngine' | 'NumeratorKnight' | 'DenominatorDuel' | 'FractionSorter' | 'TimeTeller' | 'IntervalInbox' | 'GramGramScale' | 'RulerRun' | 'PerimeterPatrol' | 'PolygonPolisher' | 'AngleAim' | 'QuadrilateralQuest' | 'TriangleTracker' | 'ShapeShader';
 };
 
 export type Chapter = {
@@ -142,7 +142,7 @@ export const syllabus: Chapter[] = [
       { id: '2', title: 'Angle Aim', description: 'Calibrate a "Laser Sight" by identifying the intensity of its angles.', simulationComponent: 'AngleAim' },
       { id: '3', title: 'Quadrilateral Quest', description: 'Identify a shape as a Square, Rhombus, or Trapezoid based on its "Traits".', simulationComponent: 'QuadrilateralQuest' },
       { id: '4', title: 'Triangle Tracker', description: 'Categorize triangles by their sides and angles.', simulationComponent: 'TriangleTracker' },
-      { id: '5', title: 'Shape Shader', description: 'Divide a shape into equal parts and color them to represent a fraction.', simulationComponent: 'FractionSlicer' },
+      { id: '5', title: 'Shape Shader', description: 'Divide a shape into equal parts and color them to represent a fraction.', simulationComponent: 'ShapeShader' },
     ],
   },
 ];
