@@ -29,6 +29,15 @@ const generateFractions = (count: number): Fraction[] => {
   });
 };
 
+const FractionBar = ({ n, d }: { n: number; d: number }) => (
+    <div className="w-full h-3 bg-secondary/50 rounded-full overflow-hidden border border-primary/20">
+      <div
+        className="h-full bg-cyan-400 transition-all duration-300"
+        style={{ width: `${(n / d) * 100}%` }}
+      />
+    </div>
+);
+
 export default function FractionSorter() {
   const [problemFractions, setProblemFractions] = useState<Fraction[]>([]);
   const [sortedFractions, setSortedFractions] = useState<Fraction[]>([]);
@@ -96,11 +105,14 @@ export default function FractionSorter() {
                 const sortedItem = sortedFractions[index];
                 return (
                     <Card key={index} className={cn(
-                        "w-24 h-24 flex items-center justify-center transition-all",
+                        "w-28 h-28 flex items-center justify-center transition-all",
                         sortedItem ? "bg-cyan-950/50 border-cyan-500" : "bg-black/30 border-dashed border-primary/30"
                     )}>
                         {sortedItem && (
-                             <span className="text-4xl font-bold text-white animate-fade-in-down">{sortedItem.n}/{sortedItem.d}</span>
+                            <div className="flex flex-col items-center gap-2 p-2">
+                                <span className="text-3xl font-bold text-white animate-fade-in-down">{sortedItem.n}/{sortedItem.d}</span>
+                                <FractionBar n={sortedItem.n} d={sortedItem.d} />
+                             </div>
                         )}
                     </Card>
                 )
@@ -118,11 +130,14 @@ export default function FractionSorter() {
                         key={frac.id}
                         onClick={() => handleSelect(frac)}
                         className={cn(
-                            "w-24 h-24 flex items-center justify-center bg-secondary/50 border-2 border-red-500/50 cursor-pointer hover:scale-110 hover:border-red-400 transition-all",
+                            "w-28 h-28 flex items-center justify-center bg-secondary/50 border-2 border-red-500/50 cursor-pointer hover:scale-110 hover:border-red-400 transition-all",
                             incorrectSelection === frac.id && "animate-shake"
                         )}
                     >
-                         <span className="text-4xl font-bold text-white">{frac.n}/{frac.d}</span>
+                        <div className="flex flex-col items-center gap-2 p-2">
+                            <span className="text-3xl font-bold text-white">{frac.n}/{frac.d}</span>
+                            <FractionBar n={frac.n} d={frac.d} />
+                         </div>
                     </Card>
                 ))}
             </div>
