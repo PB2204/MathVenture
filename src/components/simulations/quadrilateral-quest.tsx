@@ -93,6 +93,7 @@ export default function QuadrilateralQuest() {
       setTimeout(startNewProblem, 2500);
     } else {
       setFeedback('incorrect');
+      setTimeout(startNewProblem, 2500);
     }
   };
 
@@ -147,7 +148,8 @@ export default function QuadrilateralQuest() {
           <div className="grid grid-cols-2 gap-2">
             {options.map(opt => {
                 const isSelected = userChoice === opt;
-                const isCorrect = problem.name === opt;
+                const isCorrectAnswer = problem.name === opt;
+
                 return (
                     <Button 
                         key={opt}
@@ -156,7 +158,8 @@ export default function QuadrilateralQuest() {
                         className={cn(
                             "h-16 text-lg",
                             isSelected && feedback === 'correct' && "bg-green-600 hover:bg-green-600",
-                            isSelected && feedback === 'incorrect' && "bg-destructive hover:bg-destructive"
+                            isSelected && feedback === 'incorrect' && "bg-destructive hover:bg-destructive",
+                            !isSelected && feedback === 'incorrect' && isCorrectAnswer && "bg-green-600/50 border-green-500 border-2"
                         )}
                     >
                         {opt}
