@@ -3,7 +3,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'AreaOptimizer' | 'AreaArchitect' | 'ArrayBuilder' | 'FractionSlicer' | 'UnitFractionUnit' | 'LiquidLab' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown' | 'OrderOfOpsOps' | 'FactFamilyTree' | 'DivisionDash' | 'NumberLineNavigator' | 'WholesAndParts' | 'FractionFusionLab' | 'GreatComparison' | 'EquivalentEngine' | 'NumeratorKnight' | 'DenominatorDuel' | 'FractionSorter' | 'TimeTeller' | 'IntervalInbox' | 'GramGramScale' | 'RulerRun' | 'PerimeterPatrol' | 'PolygonPolisher';
+  simulationComponent?: 'AreaOptimizer' | 'AreaArchitect' | 'ArrayBuilder' | 'FractionSlicer' | 'UnitFractionUnit' | 'LiquidLab' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown' | 'OrderOfOpsOps' | 'FactFamilyTree' | 'DivisionDash' | 'NumberLineNavigator' | 'WholesAndParts' | 'FractionFusionLab' | 'GreatComparison' | 'EquivalentEngine' | 'NumeratorKnight' | 'DenominatorDuel' | 'FractionSorter' | 'TimeTeller' | 'IntervalInbox' | 'GramGramScale' | 'RulerRun' | 'PerimeterPatrol' | 'PolygonPolisher' | 'AngleAim';
 };
 
 export type Chapter = {
@@ -139,9 +139,9 @@ export const syllabus: Chapter[] = [
     title: 'Two-Dimensional Shapes',
     lessons: [
       { id: '1', title: 'Polygon Polisher', description: 'Sort shapes into "Polygons" and "Not Polygons".', simulationComponent: 'PolygonPolisher' },
-      { id: '2', title: 'Angle Aim', description: 'Identify if an angle in a shape is "Right," "Less than," or "Greater than" a right angle.' },
+      { id: '2', title: 'Angle Aim', description: 'Calibrate a "Laser Sight" by identifying the intensity of its angles.', simulationComponent: 'AngleAim' },
       { id: '3', title: 'Quadrilateral Quest', description: 'Identify a shape as a Square, Rhombus, or Trapezoid based on its "Traits".' },
-      { id: '4lar', description: 'Categorize triangles by their sides and angles.' },
+      { id: '4', title: 'Triangle Tracker', description: 'Categorize triangles by their sides and angles.' },
       { id: '5', 'title': 'Shape Shader', description: 'Divide a shape into equal parts and color them to represent a fraction.' },
     ],
   },

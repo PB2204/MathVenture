@@ -50,6 +50,7 @@ import RulerRun from './ruler-run';
 import PerimeterPatrol from './perimeter-patrol';
 import AreaArchitect from './area-architect';
 import PolygonPolisher from './polygon-polisher';
+import AngleAim from './angle-aim';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -157,6 +158,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <AreaArchitect />;
     case 'PolygonPolisher':
       return <PolygonPolisher />;
+    case 'AngleAim':
+      return <AngleAim />;
     default:
       return (
         <div className="flex items-center justify-center h-full min-h-[300px] text-center">
