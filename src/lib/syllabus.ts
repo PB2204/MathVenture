@@ -3,7 +3,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'UnitFractionUnit' | 'LiquidLab' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown' | 'OrderOfOpsOps' | 'FactFamilyTree' | 'DivisionDash' | 'NumberLineNavigator' | 'WholesAndParts' | 'FractionFusionLab' | 'GreatComparison' | 'EquivalentEngine' | 'NumeratorKnight' | 'DenominatorDuel' | 'FractionSorter' | 'TimeTeller' | 'IntervalInbox';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'UnitFractionUnit' | 'LiquidLab' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown' | 'OrderOfOpsOps' | 'FactFamilyTree' | 'DivisionDash' | 'NumberLineNavigator' | 'WholesAndParts' | 'FractionFusionLab' | 'GreatComparison' | 'EquivalentEngine' | 'NumeratorKnight' | 'DenominatorDuel' | 'FractionSorter' | 'TimeTeller' | 'IntervalInbox' | 'GramGramScale';
 };
 
 export type Chapter = {
@@ -119,7 +119,7 @@ export const syllabus: Chapter[] = [
       { id: '1', title: 'The Minute Hand', description: 'Move a clock\'s hands to match a digital "Mission Start Time".', simulationComponent: 'TimeTeller' },
       { id: '2', title: 'Interval Inbox', description: 'Calculate how much time passed between two events.', simulationComponent: 'IntervalInbox' },
       { id: '3', title: 'Liquid Lab', description: 'Fill beakers to the exact liter mark to create a "Cure".', simulationComponent: 'LiquidLab' },
-      { id: '4', title: 'Gram Gram Scale', description: 'Balance a scale by choosing the correct mass in grams or kilograms.' },
+      { id: '4', title: 'Gram Gram Scale', description: 'Balance a scale by choosing the correct mass in grams or kilograms.', simulationComponent: 'GramGramScale' },
       { id: '5', title: 'Ruler Run', description: 'Measure a "Cyber-Bug" to the nearest fourth-inch.' },
     ],
   },

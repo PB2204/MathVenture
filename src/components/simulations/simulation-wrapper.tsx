@@ -44,6 +44,7 @@ import FractionSorter from './fraction-sorter';
 import TimeTeller from './time-teller';
 import IntervalInbox from './interval-inbox';
 import LiquidLab from './liquid-lab';
+import GramGramScale from './gram-gram-scale';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -139,6 +140,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <IntervalInbox />;
     case 'LiquidLab':
       return <LiquidLab />;
+    case 'GramGramScale':
+      return <GramGramScale />;
     default:
       return (
         <div className="flex items-center justify-center h-full min-h-[300px] text-center">
