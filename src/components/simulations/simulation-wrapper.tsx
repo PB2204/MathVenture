@@ -42,6 +42,7 @@ import EquivalentEngine from './equivalent-engine';
 import NumeratorKnight from './numerator-knight';
 import DenominatorDuel from './denominator-duel';
 import FractionSorter from './fraction-sorter';
+import TimeTeller from './time-teller';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -133,6 +134,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <DenominatorDuel />;
     case 'FractionSorter':
       return <FractionSorter />;
+    case 'TimeTeller':
+      return <TimeTeller />;
     default:
       return (
         <div className="flex items-center justify-center h-full min-h-[300px] text-center">
