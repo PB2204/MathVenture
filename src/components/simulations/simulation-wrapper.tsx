@@ -52,6 +52,7 @@ import AreaArchitect from './area-architect';
 import PolygonPolisher from './polygon-polisher';
 import AngleAim from './angle-aim';
 import QuadrilateralQuest from './quadrilateral-quest';
+import TriangleTracker from './triangle-tracker';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -163,6 +164,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <AngleAim />;
     case 'QuadrilateralQuest':
       return <QuadrilateralQuest />;
+    case 'TriangleTracker':
+      return <TriangleTracker />;
     default:
       return (
         <div className="flex items-center justify-center h-full min-h-[300px] text-center">
