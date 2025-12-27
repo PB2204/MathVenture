@@ -87,7 +87,7 @@ export default function PerimeterPatrol() {
         const [w, h] = sides;
         const aspectRatio = w / h;
         return (
-            <div className="relative w-full max-w-sm mx-auto" style={{aspectRatio}}>
+            <div className="relative w-full max-w-xs mx-auto my-8" style={{aspectRatio}}>
                 <div className={cn("w-full h-full bg-secondary/30 border-2 border-primary/30 flex items-center justify-center", feedback === 'correct' && "animate-fence-activation")}>
                    <span className="text-2xl text-muted-foreground font-bold">Sector</span>
                 </div>
@@ -101,7 +101,7 @@ export default function PerimeterPatrol() {
     }
     // Irregular
     return (
-        <div className="relative w-72 h-48">
+        <div className="relative w-72 h-48 my-8">
             <svg viewBox="0 0 288 192" className="w-full h-full overflow-visible">
                 <polygon points="20,20 268,20 200,172 88,172" className={cn("fill-secondary/30 stroke-2 stroke-primary/30", feedback === 'correct' && "animate-fence-activation-stroke")} />
                 <text x="144" y="15" textAnchor="middle" className="fill-white font-code">{sides[0]}m</text>
@@ -114,17 +114,17 @@ export default function PerimeterPatrol() {
   }
 
   return (
-    <div key={key} className="flex flex-col items-center gap-8 p-4 md:p-8 animate-fade-in-up font-code h-full">
+    <div key={key} className="flex flex-col items-center gap-4 p-4 md:p-8 animate-fade-in-up font-code h-full">
       <div className="text-center">
         <h2 className="text-xl font-bold text-primary tracking-widest uppercase">Perimeter Patrol</h2>
         <p className="text-muted-foreground">Calculate the total perimeter to activate the security fence.</p>
       </div>
 
-      <div className="w-full h-64 flex items-center justify-center p-8">
+      <div className="flex-grow w-full flex items-center justify-center p-8">
         <ShapeVisual />
       </div>
       
-      <div className="flex flex-col items-center gap-4">
+      <div className="flex flex-col items-center gap-4 mt-4">
         <div className="flex items-center gap-3">
             <Input
                 type="number"
