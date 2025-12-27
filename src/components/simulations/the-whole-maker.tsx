@@ -107,7 +107,9 @@ export default function TheWholeMaker() {
     } else if (newFilled > problem.denominator) {
         setFeedback('overloaded');
         setTimeout(() => {
-            setFilled(problem.initialFilled);
+            if (problem) { // check if problem is not null
+              setFilled(problem.initialFilled);
+            }
             setFeedback(null);
         }, 1500);
     }
@@ -117,7 +119,7 @@ export default function TheWholeMaker() {
     return <div>Loading...</div>;
   }
 
-  const { denominator, shards } = problem;
+  const { denominator, shards, initialFilled } = problem;
 
   return (
     <div key={key} className="flex flex-col items-center gap-6 p-4 md:p-8 animate-fade-in-up font-code h-full justify-center">
@@ -158,7 +160,7 @@ export default function TheWholeMaker() {
               {feedback === 'overloaded' && <p className="text-destructive flex items-center gap-2 animate-shake"><AlertTriangle/> Core Overloaded! Resetting...</p>}
             </div>
             
-            <Button onClick={() => { setFilled(problem.initialFilled); setFeedback(null); }} variant="outline">
+            <Button onClick={() => { setFilled(initialFilled); setFeedback(null); }} variant="outline">
                 <RotateCcw className="mr-2"/> Reset Core
             </Button>
         </div>
