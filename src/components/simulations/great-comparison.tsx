@@ -19,7 +19,7 @@ type Problem = {
   correctOperator: '<' | '>' | '=';
 };
 
-const DENOMINATORS = [2, 3, 4, 5, 6, 8, 10, 12];
+const DENOMINATORS = Array.from({ length: 19 }, (_, i) => i + 2); // 2 to 20
 
 const generateProblem = (): Problem => {
   let f1: Fraction, f2: Fraction;
