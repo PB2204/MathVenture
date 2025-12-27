@@ -172,7 +172,7 @@ export default function GreatComparison() {
             )}
         </div>
         
-       <style jsx>{\`
+       <style jsx>{`
         @keyframes shake {
           0%, 100% { transform: translateX(0); }
           10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
@@ -181,7 +181,7 @@ export default function GreatComparison() {
         .animate-shake {
           animation: shake 0.5s ease-in-out;
         }
-      \`}</style>
+      `}</style>
     </div>
   );
 }
