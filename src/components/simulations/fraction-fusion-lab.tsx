@@ -18,16 +18,13 @@ const generateProblem = (): Problem => {
   const denominator = DENOMINATORS[Math.floor(Math.random() * DENOMINATORS.length)];
   const vials = new Set<number>([1]);
 
-  if (denominator > 2) {
-    vials.add(2);
-  }
-  if (denominator > 3) {
-      vials.add(3);
-  }
-  vials.add(denominator); // Add the whole number fraction (e.g. 4/4)
+  // Always include a vial that makes a whole number
+  vials.add(denominator);
 
+  // Add other random vials
   while (vials.size < 4) {
-    const randomVial = Math.floor(Math.random() * (denominator - 1)) + 1;
+    // Numerator is between 1 and denominator (inclusive)
+    const randomVial = Math.floor(Math.random() * denominator) + 1;
     vials.add(randomVial);
   }
   
@@ -106,7 +103,7 @@ export default function FractionFusionLab() {
            <div className="h-10 text-lg font-bold">
               {feedback === 'stabilized' && (
                 <div className="text-center animate-fade-in-up">
-                  <p className="text-white flex items-center gap-2 animate-pulse"><Check/> CORE STABILIZED</p>
+                  <p className="text-white flex items-center justify-center gap-2 animate-pulse"><Check/> CORE STABILIZED</p>
                   <Button onClick={startNewProblem} className="mt-2">Next Challenge</Button>
                 </div>
               )}
