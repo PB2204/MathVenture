@@ -1,5 +1,6 @@
 
 import type { Lesson } from '@/lib/syllabus';
+import AreaOptimizer from './area-optimizer';
 import ArrayBuilder from './array-builder';
 import RoundingRadar from './rounding-radar';
 import GreatEstimate from './great-estimate';
@@ -55,6 +56,8 @@ type SimulationWrapperProps = {
 
 export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
   switch (lesson.simulationComponent) {
+    case 'AreaOptimizer':
+      return <AreaOptimizer />;
     case 'ArrayBuilder':
       return <ArrayBuilder />;
     case 'RoundingRadar':

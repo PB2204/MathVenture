@@ -3,7 +3,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'AreaArchitect' | 'ArrayBuilder' | 'FractionSlicer' | 'UnitFractionUnit' | 'LiquidLab' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown' | 'OrderOfOpsOps' | 'FactFamilyTree' | 'DivisionDash' | 'NumberLineNavigator' | 'WholesAndParts' | 'FractionFusionLab' | 'GreatComparison' | 'EquivalentEngine' | 'NumeratorKnight' | 'DenominatorDuel' | 'FractionSorter' | 'TimeTeller' | 'IntervalInbox' | 'GramGramScale' | 'RulerRun' | 'PerimeterPatrol';
+  simulationComponent?: 'AreaOptimizer' | 'AreaArchitect' | 'ArrayBuilder' | 'FractionSlicer' | 'UnitFractionUnit' | 'LiquidLab' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown' | 'OrderOfOpsOps' | 'FactFamilyTree' | 'DivisionDash' | 'NumberLineNavigator' | 'WholesAndParts' | 'FractionFusionLab' | 'GreatComparison' | 'EquivalentEngine' | 'NumeratorKnight' | 'DenominatorDuel' | 'FractionSorter' | 'TimeTeller' | 'IntervalInbox' | 'GramGramScale' | 'RulerRun' | 'PerimeterPatrol';
 };
 
 export type Chapter = {
@@ -130,7 +130,7 @@ export const syllabus: Chapter[] = [
       { id: '1', title: 'Perimeter Patrol', description: 'Deploying a "Security Fence" around a sector by calculating the total distance around the edge.', simulationComponent: 'PerimeterPatrol'},
       { id: '2', title: 'Area Architect', description: 'Tile a floor with square units to find the total space covered.', simulationComponent: 'AreaArchitect' },
       { id: '3', title: 'L-Shape Lab', description: 'Break complex shapes into two rectangles to find the total area.', simulationComponent: 'DistributiveLaser' },
-      { id: '4', title: 'Same Perimeter, Different Area', description: 'A "Sandbox" game where you try to make the largest area with 20m of fence.' },
+      { id: '4', title: 'Same Perimeter, Different Area', description: 'An "Optimization Mission" to build the most efficient enclosure.', simulationComponent: 'AreaOptimizer' },
       { id: '5', title: 'The Unknown Side', description: 'If you know the Area is 20 and the length is 5, "Hack" the system to find the width.' },
     ],
   },
