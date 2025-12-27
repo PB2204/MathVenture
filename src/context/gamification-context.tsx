@@ -20,6 +20,7 @@ type GamificationContextType = {
   addXp: (amount: number) => void;
   logs: Log[];
   addLog: (logEntry: Omit<Log, 'id' | 'timestamp'>) => void;
+  deleteLogs: (ids: number[]) => void;
   xpInLevel: number;
   levelProgress: number;
   isLevelingUp: boolean;
@@ -99,6 +100,14 @@ export function GamificationProvider({ children }: { children: React.ReactNode }
     });
   }, []);
 
+  const deleteLogs = useCallback((ids: number[]) => {
+    setLogs(prevLogs => {
+      const newLogs = prevLogs.filter(log => !ids.includes(log.id));
+      saveLogs(newLogs);
+      return newLogs;
+    });
+  }, []);
+
   const value = useMemo(() => {
     const xpInLevel = xp % XP_PER_LEVEL;
     const levelProgress = (xpInLevel / XP_PER_LEVEL) * 100;
@@ -109,12 +118,13 @@ export function GamificationProvider({ children }: { children: React.ReactNode }
       addXp,
       logs,
       addLog,
+      deleteLogs,
       xpInLevel,
       levelProgress,
       isLevelingUp,
       setIsLevelingUp,
     };
-  }, [xp, level, addXp, logs, addLog, isLevelingUp]);
+  }, [xp, level, addXp, logs, addLog, deleteLogs, isLevelingUp]);
 
   return <GamificationContext.Provider value={value}>{children}</GamificationContext.Provider>;
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { type Log } from '@/context/gamification-context';
+import { type Log, useGamification } from '@/context/gamification-context';
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 
@@ -13,6 +13,7 @@ type HistoryLogProps = {
 
 export const HistoryLog = ({ logs, isOpen, onClose }: HistoryLogProps) => {
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
+  const { deleteLogs } = useGamification();
 
   const toggleSelect = (id: number) => {
     setSelectedIds(prev => 
@@ -28,6 +29,12 @@ export const HistoryLog = ({ logs, isOpen, onClose }: HistoryLogProps) => {
     }
   };
   
+  const handleDelete = () => {
+    if (selectedIds.length === 0) return;
+    deleteLogs(selectedIds);
+    setSelectedIds([]); // Clear selection after deleting
+  };
+
   const handleExportPdf = () => {
     const doc = new jsPDF();
     const tableData = logs
@@ -105,7 +112,11 @@ export const HistoryLog = ({ logs, isOpen, onClose }: HistoryLogProps) => {
             >
               EXPORT PDF
             </button>
-            <button className="px-3 py-2 bg-gray-800 text-red-500 rounded text-xs border border-red-900 disabled:bg-gray-900 disabled:text-gray-600" disabled={selectedIds.length === 0}>
+            <button
+              onClick={handleDelete}
+              className="px-3 py-2 bg-gray-800 text-red-500 rounded text-xs border border-red-900 hover:bg-red-900/50 disabled:bg-gray-900 disabled:text-gray-600 disabled:cursor-not-allowed"
+              disabled={selectedIds.length === 0}
+            >
               DELETE
             </button>
             <button
