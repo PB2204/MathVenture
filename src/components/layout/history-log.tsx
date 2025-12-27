@@ -1,14 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-
-type Log = {
-  id: number;
-  chapter: string;
-  question: string;
-  userAnswer: string;
-  timestamp: string;
-}
+import { type Log } from '@/context/gamification-context';
 
 type HistoryLogProps = {
   logs: Log[];
@@ -84,7 +77,9 @@ export const HistoryLog = ({ logs, isOpen, onClose }: HistoryLogProps) => {
                 <span>{log.timestamp}</span>
               </div>
               <p className="text-white font-bold mb-1 line-clamp-2">{log.question}</p>
-              <p className="text-green-400 text-sm">Result: {log.userAnswer}</p>
+              <p className={log.isCorrect ? 'text-green-400 text-sm' : 'text-red-400 text-sm'}>
+                Answer: {log.userAnswer}
+              </p>
             </div>
           ))}
         </div>

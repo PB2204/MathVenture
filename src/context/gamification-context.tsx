@@ -1,14 +1,25 @@
 'use client';
 
 import React, { createContext, useContext, useState, useMemo, useEffect, useCallback } from 'react';
-import { useToast } from '@/hooks/use-toast';
 
 const XP_PER_LEVEL = 500;
+
+export type Log = {
+  id: number;
+  chapter: string;
+  lesson: string;
+  question: string;
+  userAnswer: string;
+  isCorrect: boolean;
+  timestamp: string;
+};
 
 type GamificationContextType = {
   xp: number;
   level: number;
   addXp: (amount: number) => void;
+  logs: Log[];
+  addLog: (logEntry: Omit<Log, 'id' | 'timestamp'>) => void;
   xpInLevel: number;
   levelProgress: number;
   isLevelingUp: boolean;
@@ -19,8 +30,8 @@ const GamificationContext = createContext<GamificationContextType | undefined>(u
 
 export function GamificationProvider({ children }: { children: React.ReactNode }) {
   const [xp, setXp] = useState(0);
+  const [logs, setLogs] = useState<Log[]>([]);
   const [isLevelingUp, setIsLevelingUp] = useState(false);
-  const { toast } = useToast();
 
   useEffect(() => {
     try {
@@ -28,8 +39,12 @@ export function GamificationProvider({ children }: { children: React.ReactNode }
       if (savedXp) {
         setXp(JSON.parse(savedXp));
       }
+      const savedLogs = localStorage.getItem('mathventure-logs');
+      if (savedLogs) {
+        setLogs(JSON.parse(savedLogs));
+      }
     } catch (error) {
-      console.error("Could not load XP from localStorage", error);
+      console.error("Could not load data from localStorage", error);
     }
   }, []);
 
@@ -38,6 +53,14 @@ export function GamificationProvider({ children }: { children: React.ReactNode }
       localStorage.setItem('mathventure-xp', JSON.stringify(newXp));
     } catch (error) {
       console.error("Could not save XP to localStorage", error);
+    }
+  };
+
+  const saveLogs = (newLogs: Log[]) => {
+    try {
+      localStorage.setItem('mathventure-logs', JSON.stringify(newLogs));
+    } catch (error) {
+      console.error("Could not save logs to localStorage", error);
     }
   };
   
@@ -56,6 +79,25 @@ export function GamificationProvider({ children }: { children: React.ReactNode }
     saveXp(newXp);
   }, [xp]);
 
+  const addLog = useCallback((logEntry: Omit<Log, 'id' | 'timestamp'>) => {
+    setLogs(prevLogs => {
+      const newLog: Log = {
+        ...logEntry,
+        id: Date.now() + Math.random(),
+        timestamp: new Date().toLocaleString('en-US', { 
+            year: 'numeric', 
+            month: 'short', 
+            day: 'numeric', 
+            hour: 'numeric', 
+            minute: '2-digit',
+            hour12: true 
+        }),
+      };
+      const newLogs = [newLog, ...prevLogs];
+      saveLogs(newLogs);
+      return newLogs;
+    });
+  }, []);
 
   const value = useMemo(() => {
     const xpInLevel = xp % XP_PER_LEVEL;
@@ -65,12 +107,14 @@ export function GamificationProvider({ children }: { children: React.ReactNode }
       xp,
       level,
       addXp,
+      logs,
+      addLog,
       xpInLevel,
       levelProgress,
       isLevelingUp,
       setIsLevelingUp,
     };
-  }, [xp, level, addXp, isLevelingUp]);
+  }, [xp, level, addXp, logs, addLog, isLevelingUp]);
 
   return <GamificationContext.Provider value={value}>{children}</GamificationContext.Provider>;
 }
