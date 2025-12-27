@@ -142,7 +142,7 @@ export const syllabus: Chapter[] = [
       { id: '2', title: 'Angle Aim', description: 'Calibrate a "Laser Sight" by identifying the intensity of its angles.', simulationComponent: 'AngleAim' },
       { id: '3', title: 'Quadrilateral Quest', description: 'Identify a shape as a Square, Rhombus, or Trapezoid based on its "Traits".', simulationComponent: 'QuadrilateralQuest' },
       { id: '4', title: 'Triangle Tracker', description: 'Categorize triangles by their sides and angles.', simulationComponent: 'TriangleTracker' },
-      { id: '5', 'title': 'Shape Shader', description: 'Divide a shape into equal parts and color them to represent a fraction.' },
+      { id: '5', title: 'Shape Shader', description: 'Divide a shape into equal parts and color them to represent a fraction.', simulationComponent: 'FractionSlicer' },
     ],
   },
 ];
