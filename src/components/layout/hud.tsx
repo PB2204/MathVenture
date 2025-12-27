@@ -2,12 +2,13 @@
 
 import { useGamification } from '@/context/gamification-context';
 import { Logo } from './logo';
+import { Clock } from 'lucide-react';
 
 type HudProps = {
-  onMissionMapClick: () => void;
+  onHistoryClick: () => void;
 };
 
-export function Hud({ onMissionMapClick }: HudProps) {
+export function Hud({ onHistoryClick }: HudProps) {
   const { xp, level, xpInLevel, levelProgress } = useGamification();
 
   const XP_PER_LEVEL = 500;
@@ -55,8 +56,9 @@ export function Hud({ onMissionMapClick }: HudProps) {
               </div>
             </div>
           </div>
-          <button onClick={onMissionMapClick} className="px-4 py-1.5 border border-red-600 rounded-full text-[10px] text-red-500 uppercase hover:bg-red-600 hover:text-white transition-all">
-            Mission Map
+          <button onClick={onHistoryClick} className="flex items-center gap-2 px-4 py-1.5 border border-red-600 rounded-full text-[10px] text-red-500 uppercase hover:bg-red-600 hover:text-white transition-all">
+            <Clock className="h-3 w-3" />
+            History Log
           </button>
         </div>
       </div>
