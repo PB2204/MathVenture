@@ -131,7 +131,7 @@ export const syllabus: Chapter[] = [
       { id: '2', title: 'Area Architect', description: 'Tile a floor with square units to find the total space covered.', simulationComponent: 'AreaArchitect' },
       { id: '3', title: 'L-Shape Lab', description: 'Break complex shapes into two rectangles to find the total area.', simulationComponent: 'DistributiveLaser' },
       { id: '4', title: 'Same Perimeter, Different Area', description: 'An "Optimization Mission" to build the most efficient enclosure.', simulationComponent: 'AreaOptimizer' },
-      { id: '5', title: 'The Unknown Side', description: 'If you know the Area is 20 and the length is 5, "Hack" the system to find the width.' },
+      { id: '5', title: 'The Unknown Side', description: 'If you know the Area is 20 and the length is 5, "Hack" the system to find the width.', simulationComponent: 'UnknownVariable' },
     ],
   },
   {
