@@ -65,15 +65,15 @@ export default function FractionFusionLab() {
     if (newFilledAmount === problem.denominator) {
         setFeedback('stabilized');
         addXp(25);
-        setTimeout(startNewProblem, 2500);
     } else if (newFilledAmount > problem.denominator) {
         setFeedback('overloaded');
-        setTimeout(() => {
-            setFilledAmount(0);
-            setFeedback(null);
-        }, 1500);
     }
   };
+
+  const handleReset = () => {
+    setFilledAmount(0);
+    setFeedback(null);
+  }
   
   if (!problem) {
     return <div>Loading...</div>;
@@ -104,8 +104,18 @@ export default function FractionFusionLab() {
             />
           </Card>
            <div className="h-10 text-lg font-bold">
-              {feedback === 'stabilized' && <p className="text-white flex items-center gap-2 animate-pulse"><Check/> CORE STABILIZED</p>}
-              {feedback === 'overloaded' && <p className="text-destructive flex items-center gap-2"><AlertTriangle/> OVERLOAD DETECTED</p>}
+              {feedback === 'stabilized' && (
+                <div className="text-center animate-fade-in-up">
+                  <p className="text-white flex items-center gap-2 animate-pulse"><Check/> CORE STABILIZED</p>
+                  <Button onClick={startNewProblem} className="mt-2">Next Challenge</Button>
+                </div>
+              )}
+              {feedback === 'overloaded' && (
+                <div className="text-center animate-fade-in-up">
+                    <p className="text-destructive flex items-center gap-2"><AlertTriangle/> OVERLOAD DETECTED</p>
+                    <Button onClick={handleReset} variant="destructive" className="mt-2">Reset Chamber</Button>
+                </div>
+              )}
             </div>
         </div>
 
@@ -125,7 +135,7 @@ export default function FractionFusionLab() {
                     </Button>
                 ))}
             </div>
-            <Button onClick={() => setFilledAmount(0)} variant="outline" className="w-full mt-4">
+            <Button onClick={() => setFilledAmount(0)} variant="outline" className="w-full mt-4" disabled={!!feedback}>
                 <RotateCcw className="mr-2"/> Siphon Chamber
             </Button>
         </div>
