@@ -40,6 +40,7 @@ import GreatComparison from './great-comparison';
 import BeakerFiller from './beaker-filler';
 import EquivalentEngine from './equivalent-engine';
 import NumeratorKnight from './numerator-knight';
+import DenominatorDuel from './denominator-duel';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -127,6 +128,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <EquivalentEngine />;
     case 'NumeratorKnight':
       return <NumeratorKnight />;
+    case 'DenominatorDuel':
+      return <DenominatorDuel />;
     default:
       return (
         <div className="flex items-center justify-center h-full min-h-[300px] text-center">

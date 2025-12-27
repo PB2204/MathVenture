@@ -3,7 +3,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'UnitFractionUnit' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown' | 'OrderOfOpsOps' | 'FactFamilyTree' | 'DivisionDash' | 'NumberLineNavigator' | 'WholesAndParts' | 'FractionFusionLab' | 'GreatComparison' | 'EquivalentEngine' | 'NumeratorKnight';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'UnitFractionUnit' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown' | 'OrderOfOpsOps' | 'FactFamilyTree' | 'DivisionDash' | 'NumberLineNavigator' | 'WholesAndParts' | 'FractionFusionLab' | 'GreatComparison' | 'EquivalentEngine' | 'NumeratorKnight' | 'DenominatorDuel';
 };
 
 export type Chapter = {
@@ -108,7 +108,7 @@ export const syllabus: Chapter[] = [
       { id: '1', title: 'The Great Comparison', description: 'Use symbols (<, >, =) to compare two neon fraction bars.', simulationComponent: 'GreatComparison' },
       { id: '2', title: 'Equivalent Engine', description: 'Synchronize two different systems to produce the same energy output.', simulationComponent: 'EquivalentEngine' },
       { id: '3', title: 'Numerator Knight', description: 'Battle fractions that have the same denominator but different numerators.', simulationComponent: 'NumeratorKnight' },
-      { id: '4', title: 'Denominator Duel', description: 'Compare fractions with the same numerator to see which part is actually larger.' },
+      { id: '4', title: 'Denominator Duel', description: 'Compare fractions with the same numerator to see which part is actually larger.', simulationComponent: 'DenominatorDuel' },
       { id: '5', title: 'Fraction Sorter', description: 'Drag five different fractions into the correct order from smallest to largest.' },
     ],
   },
