@@ -43,6 +43,7 @@ import NumeratorKnight from './numerator-knight';
 import DenominatorDuel from './denominator-duel';
 import FractionSorter from './fraction-sorter';
 import TimeTeller from './time-teller';
+import IntervalInbox from './interval-inbox';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -136,6 +137,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <FractionSorter />;
     case 'TimeTeller':
       return <TimeTeller />;
+    case 'IntervalInbox':
+      return <IntervalInbox />;
     default:
       return (
         <div className="flex items-center justify-center h-full min-h-[300px] text-center">
