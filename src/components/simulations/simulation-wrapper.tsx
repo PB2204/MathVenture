@@ -36,6 +36,7 @@ import UnitFractionUnit from './unit-fraction-unit';
 import NumberLineNavigator from './number-line-navigator';
 import WholesAndParts from './wholes-and-parts';
 import FractionFusionLab from './fraction-fusion-lab';
+import GreatComparison from './great-comparison';
 import BeakerFiller from './beaker-filler';
 
 type SimulationWrapperProps = {
@@ -116,6 +117,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <WholesAndParts />;
     case 'FractionFusionLab':
       return <FractionFusionLab />;
+    case 'GreatComparison':
+      return <GreatComparison />;
     case 'BeakerFiller':
       return <BeakerFiller />;
     default:

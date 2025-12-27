@@ -3,7 +3,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'UnitFractionUnit' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown' | 'OrderOfOpsOps' | 'FactFamilyTree' | 'DivisionDash' | 'NumberLineNavigator' | 'WholesAndParts' | 'FractionFusionLab';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'UnitFractionUnit' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown' | 'OrderOfOpsOps' | 'FactFamilyTree' | 'DivisionDash' | 'NumberLineNavigator' | 'WholesAndParts' | 'FractionFusionLab' | 'GreatComparison';
 };
 
 export type Chapter = {
@@ -105,7 +105,7 @@ export const syllabus: Chapter[] = [
     id: '9',
     title: 'Compare Fractions',
     lessons: [
-      { id: '1', title: 'The Great Comparison', description: 'Use symbols (<, >, =) to compare two neon fraction bars.' },
+      { id: '1', title: 'The Great Comparison', description: 'Use symbols (<, >, =) to compare two neon fraction bars.', simulationComponent: 'GreatComparison' },
       { id: '2', title: 'Equivalent Engine', description: 'Find two different fractions (like 1/2 and 2/4) that cover the same area.' },
       { id: '3', title: 'Numerator Knight', description: 'Battle fractions that have the same denominator but different numerators.' },
       { id: '4', title: 'Denominator Duel', description: 'Compare fractions with the same numerator to see which part is actually larger.' },
