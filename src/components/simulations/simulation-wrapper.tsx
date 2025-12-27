@@ -1,3 +1,4 @@
+
 import type { Lesson } from '@/lib/syllabus';
 import ArrayBuilder from './array-builder';
 import RoundingRadar from './rounding-radar';
@@ -34,7 +35,7 @@ import FractionSlicer from './fraction-slicer';
 import UnitFractionUnit from './unit-fraction-unit';
 import NumberLineNavigator from './number-line-navigator';
 import WholesAndParts from './wholes-and-parts';
-import TheWholeMaker from './the-whole-maker';
+import FractionFusionLab from './fraction-fusion-lab';
 import BeakerFiller from './beaker-filler';
 
 type SimulationWrapperProps = {
@@ -113,8 +114,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <NumberLineNavigator />;
     case 'WholesAndParts':
       return <WholesAndParts />;
-    case 'TheWholeMaker':
-      return <TheWholeMaker />;
+    case 'FractionFusionLab':
+      return <FractionFusionLab />;
     case 'BeakerFiller':
       return <BeakerFiller />;
     default:
