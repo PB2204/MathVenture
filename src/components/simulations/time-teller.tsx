@@ -46,64 +46,67 @@ export default function TimeTeller() {
 
   const handleInteraction = (e: React.MouseEvent | React.TouchEvent) => {
     if (!clockRef.current || feedback) return;
-
+  
     const rect = clockRef.current.getBoundingClientRect();
     const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
     const clientY = 'touches' in e ? e.touches[0].clientY : e.clientY;
-
+  
     const x = clientX - rect.left - rect.width / 2;
     const y = clientY - rect.top - rect.height / 2;
-    
+  
     let angle = Math.atan2(y, x) * (180 / Math.PI) + 90;
     if (angle < 0) angle += 360;
+  
+    const minute = Math.round(angle / 6) % 60;
+  
+    // Correctly calculate the hour based on the minute angle
+    // Each hour is 30 degrees. The hour hand also moves slightly based on the minute.
+    const hourValue = (angle / 360) * 12;
+    let hour = Math.floor(hourValue) + 1; // +1 to shift from 0-11 to 1-12
+    if (hour > 12) hour = hour - 12;
+    // A simpler approach for 3rd grade might be to just snap to the nearest hour represented by the angle
+    const preciseHour = Math.floor(angle / 30);
+    hour = preciseHour === 0 ? 12 : preciseHour;
 
-    const newMinute = Math.round(angle / 6);
-    const minute = newMinute === 60 ? 0 : newMinute;
-
-    const hourAngle = (angle / 30) % 12; // 360 / 12 = 30
-    let hour = Math.floor(hourAngle);
-    
-    // Adjust hour based on minute hand position
-    const previousHour = userHour % 12;
-    const currentHourOnDial = Math.floor(angle / 30);
-    
-    // Handle the crossover from 11 to 12 (or 11 to 0)
-    if(userMinute > 50 && minute < 10) {
-        hour = (previousHour === 11) ? 12 : (previousHour + 1);
-    } else if (userMinute < 10 && minute > 50) {
-        hour = (previousHour === 0 || previousHour === 12) ? 11 : previousHour -1;
-    } else {
-        hour = previousHour;
-        const twelveHour = Math.floor(((angle + 15) % 360) / 30);
-        if (twelveHour === 0) {
-          hour = 12;
-        } else {
-          hour = twelveHour
-        }
+    // A better approach is to determine the hour based on minute crossover
+    if (userMinute > 50 && minute < 10) { // Clockwise crossover
+      const nextHour = (userHour % 12) + 1;
+      setUserHour(nextHour);
+    } else if (userMinute < 10 && minute > 50) { // Counter-clockwise crossover
+      let prevHour = userHour - 1;
+      if (prevHour === 0) prevHour = 12;
+      setUserHour(prevHour);
     }
     
     setUserMinute(minute);
-    setUserHour(hour)
   };
   
   const handleMouseDown = (e: React.MouseEvent) => {
+    e.preventDefault();
     setIsDragging(true);
     handleInteraction(e);
   };
   
   const handleMouseMove = (e: React.MouseEvent) => {
-    if (isDragging) handleInteraction(e);
+    if (isDragging) {
+      e.preventDefault();
+      handleInteraction(e);
+    }
   };
 
   const handleMouseUp = () => setIsDragging(false);
 
   const handleTouchStart = (e: React.TouchEvent) => {
+    e.preventDefault();
     setIsDragging(true);
     handleInteraction(e);
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
-    if (isDragging) handleInteraction(e);
+    if (isDragging) {
+      e.preventDefault();
+      handleInteraction(e);
+    }
   };
 
   const handleSubmit = () => {
@@ -123,7 +126,7 @@ export default function TimeTeller() {
   if (!problem) return <div>Loading...</div>;
 
   const minuteDeg = userMinute * 6;
-  const hourDeg = userHour * 30 + userMinute * 0.5;
+  const hourDeg = (userHour % 12) * 30 + userMinute * 0.5;
 
   return (
     <div key={key} className="flex flex-col items-center gap-6 p-4 md:p-8 animate-fade-in-up font-code">
@@ -159,7 +162,7 @@ export default function TimeTeller() {
         <div className="flex-1 flex items-center justify-center">
           <div
             ref={clockRef}
-            className="relative w-72 h-72 md:w-80 md:h-80 bg-black/50 rounded-full border-4 border-primary/30"
+            className="relative w-72 h-72 md:w-80 md:h-80 bg-black/50 rounded-full border-4 border-primary/30 cursor-pointer"
             onMouseDown={handleMouseDown}
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
