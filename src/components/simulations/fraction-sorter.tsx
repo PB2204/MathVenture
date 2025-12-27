@@ -42,7 +42,7 @@ export default function FractionSorter() {
   const [problemFractions, setProblemFractions] = useState<Fraction[]>([]);
   const [sortedFractions, setSortedFractions] = useState<Fraction[]>([]);
   const [unsortedFractions, setUnsortedFractions] = useState<Fraction[]>([]);
-  const [incorrectSelection, setIncorrectSelection] = useState<string | null>(null);
+  const [validationStatus, setValidationStatus] = useState<( 'correct' | 'incorrect' | 'idle')[]>([]);
 
   const { addXp } = useGamification();
   const [key, setKey] = useState(Date.now());
@@ -53,7 +53,7 @@ export default function FractionSorter() {
     setProblemFractions(newFractions);
     setUnsortedFractions([...newFractions].sort(() => Math.random() - 0.5));
     setSortedFractions([]);
-    setIncorrectSelection(null);
+    setValidationStatus([]);
     setIsComplete(false);
     setKey(Date.now());
   }, []);
@@ -66,23 +66,49 @@ export default function FractionSorter() {
     return [...problemFractions].sort((a, b) => a.val - b.val);
   }, [problemFractions]);
 
-  const handleSelect = (fraction: Fraction) => {
-    if (isComplete) return;
+  const handleDragStart = (e: React.DragEvent<HTMLDivElement>, fraction: Fraction) => {
+    e.dataTransfer.setData("fractionId", fraction.id);
+  };
 
-    const nextCorrectFraction = correctSortedOrder[sortedFractions.length];
-    
-    if (fraction.id === nextCorrectFraction.id) {
-      setSortedFractions(prev => [...prev, fraction]);
-      setUnsortedFractions(prev => prev.filter(f => f.id !== fraction.id));
-      setIncorrectSelection(null);
-      
-      if (sortedFractions.length + 1 === correctSortedOrder.length) {
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    const fractionId = e.dataTransfer.getData("fractionId");
+    const droppedFraction = unsortedFractions.find(f => f.id === fractionId);
+    if (droppedFraction) {
+      setSortedFractions(prev => [...prev, droppedFraction]);
+      setUnsortedFractions(prev => prev.filter(f => f.id !== fractionId));
+      setValidationStatus([]);
+    }
+  };
+  
+  const handleValidate = () => {
+    const newStatus: ('correct' | 'incorrect' | 'idle')[] = [];
+    let allCorrect = true;
+    const newSortedFractions: Fraction[] = [];
+    const newUnsortedFractions = [...unsortedFractions];
+
+    sortedFractions.forEach((frac, index) => {
+        if(frac.id === correctSortedOrder[index].id) {
+            newStatus.push('correct');
+            newSortedFractions.push(frac);
+        } else {
+            newStatus.push('incorrect');
+            newUnsortedFractions.push(frac);
+            allCorrect = false;
+        }
+    });
+
+    setValidationStatus(newStatus);
+
+    if (allCorrect) {
         setIsComplete(true);
         addXp(30);
-      }
     } else {
-      setIncorrectSelection(fraction.id);
-      setTimeout(() => setIncorrectSelection(null), 500);
+        setTimeout(() => {
+            setSortedFractions(newSortedFractions);
+            setUnsortedFractions(newUnsortedFractions.sort(() => Math.random() - 0.5));
+            setValidationStatus([]);
+        }, 1500);
     }
   };
 
@@ -94,45 +120,48 @@ export default function FractionSorter() {
     <div key={key} className="flex flex-col items-center gap-6 p-4 md:p-8 animate-fade-in-up font-code">
       <div className="text-center">
         <h2 className="text-xl font-bold text-primary tracking-widest uppercase">Data Defragmentation</h2>
-        <p className="text-muted-foreground">Re-order the data shards from least to greatest.</p>
+        <p className="text-muted-foreground">Drag the shards to the rack to sort them from least to greatest.</p>
       </div>
 
       {/* Sorted Rack */}
-      <div className="w-full max-w-4xl p-4 bg-secondary/20 border-2 border-primary/20 rounded-lg min-h-[100px]">
+      <div 
+        onDrop={handleDrop}
+        onDragOver={(e) => e.preventDefault()}
+        className="w-full max-w-4xl p-4 bg-secondary/20 border-2 border-dashed border-primary/20 rounded-lg min-h-[160px]"
+      >
         <h3 className="text-center text-cyan-400 mb-2">Sequence Rack</h3>
-        <div className="flex justify-center items-center gap-4">
-            {correctSortedOrder.map((_, index) => {
-                const sortedItem = sortedFractions[index];
+        <div className="flex justify-center items-center gap-4 flex-wrap">
+            {sortedFractions.map((sortedItem, index) => {
+                const status = validationStatus[index];
                 return (
-                    <Card key={index} className={cn(
+                    <Card key={sortedItem.id} className={cn(
                         "w-28 h-28 flex items-center justify-center transition-all",
-                        sortedItem ? "bg-cyan-950/50 border-cyan-500" : "bg-black/30 border-dashed border-primary/30"
+                        status === 'correct' && "bg-green-950/50 border-green-500 shadow-[0_0_15px_#39FF14]",
+                        status === 'incorrect' && "bg-red-950/50 border-red-500 animate-shake",
+                        status !== 'incorrect' && "bg-cyan-950/50 border-cyan-500",
                     )}>
-                        {sortedItem && (
-                            <div className="flex flex-col items-center gap-2 p-2">
-                                <span className="text-3xl font-bold text-white animate-fade-in-down">{sortedItem.n}/{sortedItem.d}</span>
-                                <FractionBar n={sortedItem.n} d={sortedItem.d} />
-                             </div>
-                        )}
+                       <div className="flex flex-col items-center gap-2 p-2">
+                            <span className="text-3xl font-bold text-white">{sortedItem.n}/{sortedItem.d}</span>
+                            <FractionBar n={sortedItem.n} d={sortedItem.d} />
+                         </div>
                     </Card>
                 )
             })}
+             {sortedFractions.length < 5 && <div className="w-28 h-28"/>}
         </div>
       </div>
 
       {/* Unsorted Fragments */}
       {!isComplete && (
-        <div className="w-full max-w-4xl p-4 min-h-[140px]">
+        <div className="w-full max-w-4xl p-4 min-h-[160px]">
             <h3 className="text-center text-red-400 mb-4">Unsorted Fragments</h3>
             <div className="flex justify-center flex-wrap items-center gap-4">
                 {unsortedFractions.map(frac => (
                     <Card 
                         key={frac.id}
-                        onClick={() => handleSelect(frac)}
-                        className={cn(
-                            "w-28 h-28 flex items-center justify-center bg-secondary/50 border-2 border-red-500/50 cursor-pointer hover:scale-110 hover:border-red-400 transition-all",
-                            incorrectSelection === frac.id && "animate-shake"
-                        )}
+                        draggable
+                        onDragStart={(e) => handleDragStart(e, frac)}
+                        className="w-28 h-28 flex items-center justify-center bg-secondary/50 border-2 border-red-500/50 cursor-grab active:cursor-grabbing hover:scale-110 hover:border-red-400 transition-all"
                     >
                         <div className="flex flex-col items-center gap-2 p-2">
                             <span className="text-3xl font-bold text-white">{frac.n}/{frac.d}</span>
@@ -144,7 +173,10 @@ export default function FractionSorter() {
         </div>
       )}
       
-      <div className="h-20 mt-4">
+      <div className="h-20 mt-4 flex items-center justify-center">
+        {unsortedFractions.length === 0 && !isComplete && (
+            <Button onClick={handleValidate} size="lg">Validate Sequence</Button>
+        )}
         {isComplete && (
              <div className="flex flex-col items-center gap-4 text-center animate-fade-in-up">
                 <p className="text-2xl text-green-400 font-bold flex items-center gap-2"><Check /> System Optimized!</p>
@@ -166,3 +198,4 @@ export default function FractionSorter() {
     </div>
   );
 }
+
