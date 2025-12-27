@@ -47,6 +47,7 @@ import LiquidLab from './liquid-lab';
 import GramGramScale from './gram-gram-scale';
 import RulerRun from './ruler-run';
 import PerimeterPatrol from './perimeter-patrol';
+import AreaArchitect from './area-architect';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -148,6 +149,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <RulerRun />;
     case 'PerimeterPatrol':
       return <PerimeterPatrol />;
+    case 'AreaArchitect':
+      return <AreaArchitect />;
     default:
       return (
         <div className="flex items-center justify-center h-full min-h-[300px] text-center">
