@@ -7,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, Loader, RefreshCw, Box, Circle } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type ModelType = 'area' | 'set';
 type Option = {
@@ -82,11 +83,16 @@ const SetModel = ({ n, d }: { n: number, d: number }) => (
     </div>
 );
 
-export default function WholesAndParts() {
+type WholesAndPartsProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function WholesAndParts({ lesson, chapter }: WholesAndPartsProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [selectedOption, setSelectedOption] = useState<Option | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const startNewProblem = useCallback(() => {
@@ -104,6 +110,14 @@ export default function WholesAndParts() {
     if (feedback || !problem) return;
     
     setSelectedOption(option);
+    
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Find the model for ${problem.target.numerator}/${problem.target.denominator}`,
+        userAnswer: `Model of ${option.numerator}/${option.denominator}`,
+        isCorrect: option.isCorrect,
+    });
 
     if (option.isCorrect) {
       setFeedback('correct');
@@ -181,4 +195,3 @@ export default function WholesAndParts() {
     </div>
   );
 }
-

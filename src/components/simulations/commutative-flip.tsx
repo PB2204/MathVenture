@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useCallback, useEffect } from 'react';
@@ -5,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { RefreshCw, X, Zap, Check } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Problem = {
   rows: number;
@@ -37,11 +39,16 @@ const ArrayGrid = ({ rows, cols }: { rows: number; cols: number }) => (
   </div>
 );
 
-export default function CommutativeFlip() {
+type CommutativeFlipProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function CommutativeFlip({ lesson, chapter }: CommutativeFlipProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [stage, setStage] = useState<'initial' | 'flipped' | 'confirmed'>('initial');
   const [key, setKey] = useState(Date.now());
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
 
   const startNewProblem = useCallback(() => {
     setProblem(generateProblem());
@@ -58,8 +65,16 @@ export default function CommutativeFlip() {
   };
 
   const handleConfirm = () => {
+    if (!problem) return;
     setStage('confirmed');
     addXp(15);
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Is ${problem.rows}x${problem.cols} the same as ${problem.cols}x${problem.rows}?`,
+        userAnswer: 'Confirmed',
+        isCorrect: true,
+    });
   };
 
   if (!problem) {

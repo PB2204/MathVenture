@@ -7,6 +7,7 @@ import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, Loader, RefreshCw, ScanEye } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Fraction = {
   n: number; // numerator
@@ -69,12 +70,17 @@ const FractionBar = ({ n, d, colorClass }: { n: number; d: number; colorClass: s
     </div>
 );
 
-export default function GreatComparison() {
+type GreatComparisonProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function GreatComparison({ lesson, chapter }: GreatComparisonProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [selectedOperator, setSelectedOperator] = useState<string | null>(null);
   const [showVisualizer, setShowVisualizer] = useState(false);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const startNewProblem = useCallback(() => {
@@ -93,8 +99,16 @@ export default function GreatComparison() {
     if (feedback || !problem) return;
     
     setSelectedOperator(operator);
+    const isCorrect = operator === problem.correctOperator;
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Compare ${problem.f1.n}/${problem.f1.d} and ${problem.f2.n}/${problem.f2.d}`,
+        userAnswer: operator,
+        isCorrect,
+    });
 
-    if (operator === problem.correctOperator) {
+    if (isCorrect) {
       setFeedback('correct');
       addXp(15);
       setTimeout(startNewProblem, 1200);

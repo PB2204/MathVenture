@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
@@ -7,6 +8,7 @@ import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { RefreshCw, X, Link, Check, Loader, Equal } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Problem = {
   f1: number;
@@ -54,10 +56,15 @@ const EquationStep = ({
   </div>
 );
 
-export default function AssociativeLink() {
+type AssociativeLinkProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function AssociativeLink({ lesson, chapter }: AssociativeLinkProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [key, setKey] = useState(Date.now());
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
 
   const [part1Input, setPart1Input] = useState('');
   const [total1Input, setTotal1Input] = useState('');
@@ -107,8 +114,17 @@ export default function AssociativeLink() {
   }, [part1Input, total1Input, part2Input, total2Input]);
 
   const handleVerify = () => {
+    if (!problem) return;
     setShowFeedback(true);
     const allCorrect = Object.values(checks).every(Boolean);
+
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Solve (${problem.f1}x${problem.f2})x${problem.f3} and ${problem.f1}x(${problem.f2}x${problem.f3})`,
+        userAnswer: `(${part1Input})x${problem.f3}=${total1Input}, ${problem.f1}x(${part2Input})=${total2Input}`,
+        isCorrect: allCorrect,
+    });
 
     if (allCorrect) {
       addXp(30);

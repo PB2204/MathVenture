@@ -7,6 +7,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, RefreshCw } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 const DENOMINATORS = [2, 3, 4, 5, 6, 8];
 
@@ -22,11 +23,16 @@ const generateProblem = (): Problem => {
   };
 };
 
-export default function ShapeShader() {
+type ShapeShaderProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function ShapeShader({ lesson, chapter }: ShapeShaderProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [shadedParts, setShadedParts] = useState<number[]>([]);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const startNewProblem = useCallback(() => {
@@ -52,7 +58,17 @@ export default function ShapeShader() {
 
   const handleVerify = () => {
     if (!problem) return;
-    if (shadedParts.length === problem.fraction.n) {
+    const isCorrect = shadedParts.length === problem.fraction.n;
+
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Shade ${problem.fraction.n}/${problem.fraction.d} of the shape.`,
+        userAnswer: `${shadedParts.length}/${problem.fraction.d}`,
+        isCorrect,
+    });
+    
+    if (isCorrect) {
       setFeedback('correct');
       addXp(20);
       setTimeout(startNewProblem, 2000);

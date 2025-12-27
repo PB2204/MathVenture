@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
@@ -6,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, RefreshCw, XIcon } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 const MIN_VALUE = 10;
 const MAX_VALUE = 15;
@@ -30,12 +32,16 @@ const countOccurrences = (data: number[]) => {
     return counts;
 };
 
+type LinePlotLaserProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
 
-export default function LinePlotLaser() {
+export default function LinePlotLaser({ lesson, chapter }: LinePlotLaserProps) {
   const [measurementData, setMeasurementData] = useState<number[]>([]);
   const [userPlot, setUserPlot] = useState<{ [key: number]: number }>({});
   const [key, setKey] = useState(0);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
 
   const targetPlot = useMemo(() => countOccurrences(measurementData), [measurementData]);
 
@@ -64,8 +70,18 @@ export default function LinePlotLaser() {
     if (currentCount < targetCount) {
         const newPlot = {...userPlot, [value]: currentCount + 1};
         setUserPlot(newPlot);
+        
+        const isStackComplete = newPlot[value] === targetCount;
 
-        if(newPlot[value] === targetCount) {
+        addLog({
+            chapter: chapter.title,
+            lesson: lesson.title,
+            question: `Plot the data point for ${value}. Stack height should be ${targetCount}.`,
+            userAnswer: `Clicked to height ${newPlot[value]}`,
+            isCorrect: isStackComplete,
+        });
+
+        if(isStackComplete) {
             addXp(5 * targetCount); // Give XP for completing a stack
         }
     }

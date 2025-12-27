@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
@@ -7,6 +8,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, RefreshCw, Loader, AlertTriangle, Bomb, BrainCircuit, Equal } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Operation = '+' | '-' | 'x' | '÷';
 type Problem = {
@@ -18,6 +20,7 @@ type Problem = {
   parentheses: 'first' | 'last';
   intermediateAnswer: number;
   finalAnswer: number;
+  expression: string;
 };
 
 const generateProblem = (): Problem => {
@@ -32,13 +35,16 @@ const generateProblem = (): Problem => {
 
   let intermediateAnswer: number;
   let finalAnswer: number;
+  let expression: string;
 
   if (parentheses === 'first') {
       intermediateAnswer = op1 === '+' ? p1 + p2 : p1 - p2;
       finalAnswer = op2 === 'x' ? intermediateAnswer * p3 : intermediateAnswer / p3;
+      expression = `(${p1} ${op1} ${p2}) ${op2} ${p3}`;
   } else { // 'last'
       intermediateAnswer = op2 === 'x' ? p2 * p3 : p2 / p3;
       finalAnswer = op1 === '+' ? p1 + intermediateAnswer : p1 - intermediateAnswer;
+      expression = `${p1} ${op1} (${p2} ${op2} ${p3})`;
   }
 
   // Ensure final answer is a positive integer
@@ -46,17 +52,21 @@ const generateProblem = (): Problem => {
       return generateProblem();
   }
 
-  return { p1, p2, p3, op1, op2, parentheses, intermediateAnswer, finalAnswer };
+  return { p1, p2, p3, op1, op2, parentheses, intermediateAnswer, finalAnswer, expression };
 };
 
+type OrderOfOpsOpsProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
 
-export default function OrderOfOpsOps() {
+export default function OrderOfOpsOps({ lesson, chapter }: OrderOfOpsOpsProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [step, setStep] = useState(0); // 0: select part, 1: solve part, 2: solve final, 3: complete
   const [userInput, setUserInput] = useState('');
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [key, setKey] = useState(Date.now());
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
 
   const startNewProblem = useCallback(() => {
     setProblem(generateProblem());
@@ -72,12 +82,19 @@ export default function OrderOfOpsOps() {
 
   const handlePartSelect = (selectedPart: 'first' | 'last') => {
     if (step !== 0 || !problem) return;
-
-    if (selectedPart === problem.parentheses) {
+    const isCorrect = selectedPart === problem.parentheses;
+    if (isCorrect) {
       setStep(1);
       addXp(5);
     } else {
       setFeedback('incorrect');
+      addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Which part of ${problem.expression} to solve first?`,
+        userAnswer: `The ${selectedPart} part`,
+        isCorrect: false,
+      });
       setTimeout(() => setFeedback(null), 1200);
     }
   };
@@ -99,6 +116,13 @@ export default function OrderOfOpsOps() {
   const handleFinalSubmit = () => {
     if (step !== 2 || !problem) return;
     const isCorrect = parseInt(userInput) === problem.finalAnswer;
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Solve: ${problem.expression}`,
+        userAnswer: `${problem.intermediateAnswer} -> ${userInput}`,
+        isCorrect,
+    });
     if(isCorrect) {
         addXp(15);
         setStep(3);

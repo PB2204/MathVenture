@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useCallback, useEffect, useMemo } from 'react';
@@ -7,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, Loader, RefreshCw, Zap, Divide } from 'lucide-react';
 import { useParams } from 'next/navigation';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 const ELITE_FACTORS = [3, 4, 6, 7, 8, 9, 11, 12];
 const OTHER_FACTORS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
@@ -96,12 +98,17 @@ const generateDivisionProblem = (): Omit<DivisionProblem, 'type'> => {
     }
 }
 
-export default function FactFire() {
+type FactFireProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function FactFire({ lesson, chapter }: FactFireProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [streak, setStreak] = useState(0);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
   const params = useParams();
   const lessonId = params.lessonId;
@@ -129,14 +136,25 @@ export default function FactFire() {
     
     let answerValue: number;
     let isCorrect: boolean;
+    let userAnswerText: string;
 
     if (typeof option === 'number') { // Multiplication mode
         answerValue = option;
         isCorrect = option === problem.answer;
+        userAnswerText = `${option}`;
     } else { // Division mode
         answerValue = option.dividend;
         isCorrect = option.isCorrect;
+        userAnswerText = `${option.dividend} ÷ ${option.divisor}`;
     }
+
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: problem.text,
+        userAnswer: userAnswerText,
+        isCorrect,
+    });
     
     setSelectedAnswer(answerValue);
     

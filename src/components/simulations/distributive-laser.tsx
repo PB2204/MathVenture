@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Zap, Plus, Equal, Check, X, RefreshCw, Loader, Slice } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Problem = {
   factor1: number;
@@ -22,7 +23,12 @@ const generateProblem = (): Problem => {
   return { factor1, factor2, product };
 };
 
-export default function DistributiveLaser() {
+type DistributiveLaserProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function DistributiveLaser({ lesson, chapter }: DistributiveLaserProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [breakdown1, setBreakdown1] = useState('');
   const [breakdown2, setBreakdown2] = useState('');
@@ -30,7 +36,7 @@ export default function DistributiveLaser() {
   const [part2, setPart2] = useState('');
   const [total, setTotal] = useState('');
   const [step, setStep] = useState(0); // 0: breakdown, 1: parts, 2: total, 3: complete
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const startNewProblem = useCallback(() => {
@@ -73,7 +79,17 @@ export default function DistributiveLaser() {
   const checkTotal = () => {
     if (!problem || !isBreakdownCorrect) return;
     const correctTotal = (parseInt(breakdown1) * problem.factor2) + (parseInt(breakdown2) * problem.factor2);
-    if (parseInt(total) === correctTotal) {
+    const isCorrect = parseInt(total) === correctTotal;
+    
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Solve ${problem.factor1} x ${problem.factor2} using the distributive property.`,
+        userAnswer: `(${breakdown1}x${problem.factor2})+(${breakdown2}x${problem.factor2}) = ${part1}+${part2} = ${total}`,
+        isCorrect,
+    });
+
+    if (isCorrect) {
       addXp(15);
       setStep(3);
     }

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
@@ -8,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, Loader2, RefreshCw, Terminal, Eye, MessageSquareWarning } from 'lucide-react';
 import { useTypewriter } from '@/hooks/use-typewriter';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 
 const CATEGORIES = ['Red', 'Blue', 'Green', 'Yellow'];
@@ -103,11 +105,16 @@ const TallyMarks = ({ count, color }: { count: number, color: string }) => {
     );
   };
 
-export default function DataDetective() {
+type DataDetectiveProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function DataDetective({ lesson, chapter }: DataDetectiveProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [userInput, setUserInput] = useState('');
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(0);
 
   const displayedQuestion = useTypewriter(problem?.question || '', 40);
@@ -130,7 +137,17 @@ export default function DataDetective() {
     const userAnswer = parseInt(userInput, 10);
     if (isNaN(userAnswer)) return;
 
-    if (userAnswer === problem.answer) {
+    const isCorrect = userAnswer === problem.answer;
+
+    addLog({
+      chapter: chapter.title,
+      lesson: lesson.title,
+      question: problem.question,
+      userAnswer: userInput,
+      isCorrect,
+    });
+    
+    if (isCorrect) {
       setFeedback('correct');
       addXp(20);
     } else {

@@ -7,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { RefreshCw, Maximize } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Rectangle = {
   id: number;
@@ -110,12 +111,17 @@ const RectangleVisual = ({
   </Card>
 );
 
-export default function AreaOptimizer() {
+type AreaOptimizerProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function AreaOptimizer({ lesson, chapter }: AreaOptimizerProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [key, setKey] = useState(Date.now());
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
 
   const startNewProblem = useCallback(() => {
     setProblem(generateProblem());
@@ -132,7 +138,17 @@ export default function AreaOptimizer() {
       if (feedback || !problem) return;
 
       setSelectedId(id);
-      if(id === problem.correctChoice) {
+      const isCorrect = id === problem.correctChoice;
+
+      addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Which has the largest ${problem.questionType}? A: ${problem.rectA.width}x${problem.rectA.height} or B: ${problem.rectB.width}x${problem.rectB.height}`,
+        userAnswer: id === 1 ? 'A' : 'B',
+        isCorrect,
+      });
+      
+      if(isCorrect) {
           setFeedback('correct');
           addXp(15);
       } else {

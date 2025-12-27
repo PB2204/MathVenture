@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
@@ -6,6 +7,7 @@ import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, RefreshCw, X, MapPin } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Problem = {
   numerator: number;
@@ -20,12 +22,17 @@ const generateProblem = (): Problem => {
   return { numerator, denominator };
 };
 
-export default function NumberLineNavigator() {
+type NumberLineNavigatorProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function NumberLineNavigator({ lesson, chapter }: NumberLineNavigatorProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [selectedTick, setSelectedTick] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [key, setKey] = useState(Date.now());
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
 
   const startNewProblem = useCallback(() => {
     setProblem(generateProblem());
@@ -42,7 +49,16 @@ export default function NumberLineNavigator() {
     if (feedback || !problem) return;
 
     setSelectedTick(numerator);
-    if (numerator === problem.numerator) {
+    const isCorrect = numerator === problem.numerator;
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Locate ${problem.numerator}/${problem.denominator} on the number line.`,
+        userAnswer: `${numerator}/${problem.denominator}`,
+        isCorrect,
+    });
+    
+    if (isCorrect) {
       setFeedback('correct');
       addXp(15);
       setTimeout(startNewProblem, 2000);

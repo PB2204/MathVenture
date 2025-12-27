@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
@@ -7,6 +8,7 @@ import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, Divide, Loader, RefreshCw, Zap, Link2 } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Problem = {
   f1: number;
@@ -35,11 +37,16 @@ const parseEquation = (input: string): { n1: number, n2: number, n3: number, op:
     return null;
 }
 
-export default function FactFamilyTree() {
+type FactFamilyTreeProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function FactFamilyTree({ lesson, chapter }: FactFamilyTreeProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [inputs, setInputs] = useState<string[]>(['', '', '', '']);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
   const [isComplete, setIsComplete] = useState(false);
 
@@ -109,6 +116,14 @@ export default function FactFamilyTree() {
     ]
 
     const isCorrect = userFacts.size === 4 && correctFacts.every(fact => userFacts.has(fact));
+
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Fact family for ${problem.f1}, ${problem.f2}, ${problem.product}`,
+        userAnswer: inputs.join(', '),
+        isCorrect,
+    });
 
     if (isCorrect) {
       setFeedback('correct');

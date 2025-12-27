@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useCallback, useEffect, useMemo } from 'react';
@@ -7,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, Loader, RefreshCw, Divide, Zap, Rocket } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 const DIVISORS = [3, 4, 6, 7, 8, 9];
 const RACE_LENGTH = 100;
@@ -27,11 +29,16 @@ const generateProblem = (): Problem => {
 const PlayerIcon = () => <Rocket className="w-10 h-10 text-cyan-400 transform -rotate-90" style={{filter: 'drop-shadow(0 0 8px #00FFFF)'}} />;
 const OpponentIcon = () => <div className="w-8 h-8 bg-red-600 rounded-full shadow-[0_0_12px_#ff0000] animate-pulse" />;
 
-export default function DivisionDash() {
+type DivisionDashProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function DivisionDash({ lesson, chapter }: DivisionDashProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [userInput, setUserInput] = useState('');
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
   const [gameState, setGameState] = useState<'countdown' | 'racing' | 'finished'>('countdown');
 
@@ -84,6 +91,14 @@ export default function DivisionDash() {
 
     const isCorrect = parseInt(userInput) === problem.answer;
     
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Solve ${problem.dividend} ÷ ${problem.divisor}`,
+        userAnswer: userInput,
+        isCorrect,
+    });
+
     if (isCorrect) {
       setFeedback('correct');
       addXp(5 + streak * 2);

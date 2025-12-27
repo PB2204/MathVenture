@@ -7,6 +7,7 @@ import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, RefreshCw, Loader } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type AngleType = 'acute' | 'right' | 'obtuse';
 type Point = { x: number; y: number };
@@ -67,11 +68,16 @@ const generateProblem = (): Problem => {
   return { shape, targetAngle };
 };
 
-export default function AngleAim() {
+type AngleAimProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function AngleAim({ lesson, chapter }: AngleAimProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [userChoice, setUserChoice] = useState<AngleType | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const startNewProblem = useCallback(() => {
@@ -89,8 +95,17 @@ export default function AngleAim() {
     if (!problem || feedback) return;
 
     setUserChoice(guess);
+    const isCorrect = problem.targetAngle.type === guess;
 
-    if (problem.targetAngle.type === guess) {
+    addLog({
+      chapter: chapter.title,
+      lesson: lesson.title,
+      question: `Identify the highlighted angle. Correct answer: ${problem.targetAngle.type}`,
+      userAnswer: guess,
+      isCorrect,
+    });
+    
+    if (isCorrect) {
       setFeedback('correct');
       addXp(15);
       setTimeout(startNewProblem, 1500);

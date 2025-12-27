@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -6,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { BrainCircuit, Check, RotateCcw } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type CardData = {
   id: number;
@@ -79,12 +81,17 @@ const createGameBoard = (pairs: ProblemPair[]): CardData[] => {
 
 const GRID_SIZE = 6; // 6 pairs for a 12-card grid
 
-export default function MentalMathMatrix() {
+type MentalMathMatrixProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function MentalMathMatrix({ lesson, chapter }: MentalMathMatrixProps) {
   const [cards, setCards] = useState<CardData[]>([]);
   const [flippedIndices, setFlippedIndices] = useState<number[]>([]);
   const [solvedPairIds, setSolvedPairIds] = useState<number[]>([]);
   const [isChecking, setIsChecking] = useState(false);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
 
   const isGameWon = useMemo(() => solvedPairIds.length === GRID_SIZE, [solvedPairIds]);
 
@@ -111,8 +118,17 @@ export default function MentalMathMatrix() {
     if (newFlippedIndices.length === 2) {
       setIsChecking(true);
       const [firstCard, secondCard] = [cards[newFlippedIndices[0]], cards[newFlippedIndices[1]]];
+      const isCorrect = firstCard.pairId === secondCard.pairId;
       
-      if (firstCard.pairId === secondCard.pairId) {
+      addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Match the problem to its strategy. Problem: ${firstCard.type === 'problem' ? firstCard.content : secondCard.content}`,
+        userAnswer: `Strategy: ${firstCard.type === 'strategy' ? firstCard.content : secondCard.content}`,
+        isCorrect,
+      });
+      
+      if (isCorrect) {
         setTimeout(() => {
           setSolvedPairIds(prev => [...prev, firstCard.pairId]);
           setFlippedIndices([]);

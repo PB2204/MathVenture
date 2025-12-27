@@ -24,7 +24,7 @@ export default function LessonPage() {
       </div>
 
       <div className="rounded-lg border bg-secondary/20 p-4 md:p-8 min-h-[400px]">
-        <SimulationWrapper lesson={lesson} />
+        <SimulationWrapper chapter={chapter} lesson={lesson} />
       </div>
       <CyberBot lessonName={lesson.title} />
     </div>

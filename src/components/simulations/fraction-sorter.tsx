@@ -7,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, Loader, RefreshCw, X, ServerCrash } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Fraction = {
   n: number;
@@ -38,13 +39,18 @@ const FractionBar = ({ n, d }: { n: number; d: number }) => (
     </div>
 );
 
-export default function FractionSorter() {
+type FractionSorterProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function FractionSorter({ lesson, chapter }: FractionSorterProps) {
   const [problemFractions, setProblemFractions] = useState<Fraction[]>([]);
   const [sortedFractions, setSortedFractions] = useState<Fraction[]>([]);
   const [unsortedFractions, setUnsortedFractions] = useState<Fraction[]>([]);
   const [validationStatus, setValidationStatus] = useState<( 'correct' | 'incorrect' | 'idle')[]>([]);
 
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
   const [isComplete, setIsComplete] = useState(false);
   const sortedRackRef = useRef<HTMLDivElement>(null);
@@ -119,6 +125,15 @@ export default function FractionSorter() {
     });
 
     setValidationStatus(newStatus);
+    
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Sort these fractions: ${problemFractions.map(f => f.id).join(', ')}`,
+        userAnswer: sortedFractions.map(f => f.id).join(', '),
+        isCorrect: allCorrect,
+    });
+
 
     if (allCorrect) {
         setIsComplete(true);

@@ -7,6 +7,7 @@ import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, Shield, ShieldOff, RefreshCw } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Shape = {
   id: string;
@@ -31,12 +32,16 @@ const SHAPES: Shape[] = [
   { id: 'star', points: '50,10 61,40 95,40 68,62 79,95 50,75 21,95 32,62 5,40 39,40', isPolygon: true, viewBox: '0 0 100 100'},
 ];
 
+type PolygonPolisherProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
 
-export default function PolygonPolisher() {
+export default function PolygonPolisher({ lesson, chapter }: PolygonPolisherProps) {
   const [problem, setProblem] = useState<Shape | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [userChoice, setUserChoice] = useState<'polygon' | 'not-polygon' | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const startNewProblem = useCallback(() => {
@@ -54,8 +59,17 @@ export default function PolygonPolisher() {
     if (!problem || feedback) return;
 
     setUserChoice(isPolygonGuess ? 'polygon' : 'not-polygon');
+    const isCorrect = problem.isPolygon === isPolygonGuess;
+    
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Is the shape ${problem.id} a polygon?`,
+        userAnswer: isPolygonGuess ? 'Polygon' : 'Not Polygon',
+        isCorrect,
+    });
 
-    if (problem.isPolygon === isPolygonGuess) {
+    if (isCorrect) {
       setFeedback('correct');
       addXp(10);
       setTimeout(startNewProblem, 1500);

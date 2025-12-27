@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
@@ -8,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, Loader2, RefreshCw, BarChart, Bug, Ghost, Rocket, View, Eye, Scan, PencilRuler } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 
 const CREATURE_TYPES = [
@@ -60,10 +62,15 @@ const TallyMarks = ({ count, color }: { count: number, color: string }) => {
     );
   };
 
-export default function SurveySatellite() {
+type SurveySatelliteProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function SurveySatellite({ lesson, chapter }: SurveySatelliteProps) {
   const [creatures, setCreatures] = useState<Creature[]>([]);
   const [stage, setStage] = useState<'counting' | 'graphing'>('counting');
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const startNewSurvey = useCallback(() => {
@@ -80,6 +87,9 @@ export default function SurveySatellite() {
     if (stage !== 'counting') return;
 
     setCreatures(prev => {
+      const creature = prev.find(c => c.id === creatureId);
+      if (!creature || creature.counted) return prev;
+
       const newCreatures = prev.map(c => 
         c.id === creatureId ? { ...c, counted: true } : c
       );
@@ -87,6 +97,13 @@ export default function SurveySatellite() {
       const allCounted = newCreatures.every(c => c.counted);
       if(allCounted) {
         addXp(15);
+        addLog({
+            chapter: chapter.title,
+            lesson: lesson.title,
+            question: "Survey all creatures",
+            userAnswer: "All creatures counted",
+            isCorrect: true,
+        });
         setTimeout(() => setStage('graphing'), 1000);
       }
       return newCreatures;

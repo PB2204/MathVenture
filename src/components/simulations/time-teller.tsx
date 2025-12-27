@@ -7,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { useGamification } from '@/context/gamification-context';
 import { cn } from '@/lib/utils';
 import { Clock, Check, RefreshCw } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Problem = {
   hour: number;
@@ -22,13 +23,18 @@ const generateProblem = (): Problem => {
 
 const formatTime = (h: number, m: number) => `${h}:${String(m).padStart(2, '0')}`;
 
-export default function TimeTeller() {
+type TimeTellerProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function TimeTeller({ lesson, chapter }: TimeTellerProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [userHour, setUserHour] = useState(12);
   const [userMinute, setUserMinute] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const clockRef = useRef<HTMLDivElement>(null);
   const [key, setKey] = useState(Date.now());
 
@@ -59,20 +65,16 @@ export default function TimeTeller() {
   
     const minute = Math.round(angle / 6) % 60;
   
-    // Correctly calculate the hour based on the minute angle
-    // Each hour is 30 degrees. The hour hand also moves slightly based on the minute.
     const hourValue = (angle / 360) * 12;
-    let hour = Math.floor(hourValue) + 1; // +1 to shift from 0-11 to 1-12
+    let hour = Math.floor(hourValue) + 1;
     if (hour > 12) hour = hour - 12;
-    // A simpler approach for 3rd grade might be to just snap to the nearest hour represented by the angle
     const preciseHour = Math.floor(angle / 30);
     hour = preciseHour === 0 ? 12 : preciseHour;
 
-    // A better approach is to determine the hour based on minute crossover
-    if (userMinute > 50 && minute < 10) { // Clockwise crossover
+    if (userMinute > 50 && minute < 10) {
       const nextHour = (userHour % 12) + 1;
       setUserHour(nextHour);
-    } else if (userMinute < 10 && minute > 50) { // Counter-clockwise crossover
+    } else if (userMinute < 10 && minute > 50) {
       let prevHour = userHour - 1;
       if (prevHour === 0) prevHour = 12;
       setUserHour(prevHour);
@@ -112,7 +114,16 @@ export default function TimeTeller() {
   const handleSubmit = () => {
     if (!problem || feedback) return;
 
-    if (problem.hour === userHour && problem.minute === userMinute) {
+    const isCorrect = problem.hour === userHour && problem.minute === userMinute;
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Set time to ${formatTime(problem.hour, problem.minute)}`,
+        userAnswer: formatTime(userHour, userMinute),
+        isCorrect,
+    });
+
+    if (isCorrect) {
       setFeedback('correct');
       addXp(20);
       setTimeout(startNewProblem, 2000);

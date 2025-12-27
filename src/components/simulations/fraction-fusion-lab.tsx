@@ -7,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, AlertTriangle, RotateCcw, Droplet } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 const DENOMINATORS = [2, 3, 4, 6, 8];
 
@@ -35,17 +36,24 @@ const generateProblem = (): Problem => {
   };
 };
 
-export default function FractionFusionLab() {
+type FractionFusionLabProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function FractionFusionLab({ lesson, chapter }: FractionFusionLabProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [filledAmount, setFilledAmount] = useState(0);
   const [feedback, setFeedback] = useState<'stabilized' | 'overloaded' | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
+  const [usedVials, setUsedVials] = useState<number[]>([]);
 
   const startNewProblem = useCallback(() => {
     const newProblem = generateProblem();
     setProblem(newProblem);
     setFilledAmount(0);
+    setUsedVials([]);
     setFeedback(null);
     setKey(Date.now());
   }, []);
@@ -59,17 +67,33 @@ export default function FractionFusionLab() {
 
     const newFilledAmount = filledAmount + numerator;
     setFilledAmount(newFilledAmount);
+    setUsedVials(prev => [...prev, numerator]);
     
     if (newFilledAmount === problem.denominator) {
         setFeedback('stabilized');
         addXp(25);
+        addLog({
+            chapter: chapter.title,
+            lesson: lesson.title,
+            question: `Combine fractions to make 1 whole (denominator ${problem.denominator}).`,
+            userAnswer: `${usedVials.join(`/${problem.denominator} + `)}/${problem.denominator} + ${numerator}/${problem.denominator}`,
+            isCorrect: true,
+        });
     } else if (newFilledAmount > problem.denominator) {
         setFeedback('overloaded');
+        addLog({
+            chapter: chapter.title,
+            lesson: lesson.title,
+            question: `Combine fractions to make 1 whole (denominator ${problem.denominator}).`,
+            userAnswer: `${usedVials.join(`/${problem.denominator} + `)}/${problem.denominator} + ${numerator}/${problem.denominator}`,
+            isCorrect: false,
+        });
     }
   };
 
   const handleReset = () => {
     setFilledAmount(0);
+    setUsedVials([]);
     setFeedback(null);
   }
   
@@ -133,7 +157,7 @@ export default function FractionFusionLab() {
                     </Button>
                 ))}
             </div>
-            <Button onClick={() => setFilledAmount(0)} variant="outline" className="w-full mt-4" disabled={!!feedback}>
+            <Button onClick={() => { setFilledAmount(0); setUsedVials([]); }} variant="outline" className="w-full mt-4" disabled={!!feedback}>
                 <RotateCcw className="mr-2"/> Siphon Chamber
             </Button>
         </div>

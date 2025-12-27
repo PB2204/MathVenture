@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useCallback, useEffect } from 'react';
@@ -7,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, Loader, RefreshCw, KeyRound, ArrowRight, RectangleHorizontal } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Problem = {
   factor1: number | null;
@@ -33,11 +35,16 @@ const generateProblem = (): Problem => {
   }
 };
 
-export default function UnknownVariable() {
+type UnknownVariableProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function UnknownVariable({ lesson, chapter }: UnknownVariableProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [userInput, setUserInput] = useState('');
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const startNewProblem = useCallback(() => {
@@ -57,7 +64,17 @@ export default function UnknownVariable() {
     const userAnswer = parseInt(userInput, 10);
     if (isNaN(userAnswer)) return;
 
-    if (userAnswer === problem.answer) {
+    const isCorrect = userAnswer === problem.answer;
+    
+    addLog({
+      chapter: chapter.title,
+      lesson: lesson.title,
+      question: `Area=${problem.product}, ${problem.knownSide}=${problem.knownSide === 'length' ? problem.factor1 : problem.factor2}. Find unknown side.`,
+      userAnswer: userInput,
+      isCorrect,
+    });
+
+    if (isCorrect) {
       setFeedback('correct');
       addXp(25);
       setTimeout(startNewProblem, 2000);

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
@@ -6,6 +7,7 @@ import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, Bot, RefreshCw, X } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Problem = {
   jumps: number;
@@ -23,12 +25,17 @@ const generateProblem = (): Problem => {
   };
 };
 
-export default function NumberLineJumper() {
+type NumberLineJumperProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function NumberLineJumper({ lesson, chapter }: NumberLineJumperProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [correctJumps, setCorrectJumps] = useState<number[]>([]);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [key, setKey] = useState(Date.now());
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
 
   const startNewProblem = useCallback(() => {
     setProblem(generateProblem());
@@ -45,8 +52,17 @@ export default function NumberLineJumper() {
     if (feedback || !problem) return;
 
     const nextJumpValue = (correctJumps.length + 1) * problem.jumpSize;
+    const isCorrect = num === nextJumpValue;
 
-    if (num === nextJumpValue) {
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Jump ${correctJumps.length + 1} of ${problem.jumps} (size: ${problem.jumpSize})`,
+        userAnswer: `Jumped to ${num}`,
+        isCorrect,
+    });
+    
+    if (isCorrect) {
       const newJumps = [...correctJumps, num];
       setCorrectJumps(newJumps);
       addXp(5);

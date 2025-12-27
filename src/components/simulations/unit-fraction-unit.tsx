@@ -7,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, Loader, RefreshCw, ScanLine } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Problem = {
   numerator: number;
@@ -52,11 +53,16 @@ const generateProblem = (): Problem => {
   };
 };
 
-export default function UnitFractionUnit() {
+type UnitFractionUnitProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function UnitFractionUnit({ lesson, chapter }: UnitFractionUnitProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const startNewProblem = useCallback(() => {
@@ -78,6 +84,14 @@ export default function UnitFractionUnit() {
 
     const isCorrect = option.numerator === problem.numerator && option.denominator === problem.denominator;
 
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Identify the fraction for the highlighted cells.`,
+        userAnswer: optionString,
+        isCorrect,
+    });
+    
     if (isCorrect) {
       setFeedback('correct');
       addXp(10);

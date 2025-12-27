@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo, useCallback } from 'react';
@@ -7,6 +8,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, Cpu, Plus, Minus, Equal, ArrowRight } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Problem = {
   num1: number;
@@ -34,9 +36,14 @@ const generateProblem = (): Problem => {
   return { num1, num2, operation, answer };
 };
 
-export default function BreakApartBuilder() {
+type BreakApartBuilderProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function BreakApartBuilder({ lesson, chapter }: BreakApartBuilderProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(0);
 
   const [h1, setH1] = useState('');
@@ -94,8 +101,20 @@ export default function BreakApartBuilder() {
     setTResult(String(t));
     setOResult(String(o));
     setShowFinalAnswer(true);
-    addXp(20);
-    setTimeout(startNewProblem, 4000);
+
+    const isCorrect = (h+t+o) === problem.answer;
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Solve ${problem.num1} ${problem.operation} ${problem.num2} by breaking apart.`,
+        userAnswer: `${h+t+o}`,
+        isCorrect,
+    });
+    
+    if (isCorrect) {
+      addXp(20);
+      setTimeout(startNewProblem, 4000);
+    }
   };
   
   if (!problem) return <div>Loading...</div>;

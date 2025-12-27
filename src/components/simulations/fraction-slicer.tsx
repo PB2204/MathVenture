@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useCallback, useEffect } from 'react';
@@ -6,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, RefreshCw, Slice, X } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 const SLICE_OPTIONS = Array.from({ length: 20 }, (_, i) => i + 1);
 
@@ -76,15 +78,19 @@ const SliceComponent = ({
   );
 };
 
+type FractionSlicerProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
 
-export default function FractionSlicer() {
+export default function FractionSlicer({ lesson, chapter }: FractionSlicerProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [stage, setStage] = useState<'slicing' | 'selecting'>('slicing');
   const [numberOfSlices, setNumberOfSlices] = useState<number | null>(null);
   const [selectedSlices, setSelectedSlices] = useState<number[]>([]);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [key, setKey] = useState(Date.now());
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
 
   const startNewProblem = useCallback(() => {
     setProblem(generateProblem());
@@ -122,7 +128,17 @@ export default function FractionSlicer() {
 
   const handleVerify = () => {
     if (!problem) return;
-    if (selectedSlices.length === problem.numerator) {
+    const isCorrect = selectedSlices.length === problem.numerator;
+    
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Represent ${problem.numerator}/${problem.denominator}`,
+        userAnswer: `${selectedSlices.length}/${problem.denominator}`,
+        isCorrect,
+    });
+
+    if (isCorrect) {
       setFeedback('correct');
       addXp(15);
       setTimeout(startNewProblem, 2000);

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
@@ -7,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, Loader2, RefreshCw, X, Zap } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Problem = {
   groups: number;
@@ -24,14 +26,19 @@ const generateProblem = (): Problem => {
   };
 };
 
-export default function EqualGroupExplorer() {
+type EqualGroupExplorerProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function EqualGroupExplorer({ lesson, chapter }: EqualGroupExplorerProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [podCounts, setPodCounts] = useState<number[]>([]);
   const [key, setKey] = useState(Date.now());
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [totalInput, setTotalInput] = useState('');
 
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
 
   const startNewProblem = useCallback(() => {
     const newProblem = generateProblem();
@@ -67,7 +74,16 @@ export default function EqualGroupExplorer() {
     if(!problem) return;
 
     const userAnswer = parseInt(totalInput, 10);
-    if(userAnswer === problem.product) {
+    const isCorrect = userAnswer === problem.product;
+    addLog({
+      chapter: chapter.title,
+      lesson: lesson.title,
+      question: `What is ${problem.groups} groups of ${problem.itemsPerGroup}?`,
+      userAnswer: totalInput,
+      isCorrect,
+    });
+    
+    if(isCorrect) {
         setFeedback('correct');
         addXp(20);
         setTimeout(startNewProblem, 2000);

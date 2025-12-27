@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
@@ -6,6 +7,7 @@ import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, RefreshCw, Zap, X } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 const SEQUENCE_LENGTH = 5;
 
@@ -44,12 +46,17 @@ const generateProblem = (): Problem => {
   };
 };
 
-export default function PatternPulse() {
+type PatternPulseProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function PatternPulse({ lesson, chapter }: PatternPulseProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [revealedSequence, setRevealedSequence] = useState<(number | null)[]>([]);
   const [selectedRule, setSelectedRule] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const startNewProblem = useCallback(() => {
@@ -69,8 +76,17 @@ export default function PatternPulse() {
     if (feedback || !problem) return;
     
     setSelectedRule(rule);
+    const isCorrect = rule === problem.rule;
 
-    if (rule === problem.rule) {
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Find the rule for the sequence: ${problem.sequence.map(s => s ?? '?').join(', ')}`,
+        userAnswer: `+${rule}`,
+        isCorrect,
+    });
+
+    if (isCorrect) {
       setFeedback('correct');
       setRevealedSequence(problem.answer);
       addXp(20);

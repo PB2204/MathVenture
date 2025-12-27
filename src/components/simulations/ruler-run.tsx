@@ -7,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, RefreshCw, Ruler, Ship } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Problem = {
   length: number; // in quarter inches, e.g., 11 quarters = 2 3/4
@@ -86,12 +87,16 @@ const RulerComponent = () => (
     </div>
 );
 
+type RulerRunProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
 
-export default function RulerRun() {
+export default function RulerRun({ lesson, chapter }: RulerRunProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const startNewProblem = useCallback(() => {
@@ -109,8 +114,16 @@ export default function RulerRun() {
     if (feedback || !problem) return;
     
     setSelectedOption(option);
-
-    if (option === problem.length) {
+    const isCorrect = option === problem.length;
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Measure the bolt. Correct length: ${formatFraction(problem.length)} in`,
+        userAnswer: `${formatFraction(option)} in`,
+        isCorrect,
+    });
+    
+    if (isCorrect) {
       setFeedback('correct');
       addXp(20);
       setTimeout(startNewProblem, 2000);

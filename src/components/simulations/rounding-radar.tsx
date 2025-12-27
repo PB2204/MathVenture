@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useCallback, useEffect } from 'react';
@@ -6,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { Target, TrendingDown, TrendingUp } from 'lucide-react';
 import { useGamification } from '@/context/gamification-context';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 const generateNewProblem = () => {
   let number;
@@ -27,11 +29,16 @@ const generateNewProblem = () => {
   };
 };
 
-export default function RoundingRadar() {
+type RoundingRadarProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function RoundingRadar({ lesson, chapter }: RoundingRadarProps) {
   const [problem, setProblem] = useState<{ number: number; options: number[]; correctAnswer: number; roundTo: number } | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [key, setKey] = useState(0);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
 
   useEffect(() => {
     setProblem(generateNewProblem());
@@ -40,7 +47,16 @@ export default function RoundingRadar() {
   const handleAnswer = useCallback((selectedOption: number) => {
     if (feedback || !problem) return; // Prevent multiple clicks
 
-    if (selectedOption === problem.correctAnswer) {
+    const isCorrect = selectedOption === problem.correctAnswer;
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Round ${problem.number} to the nearest ${problem.roundTo}`,
+        userAnswer: `${selectedOption}`,
+        isCorrect,
+    });
+
+    if (isCorrect) {
       setFeedback('correct');
       addXp(10);
     } else {
@@ -53,7 +69,7 @@ export default function RoundingRadar() {
       setProblem(generateNewProblem());
       setKey(prev => prev + 1);
     }, 1500);
-  }, [problem, feedback, addXp]);
+  }, [problem, feedback, addXp, addLog, chapter.title, lesson.title]);
 
   if (!problem) {
     return (

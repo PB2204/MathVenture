@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, Clock, Code, RefreshCw, X } from 'lucide-react';
 import { useTypewriter } from '@/hooks/use-typewriter';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 const MIN_DURATION = 15;
 const MAX_DURATION = 120;
@@ -43,12 +44,16 @@ const DECRYPTED_MESSAGES = [
     "Cyber-Bot reports new high-level threats."
 ];
 
+type IntervalInboxProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
 
-export default function IntervalInbox() {
+export default function IntervalInbox({ lesson, chapter }: IntervalInboxProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [userDuration, setUserDuration] = useState([MIN_DURATION]);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const decryptedMessage = useMemo(() => DECRYPTED_MESSAGES[Math.floor(Math.random() * DECRYPTED_MESSAGES.length)], [key]);
@@ -67,8 +72,17 @@ export default function IntervalInbox() {
 
   const handleSubmit = () => {
     if (!problem || feedback) return;
+    
+    const isCorrect = userDuration[0] === problem.duration;
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Calculate duration between ${formatTime(problem.startTime)} and ${formatTime(problem.endTime)}`,
+        userAnswer: `${userDuration[0]} minutes`,
+        isCorrect,
+    });
 
-    if (userDuration[0] === problem.duration) {
+    if (isCorrect) {
       setFeedback('correct');
       addXp(20);
     } else {

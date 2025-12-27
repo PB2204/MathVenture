@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
@@ -6,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, Divide, Loader, RefreshCw, Shield } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Fact = {
   text: string;
@@ -56,11 +58,16 @@ const generateProblem = (): Problem => {
   };
 };
 
-export default function InverseInvaders() {
+type InverseInvadersProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function InverseInvaders({ lesson, chapter }: InverseInvadersProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [selectedText, setSelectedText] = useState<string | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const startNewProblem = useCallback(() => {
@@ -75,10 +82,19 @@ export default function InverseInvaders() {
   }, [startNewProblem]);
 
   const handleSelect = (option: Fact) => {
-    if (feedback) return;
+    if (feedback || !problem) return;
 
     setSelectedText(option.text);
-    if (option.isCorrect) {
+    const isCorrect = option.isCorrect;
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Find the inverse of ${problem.dividend} ÷ ${problem.divisor}`,
+        userAnswer: option.text,
+        isCorrect,
+    });
+    
+    if (isCorrect) {
       setFeedback('correct');
       addXp(15);
       setTimeout(startNewProblem, 1200);

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo, useCallback } from 'react';
@@ -6,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { BrainCircuit, Check, X } from 'lucide-react';
 import { useGamification } from '@/context/gamification-context';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Problem = {
   num1: number;
@@ -48,12 +50,17 @@ const generateNewProblem = (): Problem => {
   return { num1, num2, operation, options, correctAnswer };
 };
 
-export default function GreatEstimate() {
+type GreatEstimateProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function GreatEstimate({ lesson, chapter }: GreatEstimateProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [key, setKey] = useState(0);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
 
   useEffect(() => {
     setProblem(generateNewProblem());
@@ -63,8 +70,17 @@ export default function GreatEstimate() {
     if (feedback || !problem) return; // Prevent multiple clicks
 
     setSelectedAnswer(selectedOption);
+    const isCorrect = selectedOption === problem.correctAnswer;
+    
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Estimate ${problem.num1} ${problem.operation} ${problem.num2}`,
+        userAnswer: `${selectedOption}`,
+        isCorrect,
+    });
 
-    if (selectedOption === problem.correctAnswer) {
+    if (isCorrect) {
       setFeedback('correct');
       addXp(15);
     } else {
@@ -78,7 +94,7 @@ export default function GreatEstimate() {
       setProblem(generateNewProblem());
       setKey(prev => prev + 1);
     }, 2000);
-  }, [problem, feedback, addXp]);
+  }, [problem, feedback, addXp, addLog, chapter.title, lesson.title]);
   
 
   if (!problem) {

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useCallback, useEffect } from 'react';
@@ -8,6 +9,7 @@ import { useGamification } from '@/context/gamification-context';
 import { useTypewriter } from '@/hooks/use-typewriter';
 import { ShieldCheck, ShieldAlert, Delete, KeyRound, Loader } from 'lucide-react';
 import { generateWordProblem } from '@/ai/flows/generate-word-problem';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Problem = {
   text: string;
@@ -35,13 +37,18 @@ const generateFallbackProblem = (): Problem => {
     }
 };
 
-export default function PlaceValueVault() {
+type PlaceValueVaultProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function PlaceValueVault({ lesson, chapter }: PlaceValueVaultProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [key, setKey] = useState(0);
   const [currentInput, setCurrentInput] = useState('');
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
 
   const displayedText = useTypewriter(problem?.text || '', 30);
 
@@ -83,6 +90,13 @@ export default function PlaceValueVault() {
     const isCorrect = parseInt(currentInput, 10) === problem.answer;
     
     setFeedback(isCorrect ? 'correct' : 'incorrect');
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: problem.text,
+        userAnswer: currentInput,
+        isCorrect,
+    });
     
     if(isCorrect) {
         addXp(30);

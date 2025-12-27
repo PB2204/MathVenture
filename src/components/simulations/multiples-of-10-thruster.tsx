@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
@@ -6,6 +7,7 @@ import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, Loader, RefreshCw, Rocket, Zap } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Problem = {
   factor1: number; // Single digit
@@ -38,11 +40,16 @@ const generateProblem = (): Problem => {
   };
 };
 
-export default function MultiplesOf10Thruster() {
+type MultiplesOf10ThrusterProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function MultiplesOf10Thruster({ lesson, chapter }: MultiplesOf10ThrusterProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const startNewProblem = useCallback(() => {
@@ -60,8 +67,17 @@ export default function MultiplesOf10Thruster() {
     if (feedback || !problem) return;
     
     setSelectedOption(option);
+    const isCorrect = option === problem.factor2;
+    
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `What number makes ${problem.factor1} x ? = ${problem.product}`,
+        userAnswer: `${option}`,
+        isCorrect,
+    });
 
-    if (option === problem.factor2) {
+    if (isCorrect) {
       setFeedback('correct');
       addXp(15);
       setTimeout(startNewProblem, 1500);

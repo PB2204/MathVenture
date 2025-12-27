@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, Divide, Loader, RefreshCw, Layers, ShieldCheck, ShieldAlert } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Problem = {
   dividend: number;
@@ -23,11 +24,16 @@ const generateProblem = (): Problem => {
   return { dividend, divisor, quotient };
 };
 
-export default function BarModelBalancer() {
+type BarModelBalancerProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function BarModelBalancer({ lesson, chapter }: BarModelBalancerProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [userInput, setUserInput] = useState('');
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const startNewProblem = useCallback(() => {
@@ -47,7 +53,16 @@ export default function BarModelBalancer() {
     const userAnswer = parseInt(userInput, 10);
     if (isNaN(userAnswer)) return;
 
-    if (userAnswer === problem.quotient) {
+    const isCorrect = userAnswer === problem.quotient;
+    addLog({
+      chapter: chapter.title,
+      lesson: lesson.title,
+      question: `Solve ${problem.dividend} / ${problem.divisor}`,
+      userAnswer: userInput,
+      isCorrect,
+    });
+    
+    if (isCorrect) {
       setFeedback('correct');
       addXp(15);
       setTimeout(startNewProblem, 2000);

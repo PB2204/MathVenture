@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
@@ -8,16 +9,22 @@ import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, Loader2, RefreshCw, XIcon } from 'lucide-react';
 import React from 'react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 const GRID_SIZE = 10;
 const CORRUPTION_LEVEL = 0.4; // 40% of cells will be missing
 
-export default function GridMaster() {
+type GridMasterProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function GridMaster({ lesson, chapter }: GridMasterProps) {
   const [grid, setGrid] = useState<(number | null)[]>([]);
   const [activeCell, setActiveCell] = useState<number | null>(null);
   const [inputValue, setInputValue] = useState('');
   const [key, setKey] = useState(Date.now());
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [startNumber, setStartNumber] = useState(1);
   const [gridStartNumber, setGridStartNumber] = useState(1);
 
@@ -56,8 +63,17 @@ export default function GridMaster() {
     const col = activeCell % GRID_SIZE;
     const correctAnswer = (gridStartNumber + row) * (col + 1);
     const userAnswer = parseInt(inputValue, 10);
+    const isCorrect = userAnswer === correctAnswer;
+    
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `What is (${gridStartNumber}+${row}) x (${col}+1)?`,
+        userAnswer: inputValue,
+        isCorrect,
+    });
 
-    if (userAnswer === correctAnswer) {
+    if (isCorrect) {
       const newGrid = [...grid];
       newGrid[activeCell] = correctAnswer;
       setGrid(newGrid);

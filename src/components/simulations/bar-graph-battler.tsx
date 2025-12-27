@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, Loader2, RefreshCw } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 const CATEGORIES = ['Alpha', 'Beta', 'Gamma', 'Delta'];
 const MAX_VALUE = 100;
@@ -27,12 +28,17 @@ const generateData = (): DataSet[] => {
   }));
 };
 
-export default function BarGraphBattler() {
+type BarGraphBattlerProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function BarGraphBattler({ lesson, chapter }: BarGraphBattlerProps) {
   const [data, setData] = useState<DataSet[]>([]);
   const [userValues, setUserValues] = useState<number[]>([]);
   const [isDragging, setIsDragging] = useState<number | null>(null);
   const [key, setKey] = useState(0);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
 
   const isComplete = useMemo(() => {
     if (data.length === 0) return false;
@@ -58,7 +64,17 @@ export default function BarGraphBattler() {
     if (isDragging !== null) {
       const correctValue = data[isDragging].value;
       const currentUserValue = userValues[isDragging];
-      if(correctValue === currentUserValue) {
+      const isCorrect = correctValue === currentUserValue;
+      
+      addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Set bar for ${data[isDragging].category} to ${correctValue}`,
+        userAnswer: `${currentUserValue}`,
+        isCorrect,
+      });
+
+      if(isCorrect) {
         addXp(5);
       }
       setIsDragging(null);

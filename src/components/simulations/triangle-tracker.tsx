@@ -7,6 +7,7 @@ import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, RefreshCw, Loader, AlertTriangle } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type SideType = 'Equilateral' | 'Isosceles' | 'Scalene';
 type AngleType = 'Acute' | 'Right' | 'Obtuse';
@@ -72,12 +73,17 @@ const TRIANGLES_DATA: Triangle[] = [
     }
 ];
 
-export default function TriangleTracker() {
+type TriangleTrackerProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function TriangleTracker({ lesson, chapter }: TriangleTrackerProps) {
   const [problem, setProblem] = useState<Triangle | null>(null);
   const [classificationType, setClassificationType] = useState<'angle' | 'side' | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [userChoice, setUserChoice] = useState<string | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const startNewProblem = useCallback(() => {
@@ -97,8 +103,16 @@ export default function TriangleTracker() {
 
     setUserChoice(choice);
     const correctChoice = classificationType === 'angle' ? problem.angleType : problem.sideType;
+    const isCorrect = choice === correctChoice;
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Classify the triangle by ${classificationType}.`,
+        userAnswer: choice,
+        isCorrect,
+    });
     
-    if (choice === correctChoice) {
+    if (isCorrect) {
       setFeedback('correct');
       addXp(15);
       setTimeout(startNewProblem, 2000);

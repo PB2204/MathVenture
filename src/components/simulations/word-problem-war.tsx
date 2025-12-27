@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useCallback, useEffect } from 'react';
@@ -8,6 +9,7 @@ import { useGamification } from '@/context/gamification-context';
 import { useTypewriter } from '@/hooks/use-typewriter';
 import { ShieldCheck, ShieldAlert, Delete, KeyRound, Loader, ShieldQuestion } from 'lucide-react';
 import { generateTwoStepWordProblem } from '@/ai/flows/generate-two-step-word-problem';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Problem = {
   text: string;
@@ -36,13 +38,18 @@ const generateFallbackProblem = (): Problem => {
     }
 };
 
-export default function WordProblemWar() {
+type WordProblemWarProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function WordProblemWar({ lesson, chapter }: WordProblemWarProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [key, setKey] = useState(0);
   const [currentInput, setCurrentInput] = useState('');
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
 
   const displayedText = useTypewriter(problem?.text || '', 30);
 
@@ -83,6 +90,14 @@ export default function WordProblemWar() {
     const isCorrect = parseInt(currentInput, 10) === problem.answer;
     
     setFeedback(isCorrect ? 'correct' : 'incorrect');
+    
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: problem.text,
+        userAnswer: currentInput,
+        isCorrect,
+    });
     
     if(isCorrect) {
         addXp(40); // Higher XP for two-step problems

@@ -1,5 +1,5 @@
 
-import type { Lesson } from '@/lib/syllabus';
+import type { Lesson, Chapter } from '@/lib/syllabus';
 import AreaOptimizer from './area-optimizer';
 import ArrayBuilder from './array-builder';
 import RoundingRadar from './rounding-radar';
@@ -57,118 +57,120 @@ import ShapeShader from './shape-shader';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
+  chapter: Chapter;
 };
 
-export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
+export default function SimulationWrapper({ lesson, chapter }: SimulationWrapperProps) {
+  const props = { lesson, chapter };
   switch (lesson.simulationComponent) {
     case 'AreaOptimizer':
-      return <AreaOptimizer />;
+      return <AreaOptimizer {...props} />;
     case 'ArrayBuilder':
-      return <ArrayBuilder />;
+      return <ArrayBuilder {...props} />;
     case 'RoundingRadar':
-      return <RoundingRadar />;
+      return <RoundingRadar {...props} />;
     case 'GreatEstimate':
-      return <GreatEstimate />;
+      return <GreatEstimate {...props} />;
     case 'BreakApartBuilder':
-      return <BreakApartBuilder />;
+      return <BreakApartBuilder {...props} />;
     case 'MentalMathMatrix':
-      return <MentalMathMatrix />;
+      return <MentalMathMatrix {...props} />;
     case 'PlaceValueVault':
-      return <PlaceValueVault />;
+      return <PlaceValueVault {...props} />;
     case 'BarGraphBattler':
-      return <BarGraphBattler />;
+      return <BarGraphBattler {...props} />;
     case 'PixelPictureGraph':
-      return <PixelPictureGraph />;
+      return <PixelPictureGraph {...props} />;
     case 'LinePlotLaser':
-      return <LinePlotLaser />;
+      return <LinePlotLaser {...props} />;
     case 'DataDetective':
-      return <DataDetective />;
+      return <DataDetective {...props} />;
     case 'SurveySatellite':
-      return <SurveySatellite />;
+      return <SurveySatellite {...props} />;
     case 'EqualGroupExplorer':
-      return <EqualGroupExplorer />;
+      return <EqualGroupExplorer {...props} />;
     case 'NumberLineJumper':
-      return <NumberLineJumper />;
+      return <NumberLineJumper {...props} />;
     case 'TheRepeater':
-      return <TheRepeater />;
+      return <TheRepeater {...props} />;
     case 'CommutativeFlip':
-      return <CommutativeFlip />;
+      return <CommutativeFlip {...props} />;
     case 'DistributiveLaser':
-      return <DistributiveLaser />;
+      return <DistributiveLaser {...props} />;
     case 'PatternPulse':
-      return <PatternPulse />;
+      return <PatternPulse {...props} />;
     case 'FactFire':
-      return <FactFire />;
+      return <FactFire {...props} />;
     case 'AssociativeLink':
-      return <AssociativeLink />;
+      return <AssociativeLink {...props} />;
     case 'MultiplyOrBust':
-      return <MultiplyOrBust />;
+      return <MultiplyOrBust {...props} />;
     case 'MultiplesOf10Thruster':
-      return <MultiplesOf10Thruster />;
+      return <MultiplesOf10Thruster {...props} />;
     case 'UnknownVariable':
-      return <UnknownVariable />;
+      return <UnknownVariable {...props} />;
     case 'GridMaster':
-      return <GridMaster />;
+      return <GridMaster {...props} />;
     case 'WordProblemWar':
-      return <WordProblemWar />;
+      return <WordProblemWar {...props} />;
     case 'InverseInvaders':
-      return <InverseInvaders />;
+      return <InverseInvaders {...props} />;
     case 'BarModelBalancer':
-      return <BarModelBalancer />;
+      return <BarModelBalancer {...props} />;
     case 'ZeroLaw':
-      return <ZeroLaw />;
+      return <ZeroLaw {...props} />;
     case 'TwoStepTakedown':
-      return <TwoStepTakedown />;
+      return <TwoStepTakedown {...props} />;
     case 'OrderOfOpsOps':
-      return <OrderOfOpsOps />;
+      return <OrderOfOpsOps {...props} />;
     case 'FactFamilyTree':
-      return <FactFamilyTree />;
+      return <FactFamilyTree {...props} />;
     case 'DivisionDash':
-      return <DivisionDash />;
+      return <DivisionDash {...props} />;
     case 'FractionSlicer':
-      return <FractionSlicer />;
+      return <FractionSlicer {...props} />;
     case 'UnitFractionUnit':
-      return <UnitFractionUnit />;
+      return <UnitFractionUnit {...props} />;
     case 'NumberLineNavigator':
-      return <NumberLineNavigator />;
+      return <NumberLineNavigator {...props} />;
     case 'WholesAndParts':
-      return <WholesAndParts />;
+      return <WholesAndParts {...props} />;
     case 'FractionFusionLab':
-      return <FractionFusionLab />;
+      return <FractionFusionLab {...props} />;
     case 'GreatComparison':
-      return <GreatComparison />;
+      return <GreatComparison {...props} />;
     case 'EquivalentEngine':
-      return <EquivalentEngine />;
+      return <EquivalentEngine {...props} />;
     case 'NumeratorKnight':
-      return <NumeratorKnight />;
+      return <NumeratorKnight {...props} />;
     case 'DenominatorDuel':
-      return <DenominatorDuel />;
+      return <DenominatorDuel {...props} />;
     case 'FractionSorter':
-      return <FractionSorter />;
+      return <FractionSorter {...props} />;
     case 'TimeTeller':
-      return <TimeTeller />;
+      return <TimeTeller {...props} />;
     case 'IntervalInbox':
-      return <IntervalInbox />;
+      return <IntervalInbox {...props} />;
     case 'LiquidLab':
-      return <LiquidLab />;
+      return <LiquidLab {...props} />;
     case 'GramGramScale':
-      return <GramGramScale />;
+      return <GramGramScale {...props} />;
     case 'RulerRun':
-      return <RulerRun />;
+      return <RulerRun {...props} />;
     case 'PerimeterPatrol':
-      return <PerimeterPatrol />;
+      return <PerimeterPatrol {...props} />;
     case 'AreaArchitect':
-      return <AreaArchitect />;
+      return <AreaArchitect {...props} />;
     case 'PolygonPolisher':
-      return <PolygonPolisher />;
+      return <PolygonPolisher {...props} />;
     case 'AngleAim':
-      return <AngleAim />;
+      return <AngleAim {...props} />;
     case 'QuadrilateralQuest':
-      return <QuadrilateralQuest />;
+      return <QuadrilateralQuest {...props} />;
     case 'TriangleTracker':
-      return <TriangleTracker />;
+      return <TriangleTracker {...props} />;
     case 'ShapeShader':
-      return <ShapeShader />;
+      return <ShapeShader {...props} />;
     default:
       return (
         <div className="flex items-center justify-center h-full min-h-[300px] text-center">

@@ -7,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, RefreshCw, Plus, Minus, Zap, Link, Loader, AlertTriangle } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 const BASE_FRACTIONS = [
   { n: 1, d: 2 },
@@ -43,12 +44,16 @@ const FractionDisplay = ({ n, d, title, colorClass }: { n: number, d: number, ti
   </Card>
 );
 
+type EquivalentEngineProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
 
-export default function EquivalentEngine() {
+export default function EquivalentEngine({ lesson, chapter }: EquivalentEngineProps) {
   const [baseFraction, setBaseFraction] = useState<Fraction | null>(null);
   const [userFraction, setUserFraction] = useState<Fraction>({ n: 1, d: 1 });
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
   const [isSynced, setIsSynced] = useState(false);
 
@@ -90,7 +95,17 @@ export default function EquivalentEngine() {
     const baseValue = baseFraction.n / baseFraction.d;
     const userValue = userFraction.n / userFraction.d;
 
-    if (baseValue === userValue && baseFraction.d !== userFraction.d) {
+    const isCorrect = baseValue === userValue && baseFraction.d !== userFraction.d;
+
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Find a fraction equivalent to ${baseFraction.n}/${baseFraction.d}`,
+        userAnswer: `${userFraction.n}/${userFraction.d}`,
+        isCorrect,
+    });
+    
+    if (isCorrect) {
         setIsSynced(true);
         setFeedback('correct');
         addXp(20);

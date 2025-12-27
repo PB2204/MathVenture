@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useCallback, useEffect, useMemo } from 'react';
@@ -6,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, Loader, RefreshCw, Zap } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Expression = {
   text: string;
@@ -44,11 +46,16 @@ const generateProblem = (): Problem => {
   return { expr1, expr2, correctOperator };
 };
 
-export default function MultiplyOrBust() {
+type MultiplyOrBustProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function MultiplyOrBust({ lesson, chapter }: MultiplyOrBustProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [selectedOperator, setSelectedOperator] = useState<string | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const startNewProblem = useCallback(() => {
@@ -66,8 +73,16 @@ export default function MultiplyOrBust() {
     if (feedback || !problem) return;
     
     setSelectedOperator(operator);
-
-    if (operator === problem.correctOperator) {
+    const isCorrect = operator === problem.correctOperator;
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Compare ${problem.expr1.text} and ${problem.expr2.text}`,
+        userAnswer: operator,
+        isCorrect,
+    });
+    
+    if (isCorrect) {
       setFeedback('correct');
       addXp(15);
       setTimeout(startNewProblem, 1200);

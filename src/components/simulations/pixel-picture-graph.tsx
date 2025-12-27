@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
@@ -6,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Shield, Check, RefreshCw } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 const CATEGORIES = [
   { name: 'Blue Orbs', color: '#00FFFF' },
@@ -27,11 +29,16 @@ const generateData = (scale: number): DataSet[] => {
   }));
 };
 
-export default function PixelPictureGraph() {
+type PixelPictureGraphProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function PixelPictureGraph({ lesson, chapter }: PixelPictureGraphProps) {
   const [scale, setScale] = useState(2);
   const [data, setData] = useState<DataSet[]>([]);
   const [userIcons, setUserIcons] = useState<number[]>([0, 0, 0]);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(0);
 
   const startNewGame = useCallback(() => {
@@ -63,22 +70,26 @@ export default function PixelPictureGraph() {
   const handleIconClick = (categoryIndex: number, iconIndex: number) => {
     if (isRowCorrect(categoryIndex)) return;
 
+    const newCount = iconIndex < userIcons[categoryIndex] ? iconIndex : iconIndex + 1;
+    const isNowCorrect = newCount === correctCounts[categoryIndex];
+    
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Represent ${data[categoryIndex].targetValue} for ${data[categoryIndex].category.name} (scale: ${scale})`,
+        userAnswer: `${newCount} icons`,
+        isCorrect: isNowCorrect,
+    });
+    
     setUserIcons(prev => {
       const newCounts = [...prev];
-      // If clicking an existing icon, remove it. Otherwise, add a new one.
-      if (iconIndex < newCounts[categoryIndex]) {
-        newCounts[categoryIndex] = iconIndex;
-      } else {
-        newCounts[categoryIndex] = iconIndex + 1;
-      }
-      
-      // Check for correctness and add XP
-      if(newCounts[categoryIndex] === correctCounts[categoryIndex]) {
-        addXp(10);
-      }
-
+      newCounts[categoryIndex] = newCount;
       return newCounts;
     });
+
+    if(isNowCorrect) {
+      addXp(10);
+    }
   };
 
   if (data.length === 0) {

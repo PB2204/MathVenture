@@ -7,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, Loader, RefreshCw, Shield, AlertTriangle, Eye } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Fraction = {
   n: number; // numerator
@@ -86,13 +87,17 @@ const FractionCircle = ({ n, d, colorClass }: { n: number; d: number; colorClass
     );
   };
 
+type DenominatorDuelProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
 
-export default function DenominatorDuel() {
+export default function DenominatorDuel({ lesson, chapter }: DenominatorDuelProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [selectedDrone, setSelectedDrone] = useState<'f1' | 'f2' | null>(null);
   const [showVisualizer, setShowVisualizer] = useState(false);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const startNewProblem = useCallback(() => {
@@ -111,8 +116,17 @@ export default function DenominatorDuel() {
     if (feedback || !problem) return;
     
     setSelectedDrone(drone);
+    const isCorrect = drone === problem.correctAnswer;
+    
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Which is greater? ${problem.f1.n}/${problem.f1.d} or ${problem.f2.n}/${problem.f2.d}`,
+        userAnswer: drone === 'f1' ? `${problem.f1.n}/${problem.f1.d}` : `${problem.f2.n}/${problem.f2.d}`,
+        isCorrect,
+    });
 
-    if (drone === problem.correctAnswer) {
+    if (isCorrect) {
       setFeedback('correct');
       addXp(20); // More XP for this tricky concept
       setTimeout(startNewProblem, 1500);

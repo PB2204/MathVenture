@@ -7,6 +7,7 @@ import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, AlertTriangle, RotateCcw, Droplet, Plus } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 const MAX_VOLUME = 25;
 const VIAL_OPTIONS = [1, 5, 10];
@@ -20,16 +21,23 @@ const generateProblem = (): Problem => {
   return { targetVolume };
 };
 
-export default function LiquidLab() {
+type LiquidLabProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function LiquidLab({ lesson, chapter }: LiquidLabProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [filledAmount, setFilledAmount] = useState(0);
   const [feedback, setFeedback] = useState<'stabilized' | 'overloaded' | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
+  const [usedVials, setUsedVials] = useState<number[]>([]);
 
   const startNewProblem = useCallback(() => {
     setProblem(generateProblem());
     setFilledAmount(0);
+    setUsedVials([]);
     setFeedback(null);
     setKey(Date.now());
   }, []);
@@ -43,17 +51,33 @@ export default function LiquidLab() {
 
     const newFilledAmount = filledAmount + amount;
     setFilledAmount(newFilledAmount);
+    const newUsedVials = [...usedVials, amount];
+    setUsedVials(newUsedVials);
     
-    if (newFilledAmount === problem.targetVolume) {
+    const isCorrect = newFilledAmount === problem.targetVolume;
+    const isOver = newFilledAmount > problem.targetVolume;
+    
+    if (isCorrect || isOver) {
+        addLog({
+            chapter: chapter.title,
+            lesson: lesson.title,
+            question: `Fill beaker to ${problem.targetVolume}L`,
+            userAnswer: `${newUsedVials.join('L + ')}L = ${newFilledAmount}L`,
+            isCorrect: isCorrect,
+        });
+    }
+
+    if (isCorrect) {
         setFeedback('stabilized');
         addXp(25);
-    } else if (newFilledAmount > problem.targetVolume) {
+    } else if (isOver) {
         setFeedback('overloaded');
     }
   };
 
   const handleReset = () => {
     setFilledAmount(0);
+    setUsedVials([]);
     setFeedback(null);
   }
   

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
@@ -7,6 +8,7 @@ import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, Plus, Divide, Loader, RefreshCw, Zap } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Problem = {
   number: number;
@@ -19,13 +21,19 @@ const generateProblem = (): Problem => {
   return { number, count };
 };
 
-export default function TheRepeater() {
+type TheRepeaterProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function TheRepeater({ lesson, chapter }: TheRepeaterProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [factor1, setFactor1] = useState('');
   const [factor2, setFactor2] = useState('');
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [key, setKey] = useState(Date.now());
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
+  const [isDivision, setIsDivision] = useState(false);
 
   const startNewProblem = useCallback(() => {
     setProblem(generateProblem());
@@ -33,6 +41,7 @@ export default function TheRepeater() {
     setFactor2('');
     setFeedback(null);
     setKey(Date.now());
+    setIsDivision(Math.random() > 0.5); // Randomly choose between mult and div
   }, []);
 
   useEffect(() => {
@@ -45,9 +54,25 @@ export default function TheRepeater() {
     const numFactor1 = parseInt(factor1);
     const numFactor2 = parseInt(factor2);
 
-    const dividend = problem.number * problem.count;
-    const isCorrect = (numFactor1 === dividend && numFactor2 === problem.number)
+    let isCorrect = false;
+    let question = "";
+    if(isDivision) {
+        const dividend = problem.number * problem.count;
+        isCorrect = (numFactor1 === dividend && numFactor2 === problem.number);
+        question = `Convert ${dividend} - ... to division`;
+    } else {
+        isCorrect = (numFactor1 === problem.number && numFactor2 === problem.count) || (numFactor1 === problem.count && numFactor2 === problem.number);
+        question = `Convert ${Array(problem.count).fill(problem.number).join(' + ')} to multiplication`;
+    }
 
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: question,
+        userAnswer: `${factor1} ${isDivision ? '÷' : 'x'} ${factor2}`,
+        isCorrect,
+    });
+    
     if (isCorrect) {
       setFeedback('correct');
       addXp(20);
@@ -67,22 +92,32 @@ export default function TheRepeater() {
 
   const { number, count } = problem;
   
-  const dividend = number * count;
-  const expressionString = `${dividend} - ` + Array(count).fill(number).join(' - ');
-    
-  const OperationIcon = Divide;
-  const resultString = `${dividend} ÷ ${number} = ${count}`;
+  let expressionString: string;
+  let OperationIcon: React.ElementType;
+  let resultString: string;
+
+  if (isDivision) {
+      const dividend = number * count;
+      expressionString = `${dividend} - ` + Array(count).fill(number).join(' - ');
+      OperationIcon = Divide;
+      resultString = `${dividend} ÷ ${number} = ${count}`;
+  } else {
+      expressionString = Array(count).fill(number).join(' + ');
+      OperationIcon = X;
+      resultString = `${number} x ${count} = ${number * count}`;
+  }
+
 
   return (
     <div key={key} className="flex flex-col items-center gap-8 p-4 md:p-8 animate-fade-in-up font-code">
       <div className="text-center">
         <h2 className="text-xl font-bold text-primary tracking-widest uppercase">The Repeater: De-Link</h2>
-        <p className="text-muted-foreground">Convert legacy repeated subtraction to a division link.</p>
+        <p className="text-muted-foreground">Convert legacy repeated {isDivision ? 'subtraction' : 'addition'} to a {isDivision ? 'division' : 'multiplication'} link.</p>
       </div>
 
       <Card className="w-full max-w-2xl bg-secondary/30 border border-primary/20 p-6 text-center">
         <p className="text-3xl font-bold text-cyan-300 tracking-wider">
-            {expressionString} = 0
+            {expressionString} = {isDivision ? 0 : number * count}
         </p>
       </Card>
       

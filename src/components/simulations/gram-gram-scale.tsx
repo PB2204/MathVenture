@@ -7,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, RefreshCw, AlertTriangle, Scale, BatteryCharging, Weight } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 const WEIGHTS = [1, 10, 100, 1000];
 
@@ -19,16 +20,23 @@ const generateProblem = (): Problem => {
   return { mass };
 };
 
-export default function GramGramScale() {
+type GramGramScaleProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function GramGramScale({ lesson, chapter }: GramGramScaleProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [userMass, setUserMass] = useState(0);
   const [isBalanced, setIsBalanced] = useState(false);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
+  const [weightsUsed, setWeightsUsed] = useState<number[]>([]);
 
   const startNewProblem = useCallback(() => {
     setProblem(generateProblem());
     setUserMass(0);
+    setWeightsUsed([]);
     setIsBalanced(false);
     setKey(Date.now());
   }, []);
@@ -41,11 +49,33 @@ export default function GramGramScale() {
     if (isBalanced || !problem) return;
     const newMass = userMass + weight;
     setUserMass(newMass);
+    setWeightsUsed(prev => [...prev, weight]);
+
     if (newMass === problem.mass) {
       setIsBalanced(true);
       addXp(25);
+      addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Balance the scale for ${problem.mass}g`,
+        userAnswer: `${newMass}g`,
+        isCorrect: true,
+      });
+    } else if (newMass > problem.mass) {
+        addLog({
+            chapter: chapter.title,
+            lesson: lesson.title,
+            question: `Balance the scale for ${problem.mass}g`,
+            userAnswer: `${newMass}g`,
+            isCorrect: false,
+        });
     }
   };
+  
+  const handleReset = () => {
+    setUserMass(0);
+    setWeightsUsed([]);
+  }
 
   const massDifference = useMemo(() => {
     if (!problem) return 0;
@@ -113,7 +143,7 @@ export default function GramGramScale() {
                         +{w}g
                     </Button>
                 ))}
-                <Button onClick={() => setUserMass(0)} disabled={isBalanced} variant="destructive" className="w-20 h-14 text-lg">
+                <Button onClick={handleReset} disabled={isBalanced} variant="destructive" className="w-20 h-14 text-lg">
                     Reset
                 </Button>
             </div>

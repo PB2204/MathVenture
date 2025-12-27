@@ -7,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, RefreshCw, Scan, Dna } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type ShapeName = 'Square' | 'Rectangle' | 'Rhombus' | 'Trapezoid';
 
@@ -50,13 +51,18 @@ const shuffleArray = <T,>(array: T[]): T[] => {
         .map(({ value }) => value);
 }
 
-export default function QuadrilateralQuest() {
+type QuadrilateralQuestProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function QuadrilateralQuest({ lesson, chapter }: QuadrilateralQuestProps) {
   const [problem, setProblem] = useState<ShapeDefinition | null>(null);
   const [revealedTraits, setRevealedTraits] = useState<string[]>([]);
   const [options, setOptions] = useState<ShapeName[]>([]);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [userChoice, setUserChoice] = useState<ShapeName | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const startNewProblem = useCallback(() => {
@@ -86,7 +92,16 @@ export default function QuadrilateralQuest() {
     if (!problem || feedback) return;
 
     setUserChoice(choice);
-    if (choice === problem.name) {
+    const isCorrect = choice === problem.name;
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Identify shape with traits: ${revealedTraits.join(', ')}`,
+        userAnswer: choice,
+        isCorrect,
+    });
+    
+    if (isCorrect) {
       setFeedback('correct');
       setRevealedTraits(problem.traits); // Reveal all traits on correct answer
       addXp(20);

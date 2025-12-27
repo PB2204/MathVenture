@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
@@ -6,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, X, Divide, Loader, RefreshCw, Shield, AlertTriangle, ShieldCheck, ShieldClose } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type ProblemType = 'valid' | 'invalid-zero' | 'valid-one' | 'valid-zero';
 
@@ -31,11 +33,16 @@ const generateProblem = (): Problem => {
     }
 };
 
-export default function ZeroLaw() {
+type ZeroLawProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function ZeroLaw({ lesson, chapter }: ZeroLawProps) {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [action, setAction] = useState<'authorized' | 'terminated' | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const startNewProblem = useCallback(() => {
@@ -52,7 +59,17 @@ export default function ZeroLaw() {
   const handleAuthorize = () => {
     if (feedback || !problem) return;
     setAction('authorized');
-    if(problem.type !== 'invalid-zero') {
+    const isCorrect = problem.type !== 'invalid-zero';
+
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Is "${problem.text}" a valid operation?`,
+        userAnswer: 'Authorize',
+        isCorrect,
+    });
+    
+    if(isCorrect) {
         setFeedback('correct');
         addXp(10);
         setTimeout(startNewProblem, 1500);
@@ -65,7 +82,17 @@ export default function ZeroLaw() {
   const handleTerminate = () => {
      if (feedback || !problem) return;
      setAction('terminated');
-     if(problem.type === 'invalid-zero') {
+     const isCorrect = problem.type === 'invalid-zero';
+
+     addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Is "${problem.text}" a valid operation?`,
+        userAnswer: 'Terminate',
+        isCorrect,
+    });
+
+     if(isCorrect) {
         setFeedback('correct');
         addXp(20); // More XP for catching the error
         setTimeout(startNewProblem, 1500);

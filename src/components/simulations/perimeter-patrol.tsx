@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { useGamification } from '@/context/gamification-context';
 import { Check, ShieldAlert, ShieldCheck, Loader, RefreshCw } from 'lucide-react';
+import type { Chapter, Lesson } from '@/lib/syllabus';
 
 type Shape = {
   type: 'rectangle' | 'irregular';
@@ -39,11 +40,16 @@ const generateProblem = (): Shape => {
   }
 };
 
-export default function PerimeterPatrol() {
+type PerimeterPatrolProps = {
+  lesson: Lesson;
+  chapter: Chapter;
+};
+
+export default function PerimeterPatrol({ lesson, chapter }: PerimeterPatrolProps) {
   const [problem, setProblem] = useState<Shape | null>(null);
   const [userInput, setUserInput] = useState('');
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
-  const { addXp } = useGamification();
+  const { addXp, addLog } = useGamification();
   const [key, setKey] = useState(Date.now());
 
   const startNewProblem = useCallback(() => {
@@ -63,7 +69,16 @@ export default function PerimeterPatrol() {
     const userAnswer = parseInt(userInput, 10);
     if (isNaN(userAnswer)) return;
 
-    if (userAnswer === problem.perimeter) {
+    const isCorrect = userAnswer === problem.perimeter;
+    addLog({
+        chapter: chapter.title,
+        lesson: lesson.title,
+        question: `Calculate perimeter for shape with sides: ${problem.sides.join(', ')}`,
+        userAnswer: userInput,
+        isCorrect,
+    });
+    
+    if (isCorrect) {
       setFeedback('correct');
       addXp(20);
       setTimeout(startNewProblem, 2500);
