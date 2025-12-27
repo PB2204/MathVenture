@@ -118,7 +118,7 @@ export const syllabus: Chapter[] = [
     lessons: [
       { id: '1', title: 'The Minute Hand', description: 'Move a clock\'s hands to match a digital "Mission Start Time".', simulationComponent: 'TimeTeller' },
       { id: '2', title: 'Interval Inbox', description: 'Calculate how much time passed between two events.', simulationComponent: 'IntervalInbox' },
-      { id: '3', title: 'Liquid Lab', description: 'Fill beakers to the exact liter mark to create a "Cure".' },
+      { id: '3', title: 'Liquid Lab', description: 'Fill beakers to the exact liter mark to create a "Cure".', simulationComponent: 'FractionFusionLab' },
       { id: '4', title: 'Gram Gram Scale', description: 'Balance a scale by choosing the correct mass in grams or kilograms.' },
       { id: '5', title: 'Ruler Run', description: 'Measure a "Cyber-Bug" to the nearest fourth-inch.' },
     ],
