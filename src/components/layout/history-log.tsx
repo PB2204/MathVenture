@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import { type Log } from '@/context/gamification-context';
+import jsPDF from 'jspdf';
+import 'jspdf-autotable';
 
 type HistoryLogProps = {
   logs: Log[];
@@ -25,6 +27,58 @@ export const HistoryLog = ({ logs, isOpen, onClose }: HistoryLogProps) => {
       setSelectedIds(logs.map(l => l.id));
     }
   };
+  
+  const handleExportPdf = () => {
+    const doc = new jsPDF();
+    const tableData = logs
+      .filter(log => selectedIds.includes(log.id))
+      .map(log => [
+        log.timestamp,
+        log.chapter,
+        log.lesson,
+        log.question,
+        log.userAnswer,
+        log.isCorrect ? 'Correct' : 'Incorrect',
+      ]);
+
+    doc.setFontSize(20);
+    doc.text('Mathventure Achievement Report', 14, 22);
+    doc.setFontSize(11);
+    doc.setTextColor(100);
+    doc.text(`Generated on: ${new Date().toLocaleDateString()}`, 14, 28);
+
+    (doc as any).autoTable({
+      startY: 35,
+      head: [['Date', 'Chapter', 'Lesson', 'Question', 'Answer', 'Status']],
+      body: tableData,
+      theme: 'grid',
+      headStyles: { fillColor: [220, 38, 38] }, // Red color for header
+      styles: {
+        font: 'helvetica',
+        fontSize: 8,
+      },
+      columnStyles: {
+        0: { cellWidth: 30 }, // Timestamp
+        1: { cellWidth: 25 }, // Chapter
+        2: { cellWidth: 25 }, // Lesson
+        3: { cellWidth: 'auto' }, // Question
+        4: { cellWidth: 20 }, // Answer
+        5: { cellWidth: 15 }, // Status
+      },
+      didParseCell: function(data: any) {
+        if (data.column.index === 5 && data.cell.section === 'body') {
+            if (data.cell.text[0] === 'Correct') {
+                data.cell.styles.textColor = [0, 128, 0]; // Green
+            } else {
+                data.cell.styles.textColor = [255, 0, 0]; // Red
+            }
+        }
+      }
+    });
+
+    doc.save(`Mathventure_Report_${new Date().toISOString().split('T')[0]}.pdf`);
+  };
+
 
   if (!isOpen) return null;
 
@@ -44,7 +98,11 @@ export const HistoryLog = ({ logs, isOpen, onClose }: HistoryLogProps) => {
             <button className="px-3 py-2 bg-red-900/20 border border-red-600 text-red-500 rounded text-xs" onClick={handleSelectAll}>
               {selectedIds.length === logs.length ? 'DESELECT ALL' : 'SELECT ALL'}
             </button>
-            <button className="px-3 py-2 bg-red-600 text-white rounded text-xs hover:bg-red-700 disabled:bg-gray-600" disabled={selectedIds.length === 0}>
+            <button
+              onClick={handleExportPdf}
+              className="px-3 py-2 bg-red-600 text-white rounded text-xs hover:bg-red-700 disabled:bg-gray-600"
+              disabled={selectedIds.length === 0}
+            >
               EXPORT PDF
             </button>
             <button className="px-3 py-2 bg-gray-800 text-red-500 rounded text-xs border border-red-900 disabled:bg-gray-900 disabled:text-gray-600" disabled={selectedIds.length === 0}>
