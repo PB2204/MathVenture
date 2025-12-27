@@ -38,6 +38,7 @@ import WholesAndParts from './wholes-and-parts';
 import FractionFusionLab from './fraction-fusion-lab';
 import GreatComparison from './great-comparison';
 import BeakerFiller from './beaker-filler';
+import EquivalentEngine from './equivalent-engine';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -121,6 +122,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <GreatComparison />;
     case 'BeakerFiller':
       return <BeakerFiller />;
+    case 'EquivalentEngine':
+      return <EquivalentEngine />;
     default:
       return (
         <div className="flex items-center justify-center h-full min-h-[300px] text-center">

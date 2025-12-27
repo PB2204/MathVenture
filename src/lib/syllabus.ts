@@ -3,7 +3,7 @@ export type Lesson = {
   id: string;
   title: string;
   description: string;
-  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'UnitFractionUnit' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown' | 'OrderOfOpsOps' | 'FactFamilyTree' | 'DivisionDash' | 'NumberLineNavigator' | 'WholesAndParts' | 'FractionFusionLab' | 'GreatComparison';
+  simulationComponent?: 'ArrayBuilder' | 'FractionSlicer' | 'UnitFractionUnit' | 'BeakerFiller' | 'RoundingRadar' | 'GreatEstimate' | 'BreakApartBuilder' | 'MentalMathMatrix' | 'PlaceValueVault' | 'BarGraphBattler' | 'PixelPictureGraph' | 'LinePlotLaser' | 'DataDetective' | 'SurveySatellite' | 'EqualGroupExplorer' | 'NumberLineJumper' | 'TheRepeater' | 'CommutativeFlip' | 'DistributiveLaser' | 'PatternPulse' | 'FactFire' | 'AssociativeLink' | 'MultiplyOrBust' | 'MultiplesOf10Thruster' | 'UnknownVariable' | 'GridMaster' | 'WordProblemWar' | 'InverseInvaders' | 'BarModelBalancer' | 'ZeroLaw' | 'DivisionWordProblem' | 'TwoStepTakedown' | 'OrderOfOpsOps' | 'FactFamilyTree' | 'DivisionDash' | 'NumberLineNavigator' | 'WholesAndParts' | 'FractionFusionLab' | 'GreatComparison' | 'EquivalentEngine';
 };
 
 export type Chapter = {
@@ -97,7 +97,7 @@ export const syllabus: Chapter[] = [
       { id: '1', title: 'Fraction Slicer', description: 'Use a "Light Saber" to cut shapes into perfectly equal parts.', simulationComponent: 'FractionSlicer' },
       { id: '2', title: 'Unit Fraction Unit', description: 'Capture "Energy Orbs" that represent 1/2, 1/3, or 1/4.', simulationComponent: 'UnitFractionUnit' },
       { id: '3', title: 'Number Line Navigator', description: 'Place a flag at the exact spot for a fraction like 3/4 on a number line.', simulationComponent: 'NumberLineNavigator' },
-      { id: '4', title: 'Wholes and Parts', description: 'Identify the "Energy Signature" of different models (Area vs. Set models).', simulationComponent: 'WholesAndParts'},
+      { id: '4', title: 'Data Detective: Wholes & Parts', description: 'Identify the "Energy Signature" of different models (Area vs. Set models).', simulationComponent: 'WholesAndParts'},
       { id: '5', title: 'Fraction Fusion Lab', description: 'Combine fraction "Energy Vials" to form one whole unit.', simulationComponent: 'FractionFusionLab' },
     ],
   },
@@ -106,7 +106,7 @@ export const syllabus: Chapter[] = [
     title: 'Compare Fractions',
     lessons: [
       { id: '1', title: 'The Great Comparison', description: 'Use symbols (<, >, =) to compare two neon fraction bars.', simulationComponent: 'GreatComparison' },
-      { id: '2', title: 'Equivalent Engine', description: 'Find two different fractions (like 1/2 and 2/4) that cover the same area.' },
+      { id: '2', title: 'Equivalent Engine', description: 'Synchronize two different systems to produce the same energy output.', simulationComponent: 'EquivalentEngine' },
       { id: '3', title: 'Numerator Knight', description: 'Battle fractions that have the same denominator but different numerators.' },
       { id: '4', title: 'Denominator Duel', description: 'Compare fractions with the same numerator to see which part is actually larger.' },
       { id: '5', title: 'Fraction Sorter', description: 'Drag five different fractions into the correct order from smallest to largest.' },
