@@ -48,6 +48,7 @@ const RectangleVisual = ({
     isSelected, 
     isCorrect, 
     isIncorrect,
+    showArea,
     onClick 
 }: { 
     width: number; 
@@ -56,6 +57,7 @@ const RectangleVisual = ({
     isSelected: boolean;
     isCorrect: boolean;
     isIncorrect: boolean;
+    showArea: boolean;
     onClick: () => void;
 }) => (
   <Card 
@@ -79,9 +81,9 @@ const RectangleVisual = ({
         maxHeight: '10rem'
       }}
     />
-    <p className={cn("text-xl font-bold", isCorrect ? "text-green-400" : "text-white")}>
+    <div className={cn("text-xl font-bold transition-opacity duration-300", showArea ? 'opacity-100' : 'opacity-0', isCorrect ? "text-green-400" : "text-white")}>
         Area: {area} m²
-    </p>
+    </div>
   </Card>
 );
 
@@ -134,6 +136,7 @@ export default function AreaOptimizer() {
             isSelected={selectedId === rectA.id}
             isCorrect={feedback !== null && correctChoice === rectA.id}
             isIncorrect={selectedId === rectA.id && feedback === 'incorrect'}
+            showArea={!!feedback}
             onClick={() => handleSelection(rectA.id)}
           />
            <RectangleVisual 
@@ -141,6 +144,7 @@ export default function AreaOptimizer() {
             isSelected={selectedId === rectB.id}
             isCorrect={feedback !== null && correctChoice === rectB.id}
             isIncorrect={selectedId === rectB.id && feedback === 'incorrect'}
+            showArea={!!feedback}
             onClick={() => handleSelection(rectB.id)}
           />
       </div>
