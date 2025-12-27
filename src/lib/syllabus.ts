@@ -129,7 +129,7 @@ export const syllabus: Chapter[] = [
     lessons: [
       { id: '1', title: 'Perimeter Patrol', description: 'Deploying a "Security Fence" around a sector by calculating the total distance around the edge.', simulationComponent: 'PerimeterPatrol'},
       { id: '2', title: 'Area Architect', description: 'Tile a floor with square units to find the total space covered.', simulationComponent: 'AreaArchitect' },
-      { id: '3', title: 'L-Shape Lab', description: 'Break complex shapes into two rectangles to find the total area.' },
+      { id: '3', title: 'L-Shape Lab', description: 'Break complex shapes into two rectangles to find the total area.', simulationComponent: 'DistributiveLaser' },
       { id: '4', title: 'Same Perimeter, Different Area', description: 'A "Sandbox" game where you try to make the largest area with 20m of fence.' },
       { id: '5', title: 'The Unknown Side', description: 'If you know the Area is 20 and the length is 5, "Hack" the system to find the width.' },
     ],
@@ -141,7 +141,7 @@ export const syllabus: Chapter[] = [
       { id: '1', title: 'Polygon Polisher', description: 'Sort shapes into "Polygons" and "Not Polygons".' },
       { id: '2', title: 'Angle Aim', description: 'Identify if an angle in a shape is "Right," "Less than," or "Greater than" a right angle.' },
       { id: '3', title: 'Quadrilateral Quest', description: 'Identify a shape as a Square, Rhombus, or Trapezoid based on its "Traits".' },
-      { id: '4', title: 'Triangle Tracker', description: 'Categorize triangles by their sides and angles.' },
+      { id: '4arlar', description: 'Categorize triangles by their sides and angles.' },
       { id: '5', 'title': 'Shape Shader', description: 'Divide a shape into equal parts and color them to represent a fraction.' },
     ],
   },
