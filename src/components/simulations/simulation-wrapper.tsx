@@ -45,6 +45,7 @@ import TimeTeller from './time-teller';
 import IntervalInbox from './interval-inbox';
 import LiquidLab from './liquid-lab';
 import GramGramScale from './gram-gram-scale';
+import RulerRun from './ruler-run';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -142,6 +143,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <LiquidLab />;
     case 'GramGramScale':
       return <GramGramScale />;
+    case 'RulerRun':
+      return <RulerRun />;
     default:
       return (
         <div className="flex items-center justify-center h-full min-h-[300px] text-center">
@@ -154,3 +157,5 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       );
   }
 }
+
+    
