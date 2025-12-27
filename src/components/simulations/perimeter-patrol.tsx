@@ -87,40 +87,40 @@ export default function PerimeterPatrol() {
         const [w, h] = sides;
         const aspectRatio = w / h;
         return (
-            <div className="relative w-full max-w-md mx-auto" style={{aspectRatio}}>
+            <div className="relative w-full max-w-sm mx-auto" style={{aspectRatio}}>
                 <div className={cn("w-full h-full bg-secondary/30 border-2 border-primary/30 flex items-center justify-center", feedback === 'correct' && "animate-fence-activation")}>
                    <span className="text-2xl text-muted-foreground font-bold">Sector</span>
                 </div>
                  {/* Side labels */}
-                <span className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-full px-2 bg-secondary text-white">{w}m</span>
-                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-full px-2 bg-secondary text-white">{w}m</span>
-                <span className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-full py-2 bg-secondary text-white">{h}m</span>
-                <span className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-full py-2 bg-secondary text-white">{h}m</span>
+                <span className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-full px-2 bg-transparent text-white">{w}m</span>
+                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-full px-2 bg-transparent text-white">{w}m</span>
+                <span className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-full py-2 bg-transparent text-white">{h}m</span>
+                <span className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-full py-2 bg-transparent text-white">{h}m</span>
             </div>
         )
     }
     // Irregular
     return (
         <div className="relative w-72 h-48">
-            <svg viewBox="0 0 288 192" className="w-full h-full">
+            <svg viewBox="0 0 288 192" className="w-full h-full overflow-visible">
                 <polygon points="20,20 268,20 200,172 88,172" className={cn("fill-secondary/30 stroke-2 stroke-primary/30", feedback === 'correct' && "animate-fence-activation-stroke")} />
                 <text x="144" y="15" textAnchor="middle" className="fill-white font-code">{sides[0]}m</text>
-                <text x="240" y="100" textAnchor="middle" transform="rotate(75 240,100)" className="fill-white font-code">{sides[1]}m</text>
+                <text x="240" y="100" textAnchor="middle" transform="rotate(75 234, 96)" className="fill-white font-code">{sides[1]}m</text>
                 <text x="144" y="187" textAnchor="middle" className="fill-white font-code">{sides[2]}m</text>
-                <text x="50" y="100" textAnchor="middle" transform="rotate(-75 50,100)" className="fill-white font-code">{sides[3]}m</text>
+                <text x="50" y="100" textAnchor="middle" transform="rotate(-75 54, 96)" className="fill-white font-code">{sides[3]}m</text>
             </svg>
         </div>
     )
   }
 
   return (
-    <div key={key} className="flex flex-col items-center gap-8 p-4 md:p-8 animate-fade-in-up font-code">
+    <div key={key} className="flex flex-col items-center gap-8 p-4 md:p-8 animate-fade-in-up font-code h-full">
       <div className="text-center">
         <h2 className="text-xl font-bold text-primary tracking-widest uppercase">Perimeter Patrol</h2>
         <p className="text-muted-foreground">Calculate the total perimeter to activate the security fence.</p>
       </div>
 
-      <div className="w-full h-64 flex items-center justify-center">
+      <div className="w-full h-64 flex items-center justify-center p-8">
         <ShapeVisual />
       </div>
       
@@ -183,4 +183,3 @@ export default function PerimeterPatrol() {
     </div>
   );
 }
-
