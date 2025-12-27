@@ -51,6 +51,7 @@ import PerimeterPatrol from './perimeter-patrol';
 import AreaArchitect from './area-architect';
 import PolygonPolisher from './polygon-polisher';
 import AngleAim from './angle-aim';
+import QuadrilateralQuest from './quadrilateral-quest';
 
 type SimulationWrapperProps = {
   lesson: Lesson;
@@ -160,6 +161,8 @@ export default function SimulationWrapper({ lesson }: SimulationWrapperProps) {
       return <PolygonPolisher />;
     case 'AngleAim':
       return <AngleAim />;
+    case 'QuadrilateralQuest':
+      return <QuadrilateralQuest />;
     default:
       return (
         <div className="flex items-center justify-center h-full min-h-[300px] text-center">
