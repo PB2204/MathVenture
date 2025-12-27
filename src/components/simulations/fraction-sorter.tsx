@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo, useCallback, useEffect } from 'react';
+import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
@@ -47,6 +47,8 @@ export default function FractionSorter() {
   const { addXp } = useGamification();
   const [key, setKey] = useState(Date.now());
   const [isComplete, setIsComplete] = useState(false);
+  const sortedRackRef = useRef<HTMLDivElement>(null);
+
 
   const startNewProblem = useCallback(() => {
     const newFractions = generateFractions(5);
@@ -74,11 +76,29 @@ export default function FractionSorter() {
     e.preventDefault();
     const fractionId = e.dataTransfer.getData("fractionId");
     const droppedFraction = unsortedFractions.find(f => f.id === fractionId);
-    if (droppedFraction) {
-      setSortedFractions(prev => [...prev, droppedFraction]);
-      setUnsortedFractions(prev => prev.filter(f => f.id !== fractionId));
-      setValidationStatus([]);
+
+    if (!droppedFraction) return;
+
+    let newSortedFractions = [...sortedFractions];
+    const dropX = e.clientX;
+
+    const children = Array.from(sortedRackRef.current?.children || []);
+    let insertAtIndex = children.length;
+
+    for (let i = 0; i < children.length; i++) {
+        const child = children[i] as HTMLElement;
+        const rect = child.getBoundingClientRect();
+        if (dropX < rect.left + rect.width / 2) {
+            insertAtIndex = i;
+            break;
+        }
     }
+
+    newSortedFractions.splice(insertAtIndex, 0, droppedFraction);
+
+    setSortedFractions(newSortedFractions);
+    setUnsortedFractions(prev => prev.filter(f => f.id !== fractionId));
+    setValidationStatus([]);
   };
   
   const handleValidate = () => {
@@ -130,7 +150,7 @@ export default function FractionSorter() {
         className="w-full max-w-4xl p-4 bg-secondary/20 border-2 border-dashed border-primary/20 rounded-lg min-h-[160px]"
       >
         <h3 className="text-center text-cyan-400 mb-2">Sequence Rack</h3>
-        <div className="flex justify-center items-center gap-4 flex-wrap">
+        <div ref={sortedRackRef} className="flex justify-center items-center gap-4 flex-wrap">
             {sortedFractions.map((sortedItem, index) => {
                 const status = validationStatus[index];
                 return (
@@ -198,4 +218,3 @@ export default function FractionSorter() {
     </div>
   );
 }
-
